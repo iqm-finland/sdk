@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>NoiseChannel &#8212; iqm-qecs 0.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/iqm.qecs.error_model.noise_channel.NoiseChannel';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Placement" href="iqm.qecs.error_model.noise_channel.Placement.html" />
+    <link rel="prev" title="GateType" href="iqm.qecs.error_model.noise_channel.GateType.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-qecs"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-qecs"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">iqm-qecs</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../API.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="iqm.qecs.html">qecs</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.codes.html">codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.compiler.html">compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.core.html">core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.decoders.html">decoders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.enums.html">enums</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="iqm.qecs.error_model.html">error_model</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.data.html">data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.mechanisms.html">mechanisms</a></li>
+<li class="toctree-l4 current active has-children"><a class="reference internal" href="iqm.qecs.error_model.noise_channel.html">noise_channel</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.error_model.noise_channel.ErrorRateTableT.html">iqm.qecs.error_model.noise_channel.ErrorRateTableT</a></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.error_model.noise_channel.ActionRule.html">ActionRule</a></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.error_model.noise_channel.GateType.html">GateType</a></li>
+<li class="toctree-l5 current active"><a class="current reference internal" href="#">NoiseChannel</a></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.error_model.noise_channel.Placement.html">Placement</a></li>
+</ul>
+</details></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.noise_channels.html">noise_channels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.noise_model.html">noise_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.noise_rates.html">noise_rates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.physics.html">physics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.html">qpu_metrics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.experiments.html">experiments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.parameters.html">parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.qpu.html">qpu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.simulations.html">simulations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.surface_code.html">surface_code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.utils.html">utils</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Example notebooks</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/iqm.qecs.error_model.noise_channel.NoiseChannel.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>NoiseChannel</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel"><code class="docutils literal notranslate"><span class="pre">NoiseChannel</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.name"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.name</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.description"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.description</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.arity"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.arity</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.action_rule"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.action_rule</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.enabled"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.enabled</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.scale"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.scale</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.timing"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.timing</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.rate_table"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.rate_table</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.model_config"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.model_config</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="noisechannel">
+<h1>NoiseChannel<a class="headerlink" href="#noisechannel" title="Link to this heading">#</a></h1>
+<p>Module: <a class="reference internal" href="iqm.qecs.error_model.noise_channel.html#module-iqm.qecs.error_model.noise_channel" title="iqm.qecs.error_model.noise_channel"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.qecs.error_model.noise_channel</span></code></a></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.noise_channel.NoiseChannel">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NoiseChannel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">*,</span> <span class="pre">name:</span> <span class="pre">str,</span> <span class="pre">description:</span> <span class="pre">str,</span> <span class="pre">arity:</span> <span class="pre">int,</span> <span class="pre">action_rule:</span> <span class="pre">~iqm.qecs.error_model.noise_channel.ActionRule,</span> <span class="pre">enabled:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">True,</span> <span class="pre">scale:</span> <span class="pre">float</span> <span class="pre">=</span> <span class="pre">1.0,</span> <span class="pre">timing:</span> <span class="pre">dict[str,</span> <span class="pre">dict[tuple[int,</span> <span class="pre">...],</span> <span class="pre">float]]</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">rate_table:</span> <span class="pre">~iqm.qecs.error_model.noise_channel.ErrorRateTableT</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></em><span class="sig-paren">)</span><a class="headerlink" href="#iqm.qecs.error_model.noise_channel.NoiseChannel" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code>, <a class="reference external" href="https://docs.python.org/3.11/library/typing.html#typing.Generic" title="(in Python v3.11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></a>[<a class="reference internal" href="iqm.qecs.error_model.noise_channel.ErrorRateTableT.html#iqm.qecs.error_model.noise_channel.ErrorRateTableT" title="iqm.qecs.error_model.noise_channel.ErrorRateTableT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ErrorRateTableT</span></code></a>]</p>
+<p>One self-contained noise source, parameterized by the kind of rate table it carries.</p>
+<p class="rubric">Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.model_config" title="iqm.qecs.error_model.noise_channel.NoiseChannel.model_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">model_config</span></code></a></p></td>
+<td><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.name" title="iqm.qecs.error_model.noise_channel.NoiseChannel.name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></a></p></td>
+<td><p>Identifier of the channel, used when merging and reporting channels.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.description" title="iqm.qecs.error_model.noise_channel.NoiseChannel.description"><code class="xref py py-obj docutils literal notranslate"><span class="pre">description</span></code></a></p></td>
+<td><p>Human-readable summary of the physical error this channel models.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.arity" title="iqm.qecs.error_model.noise_channel.NoiseChannel.arity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">arity</span></code></a></p></td>
+<td><p>Number of qubits the channel acts on.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.action_rule" title="iqm.qecs.error_model.noise_channel.NoiseChannel.action_rule"><code class="xref py py-obj docutils literal notranslate"><span class="pre">action_rule</span></code></a></p></td>
+<td><p>Where the noise is injected and which Stim channel is emitted.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.enabled" title="iqm.qecs.error_model.noise_channel.NoiseChannel.enabled"><code class="xref py py-obj docutils literal notranslate"><span class="pre">enabled</span></code></a></p></td>
+<td><p>Whether the channel is applied.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.scale" title="iqm.qecs.error_model.noise_channel.NoiseChannel.scale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale</span></code></a></p></td>
+<td><p>Multiplier applied to each rate after it is resolved from <a class="reference internal" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.rate_table" title="iqm.qecs.error_model.noise_channel.NoiseChannel.rate_table"><code class="xref py py-attr docutils literal notranslate"><span class="pre">rate_table</span></code></a>; the table itself is unscaled.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.timing" title="iqm.qecs.error_model.noise_channel.NoiseChannel.timing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">timing</span></code></a></p></td>
+<td><p>Per-gate durations used by duration-dependent channels, keyed by duration metric name (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;prx_duration&quot;</span></code>) and qubit tuple.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.rate_table" title="iqm.qecs.error_model.noise_channel.NoiseChannel.rate_table"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rate_table</span></code></a></p></td>
+<td><p>Error rates carried by this channel.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a>)</p></li>
+<li><p><strong>description</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a>)</p></li>
+<li><p><strong>arity</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>)</p></li>
+<li><p><strong>action_rule</strong> (<a class="reference internal" href="iqm.qecs.error_model.noise_channel.ActionRule.html#iqm.qecs.error_model.noise_channel.ActionRule" title="iqm.qecs.error_model.noise_channel.ActionRule"><em>ActionRule</em></a>)</p></li>
+<li><p><strong>enabled</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a>)</p></li>
+<li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a>)</p></li>
+<li><p><strong>timing</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a><em>, </em><em>...</em><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a><em>]</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>rate_table</strong> (<em>Annotated</em><em>[</em><em>ErrorRateTableT</em><em>, </em><em>FieldInfo</em><em>(</em><em>annotation=NoneType</em><em>, </em><em>required=False</em><em>, </em><em>default_factory=ErrorRateTable</em><em>)</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.noise_channel.NoiseChannel.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></em><a class="headerlink" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.name" title="Link to this definition">#</a></dt>
+<dd><p>Identifier of the channel, used when merging and reporting channels.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.noise_channel.NoiseChannel.description">
+<span class="sig-name descname"><span class="pre">description</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></em><a class="headerlink" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.description" title="Link to this definition">#</a></dt>
+<dd><p>Human-readable summary of the physical error this channel models.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.noise_channel.NoiseChannel.arity">
+<span class="sig-name descname"><span class="pre">arity</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a></em><a class="headerlink" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.arity" title="Link to this definition">#</a></dt>
+<dd><p>Number of qubits the channel acts on.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.noise_channel.NoiseChannel.action_rule">
+<span class="sig-name descname"><span class="pre">action_rule</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="iqm.qecs.error_model.noise_channel.ActionRule.html#iqm.qecs.error_model.noise_channel.ActionRule" title="iqm.qecs.error_model.noise_channel.ActionRule"><span class="pre">ActionRule</span></a></em><a class="headerlink" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.action_rule" title="Link to this definition">#</a></dt>
+<dd><p>Where the noise is injected and which Stim channel is emitted.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.noise_channel.NoiseChannel.enabled">
+<span class="sig-name descname"><span class="pre">enabled</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></em><a class="headerlink" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.enabled" title="Link to this definition">#</a></dt>
+<dd><p>Whether the channel is applied. Disabled channels are kept but inject no noise.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.noise_channel.NoiseChannel.scale">
+<span class="sig-name descname"><span class="pre">scale</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></em><a class="headerlink" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.scale" title="Link to this definition">#</a></dt>
+<dd><p>Multiplier applied to each rate after it is resolved from <a class="reference internal" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.rate_table" title="iqm.qecs.error_model.noise_channel.NoiseChannel.rate_table"><code class="xref py py-attr docutils literal notranslate"><span class="pre">rate_table</span></code></a>; the table itself is unscaled.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.noise_channel.NoiseChannel.timing">
+<span class="sig-name descname"><span class="pre">timing</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></em><a class="headerlink" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.timing" title="Link to this definition">#</a></dt>
+<dd><p>Per-gate durations used by duration-dependent channels, keyed by duration metric name
+(e.g. <code class="docutils literal notranslate"><span class="pre">&quot;prx_duration&quot;</span></code>) and qubit tuple. <code class="docutils literal notranslate"><span class="pre">None</span></code> for channels whose rates do not depend on timing.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.noise_channel.NoiseChannel.rate_table">
+<span class="sig-name descname"><span class="pre">rate_table</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">ErrorRateTableT</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Field</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">default_factory</span></span><span class="o"><span class="pre">=</span></span><a class="reference internal" href="iqm.qecs.error_model.noise_rates.ErrorRateTable.html#iqm.qecs.error_model.noise_rates.ErrorRateTable" title="iqm.qecs.error_model.noise_rates.ErrorRateTable"><span class="pre">ErrorRateTable</span></a><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.rate_table" title="Link to this definition">#</a></dt>
+<dd><p>Error rates carried by this channel.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.noise_channel.NoiseChannel.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'arbitrary_types_allowed':</span> <span class="pre">True}</span></em><a class="headerlink" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.model_config" title="Link to this definition">#</a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+</dd></dl>
+
+<p class="rubric">Inheritance</p>
+<div class="graphviz"><img src="../_images/inheritance-177747b3b2fc770d63bf12ceda9a05b2105ba814.png" alt="Inheritance diagram of iqm.qecs.error_model.noise_channel.NoiseChannel" usemap="#inheritance15ff7e5131" class="inheritance graphviz" /></div>
+<map id="inheritance15ff7e5131" name="inheritance15ff7e5131">
+<area shape="rect" id="node3" href="#iqm.qecs.error_model.noise_channel.NoiseChannel" target="_top" title="One self&#45;contained noise source, parameterized by the kind of rate table it carries." alt="" coords="132,32,263,80"/>
+<area shape="rect" id="node2" href="https://docs.python.org/3.11/library/typing.html#typing.Generic" target="_top" title="Abstract base class for generic types." alt="" coords="18,59,101,107"/>
+</map></section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="iqm.qecs.error_model.noise_channel.GateType.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">GateType</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="iqm.qecs.error_model.noise_channel.Placement.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Placement</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel"><code class="docutils literal notranslate"><span class="pre">NoiseChannel</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.name"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.name</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.description"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.description</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.arity"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.arity</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.action_rule"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.action_rule</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.enabled"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.enabled</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.scale"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.scale</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.timing"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.timing</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.rate_table"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.rate_table</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.noise_channel.NoiseChannel.model_config"><code class="docutils literal notranslate"><span class="pre">NoiseChannel.model_config</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By IQM QECS developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022-2026, IQM Quantum Computers Oyj, Release 0.1.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on 2026-11-30.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

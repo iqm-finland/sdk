@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>post_process &#8212; iqm-qecs 0.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/iqm.qecs.experiments.analysis_helpers.post_process';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="iqm.qecs.experiments.analysis_helpers.post_process.LEAKED_SHOTS" href="iqm.qecs.experiments.analysis_helpers.post_process.LEAKED_SHOTS.html" />
+    <link rel="prev" title="iqm.qecs.experiments.analysis_helpers.noisy_circuit.stores_layer_durations" href="iqm.qecs.experiments.analysis_helpers.noisy_circuit.stores_layer_durations.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-qecs"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-qecs"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">iqm-qecs</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../API.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="iqm.qecs.html">qecs</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.codes.html">codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.compiler.html">compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.core.html">core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.decoders.html">decoders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.enums.html">enums</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.error_model.html">error_model</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="iqm.qecs.experiments.html">experiments</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4 current active has-children"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.html">analysis_helpers</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.calibration.html">calibration</a></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.detectors.html">detectors</a></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.exa_plots.html">exa_plots</a></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.fitting.html">fitting</a></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.noisy_circuit.html">noisy_circuit</a></li>
+<li class="toctree-l5 current active has-children"><a class="current reference internal" href="#">post_process</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.LEAKED_SHOTS.html">iqm.qecs.experiments.analysis_helpers.post_process.LEAKED_SHOTS</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.POST_SELECTION_TAG.html">iqm.qecs.experiments.analysis_helpers.post_process.POST_SELECTION_TAG</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.add_detections_and_logical_errors.html">iqm.qecs.experiments.analysis_helpers.post_process.add_detections_and_logical_errors</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.add_f_states.html">iqm.qecs.experiments.analysis_helpers.post_process.add_f_states</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.add_leakage_fit.html">iqm.qecs.experiments.analysis_helpers.post_process.add_leakage_fit</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.add_logical_error_probability.html">iqm.qecs.experiments.analysis_helpers.post_process.add_logical_error_probability</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.compile_decoders.html">iqm.qecs.experiments.analysis_helpers.post_process.compile_decoders</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.decode.html">iqm.qecs.experiments.analysis_helpers.post_process.decode</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.drop_stale_decoder_arrays.html">iqm.qecs.experiments.analysis_helpers.post_process.drop_stale_decoder_arrays</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.flatten_and_convert_stages_settings.html">iqm.qecs.experiments.analysis_helpers.post_process.flatten_and_convert_stages_settings</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.flatten_dict.html">iqm.qecs.experiments.analysis_helpers.post_process.flatten_dict</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_all_measurements.html">iqm.qecs.experiments.analysis_helpers.post_process.get_all_measurements</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_all_measurements_for_group.html">iqm.qecs.experiments.analysis_helpers.post_process.get_all_measurements_for_group</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_detections_and_logical_errors.html">iqm.qecs.experiments.analysis_helpers.post_process.get_detections_and_logical_errors</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_detections_and_observables.html">iqm.qecs.experiments.analysis_helpers.post_process.get_detections_and_observables</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_detector_qubits.html">iqm.qecs.experiments.analysis_helpers.post_process.get_detector_qubits</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_locus_prefix.html">iqm.qecs.experiments.analysis_helpers.post_process.get_locus_prefix</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_measurement_array.html">iqm.qecs.experiments.analysis_helpers.post_process.get_measurement_array</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.logical_error_probability_stats.html">iqm.qecs.experiments.analysis_helpers.post_process.logical_error_probability_stats</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.ragged_sel.html">iqm.qecs.experiments.analysis_helpers.post_process.ragged_sel</a></li>
+</ul>
+</details></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.stim_plots.html">stim_plots</a></li>
+</ul>
+</details></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.experiments.experiment.html">experiment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.experiments.experiment_helpers.html">experiment_helpers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.experiments.memory.html">memory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.experiments.settings_utils.html">settings_utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.experiments.simulate_glue.html">simulate_glue</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.parameters.html">parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.qpu.html">qpu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.simulations.html">simulations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.surface_code.html">surface_code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.utils.html">utils</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Example notebooks</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/iqm.qecs.experiments.analysis_helpers.post_process.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>post_process</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="post-process">
+<h1>post_process<a class="headerlink" href="#post-process" title="Link to this heading">#</a></h1>
+<p>Full path: iqm.qecs.experiments.analysis_helpers.post_process</p>
+<p id="module-iqm.qecs.experiments.analysis_helpers.post_process">Post process EXA results.</p>
+<p class="rubric">Module Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.LEAKED_SHOTS.html#iqm.qecs.experiments.analysis_helpers.post_process.LEAKED_SHOTS" title="iqm.qecs.experiments.analysis_helpers.post_process.LEAKED_SHOTS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LEAKED_SHOTS</span></code></a></p></td>
+<td><p>Whether any qubit read the F state in a shot, on the index of <code class="xref py py-data docutils literal notranslate"><span class="pre">LOGICAL_ERRORS</span></code>, from post-selection.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.POST_SELECTION_TAG.html#iqm.qecs.experiments.analysis_helpers.post_process.POST_SELECTION_TAG" title="iqm.qecs.experiments.analysis_helpers.post_process.POST_SELECTION_TAG"><code class="xref py py-obj docutils literal notranslate"><span class="pre">POST_SELECTION_TAG</span></code></a></p></td>
+<td><p>Suffix of the observation names of an analysis that post-selected on leakage.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.add_detections_and_logical_errors.html#iqm.qecs.experiments.analysis_helpers.post_process.add_detections_and_logical_errors" title="iqm.qecs.experiments.analysis_helpers.post_process.add_detections_and_logical_errors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_detections_and_logical_errors</span></code></a>(group, ...)</p></td>
+<td><p>Get detection events, observable flips, and logical errors over hard and soft sweeps.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.add_f_states.html#iqm.qecs.experiments.analysis_helpers.post_process.add_f_states" title="iqm.qecs.experiments.analysis_helpers.post_process.add_f_states"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_f_states</span></code></a>(group, run_result)</p></td>
+<td><p>Classify the readout of each qubit of <code class="docutils literal notranslate"><span class="pre">group</span></code> into 0, 1 or 2 (the F state), as <code class="docutils literal notranslate"><span class="pre">{qubit}_state</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.add_leakage_fit.html#iqm.qecs.experiments.analysis_helpers.post_process.add_leakage_fit" title="iqm.qecs.experiments.analysis_helpers.post_process.add_leakage_fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_leakage_fit</span></code></a>(analyze_result, leakage, ...)</p></td>
+<td><p>Fit the leakage probability over cycles with <a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.fitting.fit_leakage_probability.html#iqm.qecs.experiments.analysis_helpers.fitting.fit_leakage_probability" title="iqm.qecs.experiments.analysis_helpers.fitting.fit_leakage_probability"><code class="xref py py-func docutils literal notranslate"><span class="pre">fit_leakage_probability()</span></code></a> and add the fit to the result.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.add_logical_error_probability.html#iqm.qecs.experiments.analysis_helpers.post_process.add_logical_error_probability" title="iqm.qecs.experiments.analysis_helpers.post_process.add_logical_error_probability"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_logical_error_probability</span></code></a>(...)</p></td>
+<td><p>Add logical error probability and its confidence interval to <code class="docutils literal notranslate"><span class="pre">analyze_result</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.compile_decoders.html#iqm.qecs.experiments.analysis_helpers.post_process.compile_decoders" title="iqm.qecs.experiments.analysis_helpers.post_process.compile_decoders"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compile_decoders</span></code></a>(circuit, decoders)</p></td>
+<td><p>Compile each decoder for the detector error model of <code class="docutils literal notranslate"><span class="pre">circuit</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.decode.html#iqm.qecs.experiments.analysis_helpers.post_process.decode" title="iqm.qecs.experiments.analysis_helpers.post_process.decode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">decode</span></code></a>(detections, observables, *, ...)</p></td>
+<td><p>Decode detection events and compare the predictions with the observable flips.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.drop_stale_decoder_arrays.html#iqm.qecs.experiments.analysis_helpers.post_process.drop_stale_decoder_arrays" title="iqm.qecs.experiments.analysis_helpers.post_process.drop_stale_decoder_arrays"><code class="xref py py-obj docutils literal notranslate"><span class="pre">drop_stale_decoder_arrays</span></code></a>(dataset, decoder_names)</p></td>
+<td><p>Remove the arrays of an earlier analysis with other decoders from <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, in place.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.flatten_and_convert_stages_settings.html#iqm.qecs.experiments.analysis_helpers.post_process.flatten_and_convert_stages_settings" title="iqm.qecs.experiments.analysis_helpers.post_process.flatten_and_convert_stages_settings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flatten_and_convert_stages_settings</span></code></a>(spot_dict)</p></td>
+<td><p>Clean the dict for stages settings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.flatten_dict.html#iqm.qecs.experiments.analysis_helpers.post_process.flatten_dict" title="iqm.qecs.experiments.analysis_helpers.post_process.flatten_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flatten_dict</span></code></a>(spot_dict)</p></td>
+<td><p>Flatten the full spot dict, keeping each setting's full dotted path as its key.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_all_measurements.html#iqm.qecs.experiments.analysis_helpers.post_process.get_all_measurements" title="iqm.qecs.experiments.analysis_helpers.post_process.get_all_measurements"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_all_measurements</span></code></a>(run_result, ...[, ...])</p></td>
+<td><p>Get a dictionary of all measurement results in Stim format.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_all_measurements_for_group.html#iqm.qecs.experiments.analysis_helpers.post_process.get_all_measurements_for_group" title="iqm.qecs.experiments.analysis_helpers.post_process.get_all_measurements_for_group"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_all_measurements_for_group</span></code></a>(group, ...)</p></td>
+<td><p>Get measurements over hard and soft sweeps.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_detections_and_logical_errors.html#iqm.qecs.experiments.analysis_helpers.post_process.get_detections_and_logical_errors" title="iqm.qecs.experiments.analysis_helpers.post_process.get_detections_and_logical_errors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_detections_and_logical_errors</span></code></a>(...)</p></td>
+<td><p>Find detections, observables and errors from measured data already in the Stim circuit's measurement order.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_detections_and_observables.html#iqm.qecs.experiments.analysis_helpers.post_process.get_detections_and_observables" title="iqm.qecs.experiments.analysis_helpers.post_process.get_detections_and_observables"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_detections_and_observables</span></code></a>(measurements, ...)</p></td>
+<td><p>Convert measurements to detection events and observable flips.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_detector_qubits.html#iqm.qecs.experiments.analysis_helpers.post_process.get_detector_qubits" title="iqm.qecs.experiments.analysis_helpers.post_process.get_detector_qubits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_detector_qubits</span></code></a>(circuit, group)</p></td>
+<td><p>Extract the physical qubit names that act as detectors in a stim circuit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_locus_prefix.html#iqm.qecs.experiments.analysis_helpers.post_process.get_locus_prefix" title="iqm.qecs.experiments.analysis_helpers.post_process.get_locus_prefix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_locus_prefix</span></code></a>(group, run_result)</p></td>
+<td><p>Compute the locus-string prefix identifying <code class="docutils literal notranslate"><span class="pre">group</span></code> within <code class="docutils literal notranslate"><span class="pre">run_result</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.get_measurement_array.html#iqm.qecs.experiments.analysis_helpers.post_process.get_measurement_array" title="iqm.qecs.experiments.analysis_helpers.post_process.get_measurement_array"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_measurement_array</span></code></a>(group, circuit, ...[, ...])</p></td>
+<td><p>For given physical components and Stim circuit, make measurement data in Stim format.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.logical_error_probability_stats.html#iqm.qecs.experiments.analysis_helpers.post_process.logical_error_probability_stats" title="iqm.qecs.experiments.analysis_helpers.post_process.logical_error_probability_stats"><code class="xref py py-obj docutils literal notranslate"><span class="pre">logical_error_probability_stats</span></code></a>(errors, ...)</p></td>
+<td><p>Logical error probability and its confidence-interval half-widths, from a logical-errors array.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.ragged_sel.html#iqm.qecs.experiments.analysis_helpers.post_process.ragged_sel" title="iqm.qecs.experiments.analysis_helpers.post_process.ragged_sel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ragged_sel</span></code></a>(dataset, sel_dict)</p></td>
+<td><p>More powerful <code class="docutils literal notranslate"><span class="pre">xarray.Dataset.sel</span></code>, which affects ragged qubit MultiIndex arrays.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="iqm.qecs.experiments.analysis_helpers.noisy_circuit.stores_layer_durations.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">iqm.qecs.experiments.analysis_helpers.noisy_circuit.stores_layer_durations</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="iqm.qecs.experiments.analysis_helpers.post_process.LEAKED_SHOTS.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">iqm.qecs.experiments.analysis_helpers.post_process.LEAKED_SHOTS</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By IQM QECS developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022-2026, IQM Quantum Computers Oyj, Release 0.1.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on 2026-11-30.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

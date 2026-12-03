@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CircuitLayout &#8212; iqm-qecs 0.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/iqm.qecs.qpu.circuit_layout.CircuitLayout';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="components" href="iqm.qecs.qpu.components.html" />
+    <link rel="prev" title="iqm.qecs.qpu.circuit_layout.AllowedComponentNamePrefixes" href="iqm.qecs.qpu.circuit_layout.AllowedComponentNamePrefixes.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-qecs"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-qecs"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">iqm-qecs</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../API.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="iqm.qecs.html">qecs</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.codes.html">codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.compiler.html">compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.core.html">core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.decoders.html">decoders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.enums.html">enums</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.error_model.html">error_model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.experiments.html">experiments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.parameters.html">parameters</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="iqm.qecs.qpu.html">qpu</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.qpu.base.html">base</a></li>
+<li class="toctree-l4 current active has-children"><a class="reference internal" href="iqm.qecs.qpu.circuit_layout.html">circuit_layout</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.qpu.circuit_layout.AllowedComponentNamePrefixes.html">iqm.qecs.qpu.circuit_layout.AllowedComponentNamePrefixes</a></li>
+<li class="toctree-l5 current active"><a class="current reference internal" href="#">CircuitLayout</a></li>
+</ul>
+</details></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.qpu.components.html">components</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.qpu.geometry.html">geometry</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.qpu.mappings.html">mappings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.qpu.topologies.html">topologies</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.simulations.html">simulations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.surface_code.html">surface_code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.utils.html">utils</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Example notebooks</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/iqm.qecs.qpu.circuit_layout.CircuitLayout.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>CircuitLayout</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout"><code class="docutils literal notranslate"><span class="pre">CircuitLayout</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.qubit_map"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.qubit_map</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.from_qubit_count"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.from_qubit_count()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.from_component_names"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.from_component_names()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.component_name"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.component_name()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.is_empty"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.is_empty()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.contains"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.locus"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.locus()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.stim_index_of"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.stim_index_of()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.stim_indices"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.stim_indices</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.component_names"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.component_names</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.model_config"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.model_config</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.qubit_names"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.qubit_names</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.resonator_names"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.resonator_names</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="circuitlayout">
+<h1>CircuitLayout<a class="headerlink" href="#circuitlayout" title="Link to this heading">#</a></h1>
+<p>Module: <a class="reference internal" href="iqm.qecs.qpu.circuit_layout.html#module-iqm.qecs.qpu.circuit_layout" title="iqm.qecs.qpu.circuit_layout"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.qecs.qpu.circuit_layout</span></code></a></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">CircuitLayout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">qubit_map</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
+<p>A map of Stim circuit qubit indices to the position of the corresponding physical qubit in the layout.</p>
+<p>Three numbers identify the same component, and this class keeps them distinct:</p>
+<ul class="simple">
+<li><p>its <strong>Stim index</strong>, the position in <em>qubit_map</em>, which is the qubit index the Stim
+circuit refers to it by;</p></li>
+<li><p>its <strong>physical index</strong>, the value held at that position. Those are 0-indexed.</p></li>
+<li><p>its <strong>component index</strong>, the one-based number its name carries. Those (QB{x}) are 1-indexed.</p></li>
+</ul>
+<p>A non-negative physical index <code class="docutils literal notranslate"><span class="pre">n</span></code> stands for the component name <code class="docutils literal notranslate"><span class="pre">QB{n+1}</span></code> of a physical qubit.
+A negative physical index <code class="docutils literal notranslate"><span class="pre">-k</span></code> denotes the computational resonator <code class="docutils literal notranslate"><span class="pre">COMPR{k}</span></code>.
+The sole component of <code class="docutils literal notranslate"><span class="pre">CircuitLayout.from_component_names([&quot;QB9&quot;])</span></code> therefore has Stim
+index 0, physical index 8 and component index 9.</p>
+<p class="rubric">Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.component_names" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.component_names"><code class="xref py py-obj docutils literal notranslate"><span class="pre">component_names</span></code></a></p></td>
+<td><p>Names of the physical components, ordered by the Stim index each one runs as.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.model_config" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.model_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">model_config</span></code></a></p></td>
+<td><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.qubit_names" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.qubit_names"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qubit_names</span></code></a></p></td>
+<td><p>Names of the physical qubits, ordered by the Stim index each one runs as.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.resonator_names" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.resonator_names"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resonator_names</span></code></a></p></td>
+<td><p>Names of the computational resonators, ordered by the Stim index each one runs as.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.stim_indices" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.stim_indices"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stim_indices</span></code></a></p></td>
+<td><p>Stim qubit indices the layout runs, one per component, in circuit order.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.qubit_map" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.qubit_map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qubit_map</span></code></a></p></td>
+<td><p>Physical indices of each physical qubit, ordered by the Stim index each one runs as.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.component_name" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.component_name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">component_name</span></code></a></p></td>
+<td><p>Produce the component name corresponding to a physical index.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.contains" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.contains"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contains</span></code></a></p></td>
+<td><p>Tell whether the layout runs every one of the given components.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.from_component_names" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.from_component_names"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_component_names</span></code></a></p></td>
+<td><p>Build a layout from the names of the components running the Stim circuit.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.from_qubit_count" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.from_qubit_count"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_qubit_count</span></code></a></p></td>
+<td><p>Build a default layout over a circuit's qubits, running Stim qubit <code class="docutils literal notranslate"><span class="pre">i</span></code> as the ith qubit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.is_empty" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.is_empty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_empty</span></code></a></p></td>
+<td><p>Tell whether the layout runs no components at all.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.locus" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.locus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">locus</span></code></a></p></td>
+<td><p>Produce the component key identifying the components that run the given Stim qubits.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.stim_index_of" title="iqm.qecs.qpu.circuit_layout.CircuitLayout.stim_index_of"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stim_index_of</span></code></a></p></td>
+<td><p>Produce the Stim qubit index that the component with the given physical index runs as.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>qubit_map</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a><em>]</em>)</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.qubit_map">
+<span class="sig-name descname"><span class="pre">qubit_map</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.qubit_map" title="Link to this definition">#</a></dt>
+<dd><p>Physical indices of each physical qubit, ordered by the Stim index each one runs as.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.from_qubit_count">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_qubit_count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_qubits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/typing.html#typing.Self" title="(in Python v3.11)"><span class="pre">Self</span></a></span></span><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.from_qubit_count" title="Link to this definition">#</a></dt>
+<dd><p>Build a default layout over a circuit’s qubits, running Stim qubit <code class="docutils literal notranslate"><span class="pre">i</span></code> as the ith qubit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>num_qubits</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – Number of qubits the circuit uses.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The layout mapping every Stim index to the physical index of the same value.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/typing.html#typing.Self" title="(in Python v3.11)"><em>Self</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.from_component_names">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_component_names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">component_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.11)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/typing.html#typing.Self" title="(in Python v3.11)"><span class="pre">Self</span></a></span></span><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.from_component_names" title="Link to this definition">#</a></dt>
+<dd><p>Build a layout from the names of the components running the Stim circuit.</p>
+<p>Names other than <code class="docutils literal notranslate"><span class="pre">QB&lt;n&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">COMPR&lt;n&gt;</span></code> or a bare <code class="docutils literal notranslate"><span class="pre">&lt;n&gt;</span></code> are silently dropped, so every later name moves down
+one Stim index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>component_names</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.11)"><em>Iterable</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>]</em>) – Component names, ordered by Stim index.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The layout the recognized names describe.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/typing.html#typing.Self" title="(in Python v3.11)"><em>Self</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.component_name">
+<em class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">component_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">physical_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.component_name" title="Link to this definition">#</a></dt>
+<dd><p>Produce the component name corresponding to a physical index.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>physical_index</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – The physical index of the component.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">QB{n+1}</span></code> for a non-negative physical index <code class="docutils literal notranslate"><span class="pre">n</span></code>, <code class="docutils literal notranslate"><span class="pre">COMPR{-n}</span></code> for a negative value of <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.is_empty">
+<span class="sig-name descname"><span class="pre">is_empty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.is_empty" title="Link to this definition">#</a></dt>
+<dd><p>Tell whether the layout runs no components at all.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.contains">
+<span class="sig-name descname"><span class="pre">contains</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">physical_indices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.11)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.contains" title="Link to this definition">#</a></dt>
+<dd><p>Tell whether the layout runs every one of the given components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>physical_indices</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.11)"><em>Iterable</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a><em>]</em>) – Physical indices of the components to look for.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Whether the layout runs all of them. An empty layout runs none of them, so this
+is <code class="docutils literal notranslate"><span class="pre">False</span></code> for it unless <em>physical_indices</em> is empty too.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.locus">
+<span class="sig-name descname"><span class="pre">locus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">stim_indices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.locus" title="Link to this definition">#</a></dt>
+<dd><p>Produce the component key identifying the components that run the given Stim qubits.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>*stim_indices</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – Stim qubit indices of the components the key identifies.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Their physical indices, sorted ascending, which is the form the noise and
+calibration tables are keyed by.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><em>tuple</em></a>[<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>, …]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.stim_index_of">
+<span class="sig-name descname"><span class="pre">stim_index_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">physical_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.stim_index_of" title="Link to this definition">#</a></dt>
+<dd><p>Produce the Stim qubit index that the component with the given physical index runs as.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>physical_index</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – Physical index of the component to locate.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The Stim qubit index holding that component, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if the layout does not run that component at all.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.stim_indices">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">stim_indices</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.stim_indices" title="Link to this definition">#</a></dt>
+<dd><p>Stim qubit indices the layout runs, one per component, in circuit order.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.component_names">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">component_names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.component_names" title="Link to this definition">#</a></dt>
+<dd><p>Names of the physical components, ordered by the Stim index each one runs as.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></em><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.model_config" title="Link to this definition">#</a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.qubit_names">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">qubit_names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.qubit_names" title="Link to this definition">#</a></dt>
+<dd><p>Names of the physical qubits, ordered by the Stim index each one runs as.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="iqm.qecs.qpu.circuit_layout.CircuitLayout.resonator_names">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">resonator_names</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.resonator_names" title="Link to this definition">#</a></dt>
+<dd><p>Names of the computational resonators, ordered by the Stim index each one runs as.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p class="rubric">Inheritance</p>
+<div class="graphviz"><img src="../_images/inheritance-bc803e0282b4637185a93c9fd73310fadefd18a2.png" alt="Inheritance diagram of iqm.qecs.qpu.circuit_layout.CircuitLayout" usemap="#inheritance6bb0153eda" class="inheritance graphviz" /></div>
+<map id="inheritance6bb0153eda" name="inheritance6bb0153eda">
+<area shape="rect" id="node2" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout" target="_top" title="A map of Stim circuit qubit indices to the position of the corresponding physical qubit in the layout." alt="" coords="132,5,258,53"/>
+</map></section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="iqm.qecs.qpu.circuit_layout.AllowedComponentNamePrefixes.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">iqm.qecs.qpu.circuit_layout.AllowedComponentNamePrefixes</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="iqm.qecs.qpu.components.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">components</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout"><code class="docutils literal notranslate"><span class="pre">CircuitLayout</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.qubit_map"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.qubit_map</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.from_qubit_count"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.from_qubit_count()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.from_component_names"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.from_component_names()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.component_name"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.component_name()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.is_empty"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.is_empty()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.contains"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.contains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.locus"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.locus()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.stim_index_of"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.stim_index_of()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.stim_indices"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.stim_indices</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.component_names"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.component_names</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.model_config"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.model_config</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.qubit_names"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.qubit_names</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.qpu.circuit_layout.CircuitLayout.resonator_names"><code class="docutils literal notranslate"><span class="pre">CircuitLayout.resonator_names</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By IQM QECS developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022-2026, IQM Quantum Computers Oyj, Release 0.1.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on 2026-11-30.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

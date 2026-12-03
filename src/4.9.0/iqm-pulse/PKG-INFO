@@ -1,0 +1,97 @@
+Metadata-Version: 2.4
+Name: iqm-pulse
+Version: 16.1.0
+Summary: Library providing interface and implementations for quantum gates and pulse-level hardware instructions.
+Project-URL: Documentation, https://docs.iqm.tech/iqm-pulse/
+Project-URL: Homepage, https://pypi.org/project/iqm-pulse/
+Author-email: IQM Quantum Computers Oyj <info@iqm.tech>
+License-Expression: Apache-2.0 AND MIT
+License-File: LICENSE.txt
+Classifier: Development Status :: 4 - Beta
+Classifier: Intended Audience :: Science/Research
+Classifier: Programming Language :: Python :: 3 :: Only
+Classifier: Topic :: Scientific/Engineering :: Physics
+Requires-Python: <3.15,>=3.11
+Requires-Dist: iqm-data-definitions
+Requires-Dist: iqm-exa-common
+Requires-Dist: jinja2<4,>=3.1.6
+Requires-Dist: numpy<3,>=2.2
+Requires-Dist: python-rapidjson<2,>=1.25
+Requires-Dist: scipy-stubs
+Requires-Dist: scipy<2,>=1.13.0
+Requires-Dist: typing-extensions>=4.5.0
+Provides-Extra: pin-all
+Provides-Extra: pin-iqm
+Requires-Dist: annotated-types==0.7.0; extra == "pin-all"
+Requires-Dist: certifi==2026.10.19; extra == "pin-all"
+Requires-Dist: charset-normalizer==3.4.4; extra == "pin-all"
+Requires-Dist: idna==3.11; extra == "pin-all"
+Requires-Dist: iqm-data-definitions==3.3.0; extra == "pin-all"
+Requires-Dist: iqm-exa-common==29.2.0; extra == "pin-all"
+Requires-Dist: jinja2==3.1.6; extra == "pin-all"
+Requires-Dist: markupsafe==3.0.3; extra == "pin-all"
+Requires-Dist: numpy==2.3.5; extra == "pin-all"
+Requires-Dist: optype==0.15.0; extra == "pin-all"
+Requires-Dist: packaging==24.2; extra == "pin-all"
+Requires-Dist: pandas==2.3.3; extra == "pin-all"
+Requires-Dist: protobuf==6.33.6; extra == "pin-all"
+Requires-Dist: pydantic==2.12.5; extra == "pin-all"
+Requires-Dist: pydantic-core==2.41.5; extra == "pin-all"
+Requires-Dist: python-dateutil==2.9.0.post0; extra == "pin-all"
+Requires-Dist: python-dotenv==1.2.2; extra == "pin-all"
+Requires-Dist: python-rapidjson==1.25; extra == "pin-all"
+Requires-Dist: pytz==2024.1; extra == "pin-all"
+Requires-Dist: requests==2.32.3; extra == "pin-all"
+Requires-Dist: ruamel-yaml==0.17.32; extra == "pin-all"
+Requires-Dist: ruamel-yaml-clib==0.2.11; (python_full_version < '3.12' and platform_python_implementation == 'CPython') and extra == "pin-all"
+Requires-Dist: scipy==1.17.0; extra == "pin-all"
+Requires-Dist: scipy-stubs==1.16.0.0; extra == "pin-all"
+Requires-Dist: six==1.16.0; extra == "pin-all"
+Requires-Dist: types-protobuf==6.32.1.20251210; extra == "pin-all"
+Requires-Dist: types-requests==2.32.4.20260107; extra == "pin-all"
+Requires-Dist: types-six==1.17.0.20251009; extra == "pin-all"
+Requires-Dist: typing-extensions==4.15.0; extra == "pin-all"
+Requires-Dist: typing-inspection==0.4.2; extra == "pin-all"
+Requires-Dist: tzdata==2025.3; extra == "pin-all"
+Requires-Dist: urllib3==2.6.3; extra == "pin-all"
+Requires-Dist: xarray==2024.10.0; extra == "pin-all"
+Requires-Dist: iqm-data-definitions==3.3.0; extra == "pin-iqm"
+Requires-Dist: iqm-exa-common==29.2.0; extra == "pin-iqm"
+Description-Content-Type: text/markdown
+
+# IQM Pulse
+
+A Python library for building pulse-level instruction schedules for quantum computers,
+and for compiling quantum circuits into instruction schedules.
+
+## Installation
+
+> **Note:** [uv](https://docs.astral.sh/uv/) is highly recommended
+> for practical Python environment and package management.
+> The supported Python versions are
+> >=3.11, <3.15.
+
+```bash
+uv pip install iqm-pulse
+```
+
+### Reproducible installations
+
+For reproducible installations, pinned dependency extras
+are available:
+
+- `pin-iqm`: pins inter-IQM package dependencies to exact
+  co-released versions.
+- `pin-all`: like `pin-iqm`, but additionally pins all
+  transitive third-party dependencies.
+
+For example:
+
+```bash
+uv pip install "iqm-pulse[pin-all]"
+```
+
+> **Note:** This package was tested at release time for clean
+> installation with `uv 0.13.6` and `pip 25.1.1`.
+> Other versions are likely to work but are not verified
+> per release.

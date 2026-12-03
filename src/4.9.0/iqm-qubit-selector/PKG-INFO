@@ -1,0 +1,384 @@
+Metadata-Version: 2.4
+Name: iqm-qubit-selector
+Version: 2.1.0
+Summary: Enable optimal qubit layout selection within the QPU
+Project-URL: Documentation, https://docs.iqm.tech/iqm-qubit-selector/
+Project-URL: Homepage, https://pypi.org/project/iqm-qubit-selector/
+Author-email: IQM Quantum Computers Oyj <info@iqm.tech>
+License-Expression: Apache-2.0
+License-File: LICENSE.txt
+Classifier: Intended Audience :: Science/Research
+Classifier: Programming Language :: Python :: 3
+Classifier: Topic :: Scientific/Engineering :: Physics
+Requires-Python: <3.15,>=3.11
+Requires-Dist: iqm-client
+Requires-Dist: iqm-pulse
+Requires-Dist: iqm-station-control-client
+Requires-Dist: networkx<4,>=3
+Requires-Dist: numpy<3,>=2.2
+Requires-Dist: rustworkx<=1
+Provides-Extra: notebook
+Requires-Dist: iqm-client[cirq,qiskit,qrisp]; extra == 'notebook'
+Requires-Dist: matplotlib<4,>=3.6; extra == 'notebook'
+Requires-Dist: notebook<8,>=6.5.2; extra == 'notebook'
+Provides-Extra: notebook-pin-all
+Provides-Extra: notebook-pin-iqm
+Provides-Extra: pin-all
+Provides-Extra: pin-iqm
+Requires-Dist: annotated-types==0.7.0; extra == "notebook-pin-all"
+Requires-Dist: anyio==4.12.1; extra == "notebook-pin-all"
+Requires-Dist: appnope==0.1.4; (sys_platform == 'darwin') and extra == "notebook-pin-all"
+Requires-Dist: argon2-cffi==25.1.0; extra == "notebook-pin-all"
+Requires-Dist: argon2-cffi-bindings==25.1.0; extra == "notebook-pin-all"
+Requires-Dist: arrow==1.4.0; extra == "notebook-pin-all"
+Requires-Dist: asttokens==3.0.1; extra == "notebook-pin-all"
+Requires-Dist: async-lru==2.1.0; extra == "notebook-pin-all"
+Requires-Dist: attrs==22.2.0; extra == "notebook-pin-all"
+Requires-Dist: autoray==0.8.4; extra == "notebook-pin-all"
+Requires-Dist: babel==2.18.0; extra == "notebook-pin-all"
+Requires-Dist: beautifulsoup4==4.14.3; extra == "notebook-pin-all"
+Requires-Dist: bleach==6.3.0; extra == "notebook-pin-all"
+Requires-Dist: certifi==2026.10.19; extra == "notebook-pin-all"
+Requires-Dist: cffi==2.0.0; extra == "notebook-pin-all"
+Requires-Dist: charset-normalizer==3.4.4; extra == "notebook-pin-all"
+Requires-Dist: cirq-core==1.5.0; extra == "notebook-pin-all"
+Requires-Dist: colorama==0.4.6; (sys_platform == 'win32') and extra == "notebook-pin-all"
+Requires-Dist: comm==0.2.3; extra == "notebook-pin-all"
+Requires-Dist: contourpy==1.3.3; extra == "notebook-pin-all"
+Requires-Dist: cotengra==0.7.5; extra == "notebook-pin-all"
+Requires-Dist: cycler==0.12.1; extra == "notebook-pin-all"
+Requires-Dist: cytoolz==1.1.0; extra == "notebook-pin-all"
+Requires-Dist: debugpy==1.8.20; extra == "notebook-pin-all"
+Requires-Dist: decorator==5.2.1; extra == "notebook-pin-all"
+Requires-Dist: defusedxml==0.7.1; extra == "notebook-pin-all"
+Requires-Dist: dill==0.4.1; extra == "notebook-pin-all"
+Requires-Dist: duet==0.2.9; extra == "notebook-pin-all"
+Requires-Dist: executing==2.2.1; extra == "notebook-pin-all"
+Requires-Dist: fastjsonschema==2.21.2; extra == "notebook-pin-all"
+Requires-Dist: fonttools==4.61.1; extra == "notebook-pin-all"
+Requires-Dist: fqdn==1.5.1; extra == "notebook-pin-all"
+Requires-Dist: googleapis-common-protos==1.72.0; extra == "notebook-pin-all"
+Requires-Dist: grpcio==1.76.0; extra == "notebook-pin-all"
+Requires-Dist: h11==0.16.0; extra == "notebook-pin-all"
+Requires-Dist: httpcore==1.0.9; extra == "notebook-pin-all"
+Requires-Dist: httpx==0.28.1; extra == "notebook-pin-all"
+Requires-Dist: idna==3.11; extra == "notebook-pin-all"
+Requires-Dist: importlib-metadata==7.1.0; extra == "notebook-pin-all"
+Requires-Dist: ipykernel==7.1.0; extra == "notebook-pin-all"
+Requires-Dist: ipython==8.21.0; extra == "notebook-pin-all"
+Requires-Dist: iqm-client==37.1.0; extra == "notebook-pin-all"
+Requires-Dist: iqm-data-definitions==3.3.0; extra == "notebook-pin-all"
+Requires-Dist: iqm-exa-common==29.2.0; extra == "notebook-pin-all"
+Requires-Dist: iqm-pulla==17.0.0; extra == "notebook-pin-all"
+Requires-Dist: iqm-pulse==16.1.0; extra == "notebook-pin-all"
+Requires-Dist: iqm-station-control-client==15.1.0; extra == "notebook-pin-all"
+Requires-Dist: isoduration==20.11.0; extra == "notebook-pin-all"
+Requires-Dist: jax==0.7.1; extra == "notebook-pin-all"
+Requires-Dist: jaxlib==0.7.1; extra == "notebook-pin-all"
+Requires-Dist: jedi==0.18.2; extra == "notebook-pin-all"
+Requires-Dist: jinja2==3.1.6; extra == "notebook-pin-all"
+Requires-Dist: json5==0.13.0; extra == "notebook-pin-all"
+Requires-Dist: jsonpointer==3.0.0; extra == "notebook-pin-all"
+Requires-Dist: jsonschema==4.26.0; extra == "notebook-pin-all"
+Requires-Dist: jsonschema-specifications==2025.9.1; extra == "notebook-pin-all"
+Requires-Dist: jupyter-client==8.8.0; extra == "notebook-pin-all"
+Requires-Dist: jupyter-core==5.9.1; extra == "notebook-pin-all"
+Requires-Dist: jupyter-events==0.12.0; extra == "notebook-pin-all"
+Requires-Dist: jupyter-lsp==2.3.0; extra == "notebook-pin-all"
+Requires-Dist: jupyter-server==2.17.0; extra == "notebook-pin-all"
+Requires-Dist: jupyter-server-terminals==0.5.4; extra == "notebook-pin-all"
+Requires-Dist: jupyterlab==4.5.3; extra == "notebook-pin-all"
+Requires-Dist: jupyterlab-pygments==0.3.0; extra == "notebook-pin-all"
+Requires-Dist: jupyterlab-server==2.28.0; extra == "notebook-pin-all"
+Requires-Dist: kiwisolver==1.4.9; extra == "notebook-pin-all"
+Requires-Dist: lark==1.3.1; extra == "notebook-pin-all"
+Requires-Dist: llvmlite==0.46.0; extra == "notebook-pin-all"
+Requires-Dist: markupsafe==3.0.3; extra == "notebook-pin-all"
+Requires-Dist: matplotlib==3.10.8; extra == "notebook-pin-all"
+Requires-Dist: matplotlib-inline==0.2.1; extra == "notebook-pin-all"
+Requires-Dist: mistune==3.2.0; extra == "notebook-pin-all"
+Requires-Dist: ml-dtypes==0.5.4; extra == "notebook-pin-all"
+Requires-Dist: mpmath==1.3.0; extra == "notebook-pin-all"
+Requires-Dist: nbclient==0.5.13; extra == "notebook-pin-all"
+Requires-Dist: nbconvert==7.17.0; extra == "notebook-pin-all"
+Requires-Dist: nbformat==5.10.4; extra == "notebook-pin-all"
+Requires-Dist: nest-asyncio==1.6.0; extra == "notebook-pin-all"
+Requires-Dist: networkx==3.3; extra == "notebook-pin-all"
+Requires-Dist: notebook==7.5.3; extra == "notebook-pin-all"
+Requires-Dist: notebook-shim==0.2.4; extra == "notebook-pin-all"
+Requires-Dist: numba==0.63.1; extra == "notebook-pin-all"
+Requires-Dist: numpy==2.3.5; extra == "notebook-pin-all"
+Requires-Dist: opentelemetry-api==1.40.0; extra == "notebook-pin-all"
+Requires-Dist: opentelemetry-exporter-otlp==1.40.0; extra == "notebook-pin-all"
+Requires-Dist: opentelemetry-exporter-otlp-proto-common==1.40.0; extra == "notebook-pin-all"
+Requires-Dist: opentelemetry-exporter-otlp-proto-grpc==1.40.0; extra == "notebook-pin-all"
+Requires-Dist: opentelemetry-exporter-otlp-proto-http==1.40.0; extra == "notebook-pin-all"
+Requires-Dist: opentelemetry-proto==1.40.0; extra == "notebook-pin-all"
+Requires-Dist: opentelemetry-sdk==1.40.0; extra == "notebook-pin-all"
+Requires-Dist: opentelemetry-semantic-conventions==0.61b0; extra == "notebook-pin-all"
+Requires-Dist: opt-einsum==3.4.0; extra == "notebook-pin-all"
+Requires-Dist: optype==0.15.0; extra == "notebook-pin-all"
+Requires-Dist: ordered-set==4.1.0; extra == "notebook-pin-all"
+Requires-Dist: overrides==7.7.0; (python_full_version < '3.12') and extra == "notebook-pin-all"
+Requires-Dist: packaging==24.2; extra == "notebook-pin-all"
+Requires-Dist: pandas==2.3.3; extra == "notebook-pin-all"
+Requires-Dist: pandocfilters==1.5.1; extra == "notebook-pin-all"
+Requires-Dist: parso==0.8.5; extra == "notebook-pin-all"
+Requires-Dist: pexpect==4.9.0; (sys_platform != 'win32') and extra == "notebook-pin-all"
+Requires-Dist: pillow==13.0.0; extra == "notebook-pin-all"
+Requires-Dist: platformdirs==4.5.1; extra == "notebook-pin-all"
+Requires-Dist: ply==3.11; extra == "notebook-pin-all"
+Requires-Dist: prometheus-client==0.21.0; extra == "notebook-pin-all"
+Requires-Dist: prompt-toolkit==3.0.52; extra == "notebook-pin-all"
+Requires-Dist: protobuf==6.33.6; extra == "notebook-pin-all"
+Requires-Dist: psutil==7.2.2; extra == "notebook-pin-all"
+Requires-Dist: ptyprocess==0.7.0; ((os_name != 'nt') or (sys_platform != 'win32')) and extra == "notebook-pin-all"
+Requires-Dist: pure-eval==0.2.3; extra == "notebook-pin-all"
+Requires-Dist: pycparser==3.0; ((implementation_name == 'pypy') and (implementation_name != 'PyPy')) and extra == "notebook-pin-all"
+Requires-Dist: pydantic==2.12.5; extra == "notebook-pin-all"
+Requires-Dist: pydantic-core==2.41.5; extra == "notebook-pin-all"
+Requires-Dist: pygments==2.19.2; extra == "notebook-pin-all"
+Requires-Dist: pylatex==1.4.2; extra == "notebook-pin-all"
+Requires-Dist: pylatexenc==2.10; extra == "notebook-pin-all"
+Requires-Dist: pymatching==2.3.1; extra == "notebook-pin-all"
+Requires-Dist: pyparsing==3.3.2; extra == "notebook-pin-all"
+Requires-Dist: python-dateutil==2.9.0.post0; extra == "notebook-pin-all"
+Requires-Dist: python-dotenv==1.2.2; extra == "notebook-pin-all"
+Requires-Dist: python-json-logger==2.0.4; extra == "notebook-pin-all"
+Requires-Dist: python-rapidjson==1.25; extra == "notebook-pin-all"
+Requires-Dist: pytz==2024.1; extra == "notebook-pin-all"
+Requires-Dist: pywinpty==3.0.2; (os_name == 'nt') and extra == "notebook-pin-all"
+Requires-Dist: pyyaml==6.0.3; extra == "notebook-pin-all"
+Requires-Dist: pyzmq==27.1.0; extra == "notebook-pin-all"
+Requires-Dist: qiskit==2.1.2; extra == "notebook-pin-all"
+Requires-Dist: qiskit-aer==0.17.2; extra == "notebook-pin-all"
+Requires-Dist: qrisp==0.9.5; extra == "notebook-pin-all"
+Requires-Dist: quimb==1.12.1; extra == "notebook-pin-all"
+Requires-Dist: referencing==0.37.0; extra == "notebook-pin-all"
+Requires-Dist: requests==2.32.3; extra == "notebook-pin-all"
+Requires-Dist: rfc3339-validator==0.1.4; extra == "notebook-pin-all"
+Requires-Dist: rfc3986-validator==0.1.1; extra == "notebook-pin-all"
+Requires-Dist: rfc3987-syntax==1.1.0; extra == "notebook-pin-all"
+Requires-Dist: rpds-py==0.30.0; extra == "notebook-pin-all"
+Requires-Dist: ruamel-yaml==0.17.32; extra == "notebook-pin-all"
+Requires-Dist: ruamel-yaml-clib==0.2.11; (python_full_version < '3.12' and platform_python_implementation == 'CPython') and extra == "notebook-pin-all"
+Requires-Dist: rustworkx==0.17.1; extra == "notebook-pin-all"
+Requires-Dist: scipy==1.17.0; extra == "notebook-pin-all"
+Requires-Dist: scipy-stubs==1.16.0.0; extra == "notebook-pin-all"
+Requires-Dist: send2trash==2.1.0; extra == "notebook-pin-all"
+Requires-Dist: setuptools==80.10.2; extra == "notebook-pin-all"
+Requires-Dist: six==1.16.0; extra == "notebook-pin-all"
+Requires-Dist: sortedcontainers==2.4.0; extra == "notebook-pin-all"
+Requires-Dist: soupsieve==2.8.3; extra == "notebook-pin-all"
+Requires-Dist: stack-data==0.6.3; extra == "notebook-pin-all"
+Requires-Dist: stevedore==5.6.0; extra == "notebook-pin-all"
+Requires-Dist: stim==1.16.0; extra == "notebook-pin-all"
+Requires-Dist: sympy==1.12; extra == "notebook-pin-all"
+Requires-Dist: terminado==0.18.1; extra == "notebook-pin-all"
+Requires-Dist: tinycss2==1.4.0; extra == "notebook-pin-all"
+Requires-Dist: toolz==1.1.0; extra == "notebook-pin-all"
+Requires-Dist: tornado==6.5.4; extra == "notebook-pin-all"
+Requires-Dist: tqdm==4.67.2; extra == "notebook-pin-all"
+Requires-Dist: traitlets==5.9.0; extra == "notebook-pin-all"
+Requires-Dist: types-protobuf==6.32.1.20251210; extra == "notebook-pin-all"
+Requires-Dist: types-requests==2.32.4.20260107; extra == "notebook-pin-all"
+Requires-Dist: types-six==1.17.0.20251009; extra == "notebook-pin-all"
+Requires-Dist: types-tqdm==4.67.2.20260202; extra == "notebook-pin-all"
+Requires-Dist: typing-extensions==4.15.0; extra == "notebook-pin-all"
+Requires-Dist: typing-inspection==0.4.2; extra == "notebook-pin-all"
+Requires-Dist: tzdata==2025.3; extra == "notebook-pin-all"
+Requires-Dist: uri-template==1.3.0; extra == "notebook-pin-all"
+Requires-Dist: urllib3==2.6.3; extra == "notebook-pin-all"
+Requires-Dist: wcwidth==0.5.3; extra == "notebook-pin-all"
+Requires-Dist: webcolors==25.10.0; extra == "notebook-pin-all"
+Requires-Dist: webencodings==0.5.1; extra == "notebook-pin-all"
+Requires-Dist: websocket-client==1.9.0; extra == "notebook-pin-all"
+Requires-Dist: xarray==2024.10.0; extra == "notebook-pin-all"
+Requires-Dist: zipp==3.23.0; extra == "notebook-pin-all"
+Requires-Dist: iqm-client[cirq,qiskit,qrisp]==37.1.0; extra == "notebook-pin-iqm"
+Requires-Dist: iqm-data-definitions==3.3.0; extra == "notebook-pin-iqm"
+Requires-Dist: iqm-exa-common==29.2.0; extra == "notebook-pin-iqm"
+Requires-Dist: iqm-pulla==17.0.0; extra == "notebook-pin-iqm"
+Requires-Dist: iqm-pulse==16.1.0; extra == "notebook-pin-iqm"
+Requires-Dist: iqm-station-control-client==15.1.0; extra == "notebook-pin-iqm"
+Requires-Dist: matplotlib<4,>=3.6; extra == "notebook-pin-iqm"
+Requires-Dist: notebook<8,>=6.5.2; extra == "notebook-pin-iqm"
+Requires-Dist: annotated-types==0.7.0; extra == "pin-all"
+Requires-Dist: certifi==2026.10.19; extra == "pin-all"
+Requires-Dist: charset-normalizer==3.4.4; extra == "pin-all"
+Requires-Dist: colorama==0.4.6; (sys_platform == 'win32') and extra == "pin-all"
+Requires-Dist: googleapis-common-protos==1.72.0; extra == "pin-all"
+Requires-Dist: grpcio==1.76.0; extra == "pin-all"
+Requires-Dist: idna==3.11; extra == "pin-all"
+Requires-Dist: importlib-metadata==7.1.0; extra == "pin-all"
+Requires-Dist: iqm-client==37.1.0; extra == "pin-all"
+Requires-Dist: iqm-data-definitions==3.3.0; extra == "pin-all"
+Requires-Dist: iqm-exa-common==29.2.0; extra == "pin-all"
+Requires-Dist: iqm-pulla==17.0.0; extra == "pin-all"
+Requires-Dist: iqm-pulse==16.1.0; extra == "pin-all"
+Requires-Dist: iqm-station-control-client==15.1.0; extra == "pin-all"
+Requires-Dist: jinja2==3.1.6; extra == "pin-all"
+Requires-Dist: markupsafe==3.0.3; extra == "pin-all"
+Requires-Dist: networkx==3.3; extra == "pin-all"
+Requires-Dist: numpy==2.3.5; extra == "pin-all"
+Requires-Dist: opentelemetry-api==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-exporter-otlp==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-exporter-otlp-proto-common==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-exporter-otlp-proto-grpc==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-exporter-otlp-proto-http==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-proto==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-sdk==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-semantic-conventions==0.61b0; extra == "pin-all"
+Requires-Dist: optype==0.15.0; extra == "pin-all"
+Requires-Dist: packaging==24.2; extra == "pin-all"
+Requires-Dist: pandas==2.3.3; extra == "pin-all"
+Requires-Dist: protobuf==6.33.6; extra == "pin-all"
+Requires-Dist: pydantic==2.12.5; extra == "pin-all"
+Requires-Dist: pydantic-core==2.41.5; extra == "pin-all"
+Requires-Dist: pylatexenc==2.10; extra == "pin-all"
+Requires-Dist: python-dateutil==2.9.0.post0; extra == "pin-all"
+Requires-Dist: python-dotenv==1.2.2; extra == "pin-all"
+Requires-Dist: python-rapidjson==1.25; extra == "pin-all"
+Requires-Dist: pytz==2024.1; extra == "pin-all"
+Requires-Dist: pyyaml==6.0.3; extra == "pin-all"
+Requires-Dist: requests==2.32.3; extra == "pin-all"
+Requires-Dist: ruamel-yaml==0.17.32; extra == "pin-all"
+Requires-Dist: ruamel-yaml-clib==0.2.11; (python_full_version < '3.12' and platform_python_implementation == 'CPython') and extra == "pin-all"
+Requires-Dist: rustworkx==0.17.1; extra == "pin-all"
+Requires-Dist: scipy==1.17.0; extra == "pin-all"
+Requires-Dist: scipy-stubs==1.16.0.0; extra == "pin-all"
+Requires-Dist: six==1.16.0; extra == "pin-all"
+Requires-Dist: tqdm==4.67.2; extra == "pin-all"
+Requires-Dist: types-protobuf==6.32.1.20251210; extra == "pin-all"
+Requires-Dist: types-requests==2.32.4.20260107; extra == "pin-all"
+Requires-Dist: types-six==1.17.0.20251009; extra == "pin-all"
+Requires-Dist: types-tqdm==4.67.2.20260202; extra == "pin-all"
+Requires-Dist: typing-extensions==4.15.0; extra == "pin-all"
+Requires-Dist: typing-inspection==0.4.2; extra == "pin-all"
+Requires-Dist: tzdata==2025.3; extra == "pin-all"
+Requires-Dist: urllib3==2.6.3; extra == "pin-all"
+Requires-Dist: xarray==2024.10.0; extra == "pin-all"
+Requires-Dist: zipp==3.23.0; extra == "pin-all"
+Requires-Dist: iqm-client==37.1.0; extra == "pin-iqm"
+Requires-Dist: iqm-data-definitions==3.3.0; extra == "pin-iqm"
+Requires-Dist: iqm-exa-common==29.2.0; extra == "pin-iqm"
+Requires-Dist: iqm-pulla==17.0.0; extra == "pin-iqm"
+Requires-Dist: iqm-pulse==16.1.0; extra == "pin-iqm"
+Requires-Dist: iqm-station-control-client==15.1.0; extra == "pin-iqm"
+Description-Content-Type: text/markdown
+
+# IQM Qubit Selector
+
+Picks the best set of qubits on an IQM QPU to run a given circuit on.
+
+Gate and readout fidelities vary from qubit to qubit and from coupler to
+coupler, so where a circuit runs matters. IQM Qubit Selector enumerates the
+placements the QPU's couplings allow and ranks them with the latest
+calibration metrics, without transpiling the circuit for any candidate.
+
+## Quick start
+
+```python
+from math import pi
+
+from iqm.iqm_client import IQMClient
+from iqm.pulse import Circuit
+from iqm.pulse.circuit_operations import CircuitOperationList
+from iqm.qubit_selector.core import select_layout
+
+client = IQMClient.from_url("https://resonance.iqm.tech/", quantum_computer="garnet")
+
+# A three-qubit GHZ circuit on placeholder qubits QB1..QB3
+builder = CircuitOperationList(num_qubits=3)
+builder.prx(pi / 2, 0.0, 0)
+for i in range(1, 3):
+    builder.prx(pi / 2, 0.0, i)
+    builder.cz(i - 1, i)
+circuit = Circuit(name="ghz", instructions=tuple(builder))
+
+# The architecture and its calibration metrics are fetched from the client
+for layout, error in select_layout(circuit, client=client, num_layouts=3):
+    print(layout, f"{error:.2%}")
+```
+
+Set the `IQM_TOKEN` environment variable to your API token before connecting.
+To place several circuits, fetch the architecture and metrics once and pass
+them instead of the client, as `select_layout(circuit, arch, metrics)`. This
+also works without a client, e.g. with metrics measured offline.
+
+## Features
+
+- **SDK-agnostic.** The core, `iqm.qubit_selector.core`, works on an
+  `iqm.pulse.Circuit`, so circuits from IQM Pulse, Qiskit, Cirq and Qrisp
+  are all placed with the same call.
+- **Calibration-aware.** Layouts are ranked by an error budget built from
+  two-qubit, single-qubit and, optionally, readout fidelities.
+  `score_layouts` returns the breakdown for every candidate.
+- **Crystal and Star QPUs.** On Star QPUs the resonator is handled
+  automatically; no extra arguments are needed.
+- **Extensible.** The coupling graph, enumerators and cost model can be used
+  on their own, or replaced with your own.
+
+Version 2.0 replaces the Qiskit-based `iqm.qubit_selector.qubit_selector` and
+`iqm.qubit_selector.qiskit_utils` modules with `iqm.qubit_selector.core`. The
+old modules are removed and there is no compatibility layer; see the changelog
+for how to port existing code.
+
+## Documentation
+
+The user guide, API reference and example notebooks are at
+[docs.iqm.tech/iqm-qubit-selector](https://docs.iqm.tech/iqm-qubit-selector/).
+
+## Installation
+
+> **Note:** [uv](https://docs.astral.sh/uv/) is highly recommended
+> for practical Python environment and package management.
+> The supported Python versions are
+> >=3.11, <3.15.
+
+```bash
+uv pip install iqm-qubit-selector
+```
+
+### Optional extras
+
+The following optional extras are available:
+
+- `notebook`: Qiskit, Cirq and Qrisp support, and Jupyter for the notebooks
+
+All extras are inter-compatible and each adds more dependencies
+on top of the base install. To install all of them:
+
+```bash
+uv pip install "iqm-qubit-selector[notebook]"
+```
+
+### Reproducible installations
+
+For reproducible installations, pinned dependency extras
+are available:
+
+- `pin-iqm`: pins inter-IQM package dependencies to exact
+  co-released versions.
+- `pin-all`: like `pin-iqm`, but additionally pins all
+  transitive third-party dependencies.
+
+These can be combined with other extras. The following
+combined extras are available:
+
+- `notebook-pin-iqm`
+- `notebook-pin-all`
+
+For example:
+
+```bash
+uv pip install "iqm-qubit-selector[notebook-pin-all]"
+```
+
+All extras are inter-compatible, so you can combine multiple
+extras with pinning as needed.
+
+> **Note:** This package was tested at release time for clean
+> installation with `uv 0.13.6` and `pip 25.1.1`.
+> Other versions are likely to work but are not verified
+> per release.

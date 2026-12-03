@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>IdlingRateMechanism &#8212; iqm-qecs 0.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="mechanism" href="iqm.qecs.error_model.mechanisms.mechanism.html" />
+    <link rel="prev" title="IdlingRate" href="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRate.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-qecs"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-qecs"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">iqm-qecs</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../API.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="iqm.qecs.html">qecs</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.codes.html">codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.compiler.html">compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.core.html">core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.decoders.html">decoders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.enums.html">enums</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="iqm.qecs.error_model.html">error_model</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.data.html">data</a></li>
+<li class="toctree-l4 current active has-children"><a class="reference internal" href="iqm.qecs.error_model.mechanisms.html">mechanisms</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.error_model.mechanisms.channel_scale.html">channel_scale</a></li>
+<li class="toctree-l5 current active has-children"><a class="reference internal" href="iqm.qecs.error_model.mechanisms.idling_rate.html">idling_rate</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.error_model.mechanisms.idling_rate.is_coherence_channel.html">iqm.qecs.error_model.mechanisms.idling_rate.is_coherence_channel</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRate.html">IdlingRate</a></li>
+<li class="toctree-l6 current active"><a class="current reference internal" href="#">IdlingRateMechanism</a></li>
+</ul>
+</details></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.error_model.mechanisms.mechanism.html">mechanism</a></li>
+</ul>
+</details></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.noise_channel.html">noise_channel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.noise_channels.html">noise_channels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.noise_model.html">noise_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.noise_rates.html">noise_rates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.physics.html">physics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.html">qpu_metrics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.experiments.html">experiments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.parameters.html">parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.qpu.html">qpu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.simulations.html">simulations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.surface_code.html">surface_code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.utils.html">utils</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Example notebooks</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>IdlingRateMechanism</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism"><code class="docutils literal notranslate"><span class="pre">IdlingRateMechanism</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.rate"><code class="docutils literal notranslate"><span class="pre">IdlingRateMechanism.rate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.scale_echo"><code class="docutils literal notranslate"><span class="pre">IdlingRateMechanism.scale_echo</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.model_config"><code class="docutils literal notranslate"><span class="pre">IdlingRateMechanism.model_config</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.values"><code class="docutils literal notranslate"><span class="pre">IdlingRateMechanism.values()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.scale_noise_model"><code class="docutils literal notranslate"><span class="pre">IdlingRateMechanism.scale_noise_model()</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="idlingratemechanism">
+<h1>IdlingRateMechanism<a class="headerlink" href="#idlingratemechanism" title="Link to this heading">#</a></h1>
+<p>Module: <a class="reference internal" href="iqm.qecs.error_model.mechanisms.idling_rate.html#module-iqm.qecs.error_model.mechanisms.idling_rate" title="iqm.qecs.error_model.mechanisms.idling_rate"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.qecs.error_model.mechanisms.idling_rate</span></code></a></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">IdlingRateMechanism</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">display</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRate.html#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRate" title="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRate"><span class="pre">IdlingRate</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_echo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="iqm.qecs.error_model.mechanisms.mechanism.Mechanism.html#iqm.qecs.error_model.mechanisms.mechanism.Mechanism" title="iqm.qecs.error_model.mechanisms.mechanism.Mechanism"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mechanism</span></code></a></p>
+<p>A mechanism stored as a relaxation time, perturbed through the rate behind it.</p>
+<p>Both rates live inside <code class="docutils literal notranslate"><span class="pre">t2</span></code> through <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">T_2</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">/</span> <span class="pre">(2</span> <span class="pre">T_1)</span> <span class="pre">+</span> <span class="pre">Gamma_phi</span></code>, so scaling the
+times directly would drag dephasing along with relaxation. The rates are scaled instead, then
+written back as times.</p>
+<p class="rubric">Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.model_config" title="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.model_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">model_config</span></code></a></p></td>
+<td><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.rate" title="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.rate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rate</span></code></a></p></td>
+<td><p>Which of the two rates this mechanism owns.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.scale_echo" title="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.scale_echo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale_echo</span></code></a></p></td>
+<td><p>Whether a dephasing perturbation also moves the echo dephasing rate.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Identifier of the mechanism, used as a key in tables and results.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">display</span></code></p></td>
+<td><p>Name for tables and plots.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.scale_noise_model" title="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.scale_noise_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scale_noise_model</span></code></a></p></td>
+<td><p>Multiply this rate by <em>factor</em> in every coherence channel, holding the other rate.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.values" title="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.values"><code class="xref py py-obj docutils literal notranslate"><span class="pre">values</span></code></a></p></td>
+<td><p>Read this rate, in 1/s, for every idling component.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a>)</p></li>
+<li><p><strong>display</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a>)</p></li>
+<li><p><strong>rate</strong> (<a class="reference internal" href="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRate.html#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRate" title="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRate"><em>IdlingRate</em></a>)</p></li>
+<li><p><strong>scale_echo</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.rate">
+<span class="sig-name descname"><span class="pre">rate</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRate.html#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRate" title="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRate"><span class="pre">IdlingRate</span></a></em><a class="headerlink" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.rate" title="Link to this definition">#</a></dt>
+<dd><p>Which of the two rates this mechanism owns.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.scale_echo">
+<span class="sig-name descname"><span class="pre">scale_echo</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></em><a class="headerlink" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.scale_echo" title="Link to this definition">#</a></dt>
+<dd><p>Whether a dephasing perturbation also moves the echo dephasing rate.</p>
+<p><code class="docutils literal notranslate"><span class="pre">False</span></code> perturbs the bare <code class="docutils literal notranslate"><span class="pre">t2</span></code> alone. No effect on a relaxation mechanism, which enters
+both times through <code class="docutils literal notranslate"><span class="pre">Gamma_1</span> <span class="pre">/</span> <span class="pre">2</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'extra':</span> <span class="pre">'forbid',</span> <span class="pre">'frozen':</span> <span class="pre">True}</span></em><a class="headerlink" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.model_config" title="Link to this definition">#</a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.values">
+<span class="sig-name descname"><span class="pre">values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="iqm.qecs.error_model.noise_model.NoiseModel.html#iqm.qecs.error_model.noise_model.NoiseModel" title="iqm.qecs.error_model.noise_model.NoiseModel"><span class="pre">NoiseModel</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">np.ndarray</span></span></span><a class="headerlink" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.values" title="Link to this definition">#</a></dt>
+<dd><p>Read this rate, in 1/s, for every idling component.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model</strong> (<a class="reference internal" href="iqm.qecs.error_model.noise_model.NoiseModel.html#iqm.qecs.error_model.noise_model.NoiseModel" title="iqm.qecs.error_model.noise_model.NoiseModel"><em>NoiseModel</em></a>) – The model to read.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One rate per component, from the first coherence channel; all of them carry the same
+times. Empty when the model carries none.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.scale_noise_model">
+<span class="sig-name descname"><span class="pre">scale_noise_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="iqm.qecs.error_model.noise_model.NoiseModel.html#iqm.qecs.error_model.noise_model.NoiseModel" title="iqm.qecs.error_model.noise_model.NoiseModel"><span class="pre">NoiseModel</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="iqm.qecs.error_model.noise_model.NoiseModel.html#iqm.qecs.error_model.noise_model.NoiseModel" title="iqm.qecs.error_model.noise_model.NoiseModel"><span class="pre">NoiseModel</span></a></span></span><a class="headerlink" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.scale_noise_model" title="Link to this definition">#</a></dt>
+<dd><p>Multiply this rate by <em>factor</em> in every coherence channel, holding the other rate.</p>
+<p>Any other idling channel is left exactly as it was, so adding one is safe both ways.</p>
+<p>A component calibrated with <code class="docutils literal notranslate"><span class="pre">t2</span></code> above <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">t1</span></code> is rewritten even at <code class="docutils literal notranslate"><span class="pre">factor</span> <span class="pre">=</span> <span class="pre">1</span></code>:
+<code class="xref py py-func docutils literal notranslate"><span class="pre">get_dephasing_rate()</span></code> reports zero there rather than a negative rate, so the times
+come back as <code class="docutils literal notranslate"><span class="pre">t2</span> <span class="pre">==</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">t1</span></code>. No shipped calibration has such a component, but measurement
+noise can produce one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> (<a class="reference internal" href="iqm.qecs.error_model.noise_model.NoiseModel.html#iqm.qecs.error_model.noise_model.NoiseModel" title="iqm.qecs.error_model.noise_model.NoiseModel"><em>NoiseModel</em></a>) – The model to perturb. It is read, never modified.</p></li>
+<li><p><strong>factor</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a>) – Multiplier applied to this rate alone.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new model, leaving <em>model</em> unchanged.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="iqm.qecs.error_model.noise_model.NoiseModel.html#iqm.qecs.error_model.noise_model.NoiseModel" title="iqm.qecs.error_model.noise_model.NoiseModel"><em>NoiseModel</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p class="rubric">Inheritance</p>
+<div class="graphviz"><img src="../_images/inheritance-66bab0137a6c44eb0e8cb360d035c4f5b0012b8e.png" alt="Inheritance diagram of iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism" usemap="#inheritance0f47f8e65f" class="inheritance graphviz" /></div>
+<map id="inheritance0f47f8e65f" name="inheritance0f47f8e65f">
+<area shape="rect" id="node3" href="iqm.qecs.error_model.mechanisms.mechanism.Mechanism.html#iqm.qecs.error_model.mechanisms.mechanism.Mechanism" target="_top" title="One physical noise parameter of a model, readable and scalable on its own." alt="" coords="132,5,245,53"/>
+<area shape="rect" id="node2" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism" target="_top" title="A mechanism stored as a relaxation time, perturbed through the rate behind it." alt="" coords="263,5,456,53"/>
+</map></section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="iqm.qecs.error_model.mechanisms.idling_rate.IdlingRate.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">IdlingRate</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="iqm.qecs.error_model.mechanisms.mechanism.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">mechanism</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism"><code class="docutils literal notranslate"><span class="pre">IdlingRateMechanism</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.rate"><code class="docutils literal notranslate"><span class="pre">IdlingRateMechanism.rate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.scale_echo"><code class="docutils literal notranslate"><span class="pre">IdlingRateMechanism.scale_echo</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.model_config"><code class="docutils literal notranslate"><span class="pre">IdlingRateMechanism.model_config</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.values"><code class="docutils literal notranslate"><span class="pre">IdlingRateMechanism.values()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.mechanisms.idling_rate.IdlingRateMechanism.scale_noise_model"><code class="docutils literal notranslate"><span class="pre">IdlingRateMechanism.scale_noise_model()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By IQM QECS developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022-2026, IQM Quantum Computers Oyj, Release 0.1.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on 2026-11-30.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

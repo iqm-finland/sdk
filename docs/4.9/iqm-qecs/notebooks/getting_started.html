@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Getting started &#8212; iqm-qecs 0.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/getting_started';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="QEC experiments in depth" href="experiments_in_depth.html" />
+    <link rel="prev" title="Example notebooks of QEC software" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-qecs"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-qecs"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">iqm-qecs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">API Reference</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Example notebooks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Getting started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments_in_depth.html">QEC experiments in depth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="simulations.html">Simulations</a></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notebooks/getting_started.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Getting started</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">1. Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-an-experiment">2. Create an experiment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-the-code-and-choose-the-qubits">3. Inspect the code and choose the qubits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-the-experiment">4. Run the experiment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analyze-the-results">5. Analyze the results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sweep-additional-parameters">6. Sweep additional parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analyze-a-past-run-again">7. Analyze a past run again</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-surface-code">8. The surface code</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="getting-started">
+<h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h1>
+<p>IQM QECS builds, runs and analyzes quantum error correction (QEC) experiments on IQM quantum computers. Every
+experiment follows the same four steps: create it, set its options, run or simulate it, and analyze the results.
+This notebook runs a memory experiment on the repetition code and covers the options you change most often:</p>
+<ol class="arabic simple">
+<li><p>Setup: connect to the quantum computer and load its calibration.</p></li>
+<li><p>Create an experiment and set its options.</p></li>
+<li><p>Inspect the code and choose the qubits it runs on.</p></li>
+<li><p>Run the experiment, or simulate it.</p></li>
+<li><p>Analyze the results.</p></li>
+<li><p>Sweep additional parameters.</p></li>
+<li><p>Analyze a past run again.</p></li>
+<li><p>Run the same workflow for the surface code.</p></li>
+</ol>
+<p>The <a class="reference internal" href="experiments_in_depth.html"><span class="std std-doc">QEC experiments in depth</span></a> tutorial explains the analysis plots, decoders,
+noise models and leakage post-selection. The <a class="reference internal" href="simulations.html"><span class="std std-doc">Simulations</span></a> tutorial explains how to simulate QEC codes
+without a QPU.</p>
+<section id="setup">
+<h2>1. Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
+<p>Set the <code class="docutils literal notranslate"><span class="pre">IQM_TOKEN</span></code> environment variable to your IQM Resonance API token before starting the notebook. The client
+reads it from there, so the token never appears in the notebook.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">exa.core</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">exa.core.provider.provider</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_iqm_server_runtime</span>
+
+<span class="n">init_iqm_server_runtime</span><span class="p">(</span>
+    <span class="n">iqm_server_url</span><span class="o">=</span><span class="s2">&quot;https://resonance.iqm.tech&quot;</span><span class="p">,</span>
+    <span class="n">quantum_computer</span><span class="o">=</span><span class="s2">&quot;garnet&quot;</span><span class="p">,</span>
+    <span class="n">username</span><span class="o">=</span><span class="s2">&quot;&lt;username&gt;&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Experiments read their settings from an observation stash, populated by a list of loading rules:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">GetCalibrationSet(&quot;default&quot;)</span></code> loads the current calibration of the QPU: gate and readout parameters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GetQualityMetricSet(&quot;default&quot;)</span></code> loads the quality metrics of that calibration, such as gate fidelities and
+coherence times. QECS builds the noise model of the circuits from them, which the decoder needs to weigh the
+possible errors.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ec</span><span class="o">.</span><span class="n">set_global_observation_stash</span><span class="p">([</span><span class="n">ec</span><span class="o">.</span><span class="n">GetCalibrationSet</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">),</span> <span class="n">ec</span><span class="o">.</span><span class="n">GetQualityMetricSet</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">)])</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="create-an-experiment">
+<h2>2. Create an experiment<a class="headerlink" href="#create-an-experiment" title="Link to this heading">#</a></h2>
+<p>A memory experiment prepares a logical state, repeats a number of QEC cycles, each measuring all stabilizers of the
+code, and finally measures the data qubits to check whether the logical state survived. The decoder uses the
+stabilizer measurements to correct the final measurement. <code class="docutils literal notranslate"><span class="pre">RepetitionCodeMemoryExperiment</span></code> sweeps the number of
+cycles, and fits the logical error rate per cycle to the logical error probability at each cycle count.
+<code class="docutils literal notranslate"><span class="pre">RepetitionCodeMemoryPointExperiment</span></code> runs a single cycle count instead. That gives the logical error probability
+after that many cycles, but not the logical error rate per cycle, which takes several cycle counts to estimate.</p>
+<p>The experiment options show every setting and its default:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qecs.experiments</span><span class="w"> </span><span class="kn">import</span> <span class="n">RepetitionCodeMemoryExperiment</span>
+
+<span class="n">rep_exp</span> <span class="o">=</span> <span class="n">RepetitionCodeMemoryExperiment</span><span class="p">()</span>
+<span class="n">rep_exp</span><span class="o">.</span><span class="n">options</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The options you change most often are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">code</span></code>: the options of the code. For the repetition code, <code class="docutils literal notranslate"><span class="pre">distance</span></code> is the number of data qubits and <code class="docutils literal notranslate"><span class="pre">basis</span></code>
+the basis of its stabilizers, <code class="docutils literal notranslate"><span class="pre">&quot;Z&quot;</span></code> to protect against bit flips (<span class="math notranslate nohighlight">\(X\)</span> errors) or <code class="docutils literal notranslate"><span class="pre">&quot;X&quot;</span></code> against phase flips
+(<span class="math notranslate nohighlight">\(Z\)</span> errors). A larger distance protects better but needs more qubits.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">initial_state</span></code>: the logical state to preserve. It has to be an eigenstate of the logical observable, <code class="docutils literal notranslate"><span class="pre">&quot;0&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;1&quot;</span></code> for <span class="math notranslate nohighlight">\(|0\rangle_L\)</span> or <span class="math notranslate nohighlight">\(|1\rangle_L\)</span> in the <code class="docutils literal notranslate"><span class="pre">&quot;Z&quot;</span></code> basis, and <code class="docutils literal notranslate"><span class="pre">&quot;+&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;-&quot;</span></code> for <span class="math notranslate nohighlight">\(|+\rangle_L\)</span> or
+<span class="math notranslate nohighlight">\(|-\rangle_L\)</span> in the <code class="docutils literal notranslate"><span class="pre">&quot;X&quot;</span></code> basis.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cycle_start</span></code>, <code class="docutils literal notranslate"><span class="pre">cycle_count</span></code> and <code class="docutils literal notranslate"><span class="pre">cycle_step</span></code>: the swept range of QEC cycle counts, <code class="docutils literal notranslate"><span class="pre">cycle_count</span></code> included.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">repetitions</span></code>: the number of shots per cycle count.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dynamical_decoupling</span></code>: whether to apply dynamical decoupling pulses to qubits while they idle.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rep_exp</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">code</span><span class="o">.</span><span class="n">distance</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">rep_exp</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">code</span><span class="o">.</span><span class="n">basis</span> <span class="o">=</span> <span class="s2">&quot;Z&quot;</span>
+<span class="n">rep_exp</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">initial_state</span> <span class="o">=</span> <span class="s2">&quot;0&quot;</span>
+<span class="n">rep_exp</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">cycle_start</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">rep_exp</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">cycle_count</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="n">rep_exp</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">cycle_step</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">rep_exp</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">repetitions</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">12</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="inspect-the-code-and-choose-the-qubits">
+<h2>3. Inspect the code and choose the qubits<a class="headerlink" href="#inspect-the-code-and-choose-the-qubits" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">plot_code</span></code> draws the code: its data and ancilla qubits and the stabilizers they measure.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rep_exp</span><span class="o">.</span><span class="n">plot_code</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">plot_code_on_qpu</span></code> draws the qubits and couplers of the QPU the code is placed on. The placement comes from the
+connectivity graph of the code, with a node per qubit and an edge per pair of qubits that share a two-qubit gate
+in a QEC cycle. The experiment maps this graph onto the topology of the QPU, stored in <code class="docutils literal notranslate"><span class="pre">rep_exp.chip_topology</span></code>, by
+searching for a subgraph of the QPU with the same connectivity, and uses the first placement it finds.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rep_exp</span><span class="o">.</span><span class="n">plot_code_on_qpu</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The first placement found does not look at the calibration, so it can include qubits or couplers with poor
+fidelities or even uncalibrated gates. To choose the qubits yourself, pick them from the quality metrics of the QPU and list them as a group of
+physical qubits, in which qubit <code class="docutils literal notranslate"><span class="pre">i</span></code> of the code runs on <code class="docutils literal notranslate"><span class="pre">group[i]</span></code>. The repetition code is a chain, its qubit <code class="docutils literal notranslate"><span class="pre">i</span></code>
+couples to qubits <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">-</span> <span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">+</span> <span class="pre">1</span></code>, so any path of <span class="math notranslate nohighlight">\(2d - 1\)</span> coupled qubits works, listed in order along the path.
+The group below is such a path on Garnet. <code class="docutils literal notranslate"><span class="pre">run</span></code> and <code class="docutils literal notranslate"><span class="pre">simulate</span></code> raise an error for a group that lacks a coupler the
+code needs. <strong>Note:</strong> If you run on a different device, you have to update the group. The topology of each QPU
+can be inspected on the <a class="reference external" href="https://resonance.iqm.tech">Resonance dashboard</a>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">group</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;QB3&quot;</span><span class="p">,</span> <span class="s2">&quot;QB4&quot;</span><span class="p">,</span> <span class="s2">&quot;QB5&quot;</span><span class="p">,</span> <span class="s2">&quot;QB6&quot;</span><span class="p">,</span> <span class="s2">&quot;QB7&quot;</span><span class="p">,</span> <span class="s2">&quot;QB12&quot;</span><span class="p">,</span> <span class="s2">&quot;QB11&quot;</span><span class="p">,</span> <span class="s2">&quot;QB10&quot;</span><span class="p">,</span> <span class="s2">&quot;QB9&quot;</span><span class="p">)</span>
+
+<span class="n">rep_exp</span><span class="o">.</span><span class="n">plot_code_on_qpu</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="run-the-experiment">
+<h2>4. Run the experiment<a class="headerlink" href="#run-the-experiment" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">run</span></code> compiles the quantum circuits of the experiment, executes them on the QPU and stores the results in the
+experiment. <code class="docutils literal notranslate"><span class="pre">simulate</span></code> takes the same arguments and takes the place of <code class="docutils literal notranslate"><span class="pre">run</span></code> without using the QPU. It samples the
+same circuits with a noise model built from the calibration loaded in the setup, and stores the results in the same
+way, so everything below works on simulated data as well.</p>
+<p>Both take the group chosen above as <code class="docutils literal notranslate"><span class="pre">components</span></code>. To simulate, comment out <code class="docutils literal notranslate"><span class="pre">run</span></code> and uncomment <code class="docutils literal notranslate"><span class="pre">simulate</span></code>, here
+and in the cells below that call <code class="docutils literal notranslate"><span class="pre">run</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rep_exp</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">group</span><span class="p">])</span>
+<span class="c1"># rep_exp.simulate(components=[group])</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="analyze-the-results">
+<h2>5. Analyze the results<a class="headerlink" href="#analyze-the-results" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">analyze</span></code> decodes the shots with PyMatching, the default decoder, and returns an analyze result. <code class="docutils literal notranslate"><span class="pre">render_report</span></code>
+shows its plots and the observations it derived, such as the logical error rate per cycle.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rep_res</span> <span class="o">=</span> <span class="n">rep_exp</span><span class="o">.</span><span class="n">analyze</span><span class="p">()</span>
+<span class="n">rep_res</span><span class="o">.</span><span class="n">render_report</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The logical error probability grows with the number of cycles towards 0.5, where the logical state is random.
+The logical error rate per cycle is fitted to that growth. If the probability is already close to 0.5 at the
+smallest cycle count, the logical state was lost early: check the placement and the calibration of its qubits. The
+detection probability of each detector stays roughly constant over the bulk cycles. A detection probability that
+grows from cycle to cycle points to leakage, see <a class="reference internal" href="experiments_in_depth.html"><span class="std std-doc">QEC experiments in depth</span></a>.</p>
+<p>A simulation usually gives a lower logical error rate than the QPU, because its noise model leaves out effects such
+as leakage and crosstalk.</p>
+<p>For further analysis, the analyzed data is available as an xarray dataset:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rep_res</span><span class="o">.</span><span class="n">dataset</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="sweep-additional-parameters">
+<h2>6. Sweep additional parameters<a class="headerlink" href="#sweep-additional-parameters" title="Link to this heading">#</a></h2>
+<p>The experiment already sweeps the cycle count. Any circuit parameter can be swept in addition, by passing the
+sweep to <code class="docutils literal notranslate"><span class="pre">run</span></code>. Here we sweep the initial state as well, to compare the logical error rate of both logical
+states.</p>
+<p>Note that the analysis does not generate every plot and observation for every sweep. For example, sweeping a
+setting other than the cycle count or the initial state still gives the plots, but no observations such as the
+logical error rate, since it is not clear which sweep point they would belong to.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">settings</span> <span class="o">=</span> <span class="n">rep_exp</span><span class="o">.</span><span class="n">get_settings</span><span class="p">()</span>
+<span class="n">initial_state</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">stages</span><span class="o">.</span><span class="n">circuit_generation</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">initial_state</span>
+
+<span class="n">rep_exp</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">components</span><span class="o">=</span><span class="p">[</span><span class="n">group</span><span class="p">],</span> <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="n">sweeps</span><span class="o">=</span><span class="p">[</span><span class="n">initial_state</span><span class="o">.</span><span class="n">sweep</span><span class="p">([</span><span class="s2">&quot;0&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">])])</span>
+<span class="n">rep_exp</span><span class="o">.</span><span class="n">analyze</span><span class="p">()</span><span class="o">.</span><span class="n">render_report</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>In the <code class="docutils literal notranslate"><span class="pre">&quot;Z&quot;</span></code> basis, <span class="math notranslate nohighlight">\(|1\rangle_L\)</span> often fails more often than <span class="math notranslate nohighlight">\(|0\rangle_L\)</span>, because relaxation (<span class="math notranslate nohighlight">\(T_1\)</span>) pulls
+the data qubits towards <span class="math notranslate nohighlight">\(|0\rangle\)</span>. The analysis fits each state separately, with one curve and one observation
+per state. Their mean gives a logical error rate that does not depend on this choice.</p>
+</section>
+<section id="analyze-a-past-run-again">
+<h2>7. Analyze a past run again<a class="headerlink" href="#analyze-a-past-run-again" title="Link to this heading">#</a></h2>
+<p>The QPU time is the expensive part of an experiment, while its analysis can be repeated at any time, for example
+with another decoder, see <a class="reference internal" href="experiments_in_depth.html"><span class="std std-doc">QEC experiments in depth</span></a>. Within a session, call <code class="docutils literal notranslate"><span class="pre">analyze</span></code>
+again. In a later session, load the run by the ID of its job, which <code class="docutils literal notranslate"><span class="pre">run</span></code> logs when the job starts, as <code class="docutils literal notranslate"><span class="pre">job_id=...</span></code>.
+The job IDs can also be found on the <a class="reference external" href="https://resonance.iqm.tech">Resonance dashboard</a>.
+<code class="docutils literal notranslate"><span class="pre">Experiment.get_by_job_id</span></code> returns an experiment of the class that ran the job, holding its results, which analyzes
+like the original. It needs a connection to the same quantum computer, set up as in section 1. A simulation has no
+job, its results only live in the session.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># import uuid</span>
+<span class="c1">#</span>
+<span class="c1"># past_exp = ec.Experiment.get_by_job_id(uuid.UUID(&quot;&lt;job ID logged by run&gt;&quot;))</span>
+<span class="c1"># past_exp.analyze().render_report()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-surface-code">
+<h2>8. The surface code<a class="headerlink" href="#the-surface-code" title="Link to this heading">#</a></h2>
+<p>The same workflow runs other codes. <code class="docutils literal notranslate"><span class="pre">SurfaceCodeMemoryExperiment</span></code> runs a memory experiment on the rotated surface
+code, which protects against both bit and phase flips. Its code options are <code class="docutils literal notranslate"><span class="pre">width</span></code>, the
+number of data-qubit columns, which is the code distance of a square patch, and <code class="docutils literal notranslate"><span class="pre">stabilizer_type</span></code>, one of <code class="docutils literal notranslate"><span class="pre">&quot;CSS&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;XZZX&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;ZXXZ&quot;</span></code>.</p>
+<p>The surface code also has a dedicated experiment framework, <code class="docutils literal notranslate"><span class="pre">EXASurfaceCodeMemory</span></code>, which is covered in the
+<a class="reference internal" href="experiments_in_depth.html"><span class="std std-doc">QEC experiments in depth</span></a> tutorial.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qecs.experiments</span><span class="w"> </span><span class="kn">import</span> <span class="n">SurfaceCodeMemoryExperiment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qecs.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">SurfaceStabilizerType</span>
+
+<span class="n">sc_exp</span> <span class="o">=</span> <span class="n">SurfaceCodeMemoryExperiment</span><span class="p">()</span>
+<span class="n">sc_exp</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">code</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">sc_exp</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">code</span><span class="o">.</span><span class="n">stabilizer_type</span> <span class="o">=</span> <span class="n">SurfaceStabilizerType</span><span class="o">.</span><span class="n">CSS</span>
+<span class="n">sc_exp</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">initial_state</span> <span class="o">=</span> <span class="s2">&quot;0&quot;</span>
+<span class="n">sc_exp</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">cycle_count</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">sc_exp</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">repetitions</span> <span class="o">=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">12</span>
+
+<span class="n">sc_exp</span><span class="o">.</span><span class="n">plot_code_on_qpu</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sc_exp</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">sc_exp</span><span class="o">.</span><span class="n">analyze</span><span class="p">()</span><span class="o">.</span><span class="n">render_report</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Expect a higher logical error rate per cycle than for the repetition code above. The surface code also corrects
+phase flips, so it is exposed to them too, and it runs more qubits and gates per cycle.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Example notebooks of QEC software</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="experiments_in_depth.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">QEC experiments in depth</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">1. Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#create-an-experiment">2. Create an experiment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-the-code-and-choose-the-qubits">3. Inspect the code and choose the qubits</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-the-experiment">4. Run the experiment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analyze-the-results">5. Analyze the results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sweep-additional-parameters">6. Sweep additional parameters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analyze-a-past-run-again">7. Analyze a past run again</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-surface-code">8. The surface code</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By IQM QECS developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022-2026, IQM Quantum Computers Oyj, Release 0.1.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on 2026-11-30.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
