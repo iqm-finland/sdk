@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ParallelGroup &#8212; iqm-exa-core 21.0.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=63862cf7" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9b5ba494"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/exa.core.experiment_definitions.ParallelGroup';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="QPUType" href="exa.core.experiment_definitions.QPUType.html" />
+    <link rel="prev" title="exa.core.experiment_definitions.ChipProperties" href="exa.core.experiment_definitions.ChipProperties.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">iqm-exa-core</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../basic_guide/index.html">Basics of EXA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">Creating EXA experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Example Notebooks</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../API.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="exa.core.html">core</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="exa.core.analyze_result.html">analyze_result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.database_wrapper.html">database_wrapper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.environment.html">environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.error_estimation.html">error_estimation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.error_experiment.html">error_experiment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.experiment.html">experiment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.experiment_configuration.html">experiment_configuration</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="exa.core.experiment_definitions.html">experiment_definitions</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="exa.core.experiment_definitions.ChipProperties.html">exa.core.experiment_definitions.ChipProperties</a></li>
+<li class="toctree-l4 current active"><a class="current reference internal" href="#">ParallelGroup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.core.experiment_definitions.QPUType.html">QPUType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.core.experiment_definitions.ReadoutMode.html">ReadoutMode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.core.experiment_definitions.ReadoutProgrammingMode.html">ReadoutProgrammingMode</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.experiment_options.html">experiment_options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.experiment_utils.html">experiment_utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.gate_implementations.html">gate_implementations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.local_storage.html">local_storage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.model_selection_fitter.html">model_selection_fitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.multistate_classifier.html">multistate_classifier</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.observation.html">observation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.observation_set_utils.html">observation_set_utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.plotting.html">plotting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.post_processing.html">post_processing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.provider.html">provider</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.readout_helpers.html">readout_helpers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.run_result.html">run_result</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.sequence.html">sequence</a></li>
+<li class="toctree-l3"><a class="reference internal" href="exa.core.util.html">util</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/exa.core.experiment_definitions.ParallelGroup.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>ParallelGroup</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup"><code class="docutils literal notranslate"><span class="pre">ParallelGroup</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.NONE"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.NONE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.SINGLES"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.SINGLES</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.PROBE_LINES"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.PROBE_LINES</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.CONNECTED_PAIRS"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.CONNECTED_PAIRS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.QUBIT_RESONATOR_PAIRS"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.QUBIT_RESONATOR_PAIRS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.STAR_TRIPLETS"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.STAR_TRIPLETS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.COLORED_GROUPS"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.COLORED_GROUPS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.NNN_PAIRS"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.NNN_PAIRS</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="parallelgroup">
+<h1>ParallelGroup<a class="headerlink" href="#parallelgroup" title="Link to this heading">#</a></h1>
+<p>Module: <a class="reference internal" href="exa.core.experiment_definitions.html#module-exa.core.experiment_definitions" title="exa.core.experiment_definitions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">exa.core.experiment_definitions</span></code></a></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="exa.core.experiment_definitions.ParallelGroup">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ParallelGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#exa.core.experiment_definitions.ParallelGroup" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3.11/library/enum.html#enum.Enum" title="(in Python v3.11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></a></p>
+<p>QPU component unit of parallelization, for <a class="reference internal" href="exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment.parallel_group" title="exa.core.experiment.experiment.Experiment.parallel_group"><code class="xref py py-attr docutils literal notranslate"><span class="pre">Experiment.parallel_group</span></code></a>.</p>
+<p>See <a class="reference internal" href="exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment.get_default_circuit_generation_function" title="exa.core.experiment.experiment.Experiment.get_default_circuit_generation_function"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Experiment.get_default_circuit_generation_function()</span></code></a>.</p>
+<p class="rubric">Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exa.core.experiment_definitions.ParallelGroup.NONE" title="exa.core.experiment_definitions.ParallelGroup.NONE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NONE</span></code></a></p></td>
+<td><p>Given component grouping is passed to the CGF as is.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#exa.core.experiment_definitions.ParallelGroup.SINGLES" title="exa.core.experiment_definitions.ParallelGroup.SINGLES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SINGLES</span></code></a></p></td>
+<td><p>Parallel unit is a single QPU component.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exa.core.experiment_definitions.ParallelGroup.PROBE_LINES" title="exa.core.experiment_definitions.ParallelGroup.PROBE_LINES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PROBE_LINES</span></code></a></p></td>
+<td><p>Like SINGLES, but for probe lines specifically.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#exa.core.experiment_definitions.ParallelGroup.CONNECTED_PAIRS" title="exa.core.experiment_definitions.ParallelGroup.CONNECTED_PAIRS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CONNECTED_PAIRS</span></code></a></p></td>
+<td><p>Parallel unit is a pair of components connected by a coupler.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exa.core.experiment_definitions.ParallelGroup.QUBIT_RESONATOR_PAIRS" title="exa.core.experiment_definitions.ParallelGroup.QUBIT_RESONATOR_PAIRS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QUBIT_RESONATOR_PAIRS</span></code></a></p></td>
+<td><p>Parallel unit is a (qubit, resonator) pair connected by a coupler.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#exa.core.experiment_definitions.ParallelGroup.STAR_TRIPLETS" title="exa.core.experiment_definitions.ParallelGroup.STAR_TRIPLETS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">STAR_TRIPLETS</span></code></a></p></td>
+<td><p>Parallel unit is (qubit_1, resonator, qubit_2), both qubits coupled to the resonator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exa.core.experiment_definitions.ParallelGroup.COLORED_GROUPS" title="exa.core.experiment_definitions.ParallelGroup.COLORED_GROUPS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">COLORED_GROUPS</span></code></a></p></td>
+<td><p>Parallel units and their groups are given by the user, they are only automatically merged into color groups.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#exa.core.experiment_definitions.ParallelGroup.NNN_PAIRS" title="exa.core.experiment_definitions.ParallelGroup.NNN_PAIRS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NNN_PAIRS</span></code></a></p></td>
+<td><p>Parallel unit is a pair of components connected by a coupler - computational component - coupler chain.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+</tbody>
+</table>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exa.core.experiment_definitions.ParallelGroup.NONE">
+<span class="sig-name descname"><span class="pre">NONE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'none'</span></em><a class="headerlink" href="#exa.core.experiment_definitions.ParallelGroup.NONE" title="Link to this definition">#</a></dt>
+<dd><p>Given component grouping is passed to the CGF as is.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exa.core.experiment_definitions.ParallelGroup.SINGLES">
+<span class="sig-name descname"><span class="pre">SINGLES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'singles'</span></em><a class="headerlink" href="#exa.core.experiment_definitions.ParallelGroup.SINGLES" title="Link to this definition">#</a></dt>
+<dd><p>Parallel unit is a single QPU component.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exa.core.experiment_definitions.ParallelGroup.PROBE_LINES">
+<span class="sig-name descname"><span class="pre">PROBE_LINES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'probe_lines'</span></em><a class="headerlink" href="#exa.core.experiment_definitions.ParallelGroup.PROBE_LINES" title="Link to this definition">#</a></dt>
+<dd><p>Like SINGLES, but for probe lines specifically.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exa.core.experiment_definitions.ParallelGroup.CONNECTED_PAIRS">
+<span class="sig-name descname"><span class="pre">CONNECTED_PAIRS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'connected_pairs'</span></em><a class="headerlink" href="#exa.core.experiment_definitions.ParallelGroup.CONNECTED_PAIRS" title="Link to this definition">#</a></dt>
+<dd><p>Parallel unit is a pair of components connected by a coupler.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exa.core.experiment_definitions.ParallelGroup.QUBIT_RESONATOR_PAIRS">
+<span class="sig-name descname"><span class="pre">QUBIT_RESONATOR_PAIRS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'qubit_resonator_pairs'</span></em><a class="headerlink" href="#exa.core.experiment_definitions.ParallelGroup.QUBIT_RESONATOR_PAIRS" title="Link to this definition">#</a></dt>
+<dd><p>Parallel unit is a (qubit, resonator) pair connected by a coupler.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exa.core.experiment_definitions.ParallelGroup.STAR_TRIPLETS">
+<span class="sig-name descname"><span class="pre">STAR_TRIPLETS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'star_triplets'</span></em><a class="headerlink" href="#exa.core.experiment_definitions.ParallelGroup.STAR_TRIPLETS" title="Link to this definition">#</a></dt>
+<dd><p>Parallel unit is (qubit_1, resonator, qubit_2), both qubits coupled to the resonator.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exa.core.experiment_definitions.ParallelGroup.COLORED_GROUPS">
+<span class="sig-name descname"><span class="pre">COLORED_GROUPS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'colored_groups'</span></em><a class="headerlink" href="#exa.core.experiment_definitions.ParallelGroup.COLORED_GROUPS" title="Link to this definition">#</a></dt>
+<dd><p>Parallel units and their groups are given by the user, they are only automatically merged into color groups.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exa.core.experiment_definitions.ParallelGroup.NNN_PAIRS">
+<span class="sig-name descname"><span class="pre">NNN_PAIRS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'nnn_pairs'</span></em><a class="headerlink" href="#exa.core.experiment_definitions.ParallelGroup.NNN_PAIRS" title="Link to this definition">#</a></dt>
+<dd><p>Parallel unit is a pair of components connected by a coupler - computational component - coupler chain.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p class="rubric">Inheritance</p>
+<div class="graphviz"><img src="../_images/inheritance-091696505aec337865fc22872ec8da087bf6bc3c.png" alt="Inheritance diagram of exa.core.experiment_definitions.ParallelGroup" usemap="#inheritance39cd1b8350" class="inheritance graphviz" /></div>
+<map id="inheritance39cd1b8350" name="inheritance39cd1b8350">
+<area shape="rect" id="node1" href="https://docs.python.org/3.11/library/enum.html#enum.Enum" target="_top" title="Create a collection of name/value pairs." alt="" coords="5,5,77,53"/>
+<area shape="rect" id="node2" href="#exa.core.experiment_definitions.ParallelGroup" target="_top" title="QPU component unit of parallelization, for :attr:`.Experiment.parallel_group`." alt="" coords="96,5,223,53"/>
+</map></section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="exa.core.experiment_definitions.ChipProperties.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">exa.core.experiment_definitions.ChipProperties</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="exa.core.experiment_definitions.QPUType.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">QPUType</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup"><code class="docutils literal notranslate"><span class="pre">ParallelGroup</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.NONE"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.NONE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.SINGLES"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.SINGLES</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.PROBE_LINES"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.PROBE_LINES</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.CONNECTED_PAIRS"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.CONNECTED_PAIRS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.QUBIT_RESONATOR_PAIRS"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.QUBIT_RESONATOR_PAIRS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.STAR_TRIPLETS"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.STAR_TRIPLETS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.COLORED_GROUPS"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.COLORED_GROUPS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.core.experiment_definitions.ParallelGroup.NNN_PAIRS"><code class="docutils literal notranslate"><span class="pre">ParallelGroup.NNN_PAIRS</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By IQM Quantum Computers Oyj
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on 2026-11-30.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

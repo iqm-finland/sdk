@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Simulations &#8212; iqm-qecs 0.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/simulations';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="References" href="../references.html" />
+    <link rel="prev" title="QEC experiments in depth" href="experiments_in_depth.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-qecs"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-qecs"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">iqm-qecs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">API Reference</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Example notebooks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html">Getting started</a></li>
+<li class="toctree-l2"><a class="reference internal" href="experiments_in_depth.html">QEC experiments in depth</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Simulations</a></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notebooks/simulations.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Simulations</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#threshold-of-the-surface-code">1. Threshold of the surface code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation-options">2. Simulation options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#noise-models">3. Noise models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-budget">4. Error budget</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-error-suppression-factor">5. The error suppression factor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lambda-against-the-strength-of-the-noise">6. <span class="math notranslate nohighlight">\(\Lambda\)</span> against the strength of the noise</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="simulations">
+<h1>Simulations<a class="headerlink" href="#simulations" title="Link to this heading">#</a></h1>
+<p>There are two ways to simulate QEC experiments in QECS:</p>
+<ul class="simple">
+<li><p>Simulate an experiment in <code class="docutils literal notranslate"><span class="pre">iqm.qecs.experiments</span></code> by calling <code class="docutils literal notranslate"><span class="pre">simulate</span></code> in place of <code class="docutils literal notranslate"><span class="pre">run</span></code>. It simulates exactly the
+circuits that would run on the QPU, with the noise of its calibration, see
+<a class="reference internal" href="getting_started.html"><span class="std std-doc">Getting started</span></a>. It needs a connection to the quantum computer.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">iqm.qecs.simulations</span></code> simulates codes with a noise model of your choice, without a QPU. It runs on
+<a class="reference external" href="https://github.com/quantumlib/Stim/tree/main/glue/sample">sinter</a>, which parallelizes the sampling and decoding
+and stops each task once it has collected enough logical errors.</p></li>
+</ul>
+<p>This notebook covers the second:</p>
+<ol class="arabic simple">
+<li><p>A threshold simulation of the surface code.</p></li>
+<li><p>The simulation options.</p></li>
+<li><p>Noise models.</p></li>
+<li><p>Error budgets: which noise channel contributes most to the logical error rate.</p></li>
+<li><p>The error suppression factor <span class="math notranslate nohighlight">\(\Lambda\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\Lambda\)</span> against the strength of the noise.</p></li>
+</ol>
+<section id="threshold-of-the-surface-code">
+<h2>1. Threshold of the surface code<a class="headerlink" href="#threshold-of-the-surface-code" title="Link to this heading">#</a></h2>
+<p>The threshold of a code is the physical error rate below which a larger code distance gives a lower logical error
+rate, that is, the extra protection of a larger code outweighs the noise of its extra qubits and operations.</p>
+<p>To find the threshold of the surface code, we simulate memory experiments at three code distances and over a range of physical error
+rates of a uniform depolarizing noise model. The threshold is the point where the curves cross.</p>
+<p><code class="docutils literal notranslate"><span class="pre">MemorySimulation</span></code> takes the code and the simulation options. <code class="docutils literal notranslate"><span class="pre">run</span></code> takes two sweeps, here over the physical error
+rate and over the <code class="docutils literal notranslate"><span class="pre">width</span></code> of the code. A sweep over a constructor argument of the code builds the code anew at
+each point, so the width given to <code class="docutils literal notranslate"><span class="pre">SurfaceCode</span></code> below is overridden.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">exa.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">Sweep</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qecs.codes</span><span class="w"> </span><span class="kn">import</span> <span class="n">SurfaceCode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qecs.simulations</span><span class="w"> </span><span class="kn">import</span> <span class="n">PHYSICAL_ERROR</span><span class="p">,</span> <span class="n">MemorySimulation</span><span class="p">,</span> <span class="n">MemorySimulationOptions</span>
+
+<span class="n">error_sweep</span> <span class="o">=</span> <span class="n">Sweep</span><span class="p">(</span><span class="n">parameter</span><span class="o">=</span><span class="n">PHYSICAL_ERROR</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mf">3.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.5</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">width_sweep</span> <span class="o">=</span> <span class="n">Sweep</span><span class="p">(</span><span class="n">parameter</span><span class="o">=</span><span class="n">Parameter</span><span class="p">(</span><span class="s2">&quot;width&quot;</span><span class="p">),</span> <span class="n">data</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">])</span>
+
+<span class="n">threshold_sim</span> <span class="o">=</span> <span class="n">MemorySimulation</span><span class="p">(</span><span class="n">code</span><span class="o">=</span><span class="n">SurfaceCode</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span> <span class="n">options</span><span class="o">=</span><span class="n">MemorySimulationOptions</span><span class="p">(</span><span class="n">cycle_count</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+<span class="n">threshold_res</span> <span class="o">=</span> <span class="n">threshold_sim</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+    <span class="n">default_sweep</span><span class="o">=</span><span class="n">error_sweep</span><span class="p">,</span> <span class="n">additional_sweep</span><span class="o">=</span><span class="n">width_sweep</span><span class="p">,</span> <span class="n">max_shots</span><span class="o">=</span><span class="mi">100_000</span><span class="p">,</span> <span class="n">max_errors</span><span class="o">=</span><span class="mi">500</span>
+<span class="p">)</span>
+<span class="n">threshold_res</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Surface code threshold&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The curves cross at a physical error rate of about 1%, the threshold of the surface code under this noise
+model. Below it, every step in distance lowers the logical error probability. Above it, the larger codes do worse,
+and all distances approach 0.5.</p>
+</section>
+<section id="simulation-options">
+<h2>2. Simulation options<a class="headerlink" href="#simulation-options" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MemorySimulationOptions</span></code> holds the options of a memory simulation. They work like the options of an experiment
+in <a class="reference internal" href="getting_started.html"><span class="std std-doc">Getting started</span></a>, each with a default:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">MemorySimulationOptions</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cycle_count</span></code>: the number of QEC cycles.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">initial_state</span></code>: the logical state to preserve.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">physical_error_rate</span></code>: the rate of the uniform noise model built when <code class="docutils literal notranslate"><span class="pre">noise_model</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">decoder</span></code>: the decoder, by name or as a <code class="docutils literal notranslate"><span class="pre">Decoder</span></code> instance.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">noise_model</span></code>: the noise model, see section 3.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">layout</span></code>: the physical qubit each qubit of the circuit maps to, which picks the rates of a noise model built
+from the calibration of a QPU.</p></li>
+</ul>
+<p>Any of them can be swept like the physical error rate above, as can the constructor arguments of the code.</p>
+</section>
+<section id="noise-models">
+<h2>3. Noise models<a class="headerlink" href="#noise-models" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">NoiseModel</span></code> holds noise channels, each a noise mechanism with a rate per qubit or coupler, and adds them to a
+Stim circuit. Ready-made models are built with:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NoiseModel.uniform(p,</span> <span class="pre">layout)</span></code>: the same error rate <code class="docutils literal notranslate"><span class="pre">p</span></code> for every gate and measurement, and no idling noise,
+so that all of its noise scales with <code class="docutils literal notranslate"><span class="pre">p</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NoiseModel.from_mock(layout)</span></code>: plausible rates of a superconducting QPU, made up for the qubits of <code class="docutils literal notranslate"><span class="pre">layout</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NoiseModel.from_example_error_metrics()</span></code>: the rates of a real 54-qubit QPU, shipped with QECS. Its rates only
+cover the qubits of that QPU, so the simulation needs a <code class="docutils literal notranslate"><span class="pre">layout</span></code> onto them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NoiseModel.with_default_noise_channels(error_metrics)</span></code>: the rates of any <code class="docutils literal notranslate"><span class="pre">ErrorMetrics</span></code>, for example those of a
+past run from <code class="docutils literal notranslate"><span class="pre">ErrorMetrics.from_run_definition</span></code>.</p></li>
+</ul>
+<p>The layout maps each qubit of the circuit to a physical qubit. Here we build a mock model for a three-qubit
+circuit, whose qubits map to physical qubits 0, 1 and 2.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qecs.error_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">NoiseModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qecs.qpu</span><span class="w"> </span><span class="kn">import</span> <span class="n">CircuitLayout</span>
+
+<span class="n">layout</span> <span class="o">=</span> <span class="n">CircuitLayout</span><span class="o">.</span><span class="n">from_qubit_count</span><span class="p">(</span><span class="n">num_qubits</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">mock_model</span> <span class="o">=</span> <span class="n">NoiseModel</span><span class="o">.</span><span class="n">from_mock</span><span class="p">(</span><span class="n">layout</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">channel</span> <span class="ow">in</span> <span class="n">mock_model</span><span class="o">.</span><span class="n">channels</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">channel</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">channel</span><span class="o">.</span><span class="n">description</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Each channel is a <code class="docutils literal notranslate"><span class="pre">NoiseChannel</span></code>. Its <code class="docutils literal notranslate"><span class="pre">action_rule</span></code> says where in the circuit it inserts its noise instruction,
+for example after every two-qubit gate, and its <code class="docutils literal notranslate"><span class="pre">rate_table</span></code> holds the rate of each qubit or coupler. A
+<code class="docutils literal notranslate"><span class="pre">NoiseModel</span></code> can also be built from a list of your own channels.</p>
+<p><code class="docutils literal notranslate"><span class="pre">add_noise</span></code> adds the noise to a noiseless circuit. The duration of each layer between two <code class="docutils literal notranslate"><span class="pre">TICK</span></code>s, which sets the
+idling noise, is derived from the gates in it, unless given in seconds as <code class="docutils literal notranslate"><span class="pre">tick_durations</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">stim</span>
+
+<span class="n">circuit</span> <span class="o">=</span> <span class="n">stim</span><span class="o">.</span><span class="n">Circuit</span><span class="p">(</span><span class="s1">&#39;&#39;&#39;</span>
+<span class="s1">    QUBIT_COORDS(0, 0) 0</span>
+<span class="s1">    QUBIT_COORDS(1, 0) 1</span>
+<span class="s1">    QUBIT_COORDS(2, 0) 2</span>
+<span class="s1">    R 0 1 2</span>
+<span class="s1">    TICK</span>
+<span class="s1">    H 0</span>
+<span class="s1">    TICK</span>
+<span class="s1">    CZ 0 1</span>
+<span class="s1">    TICK</span>
+<span class="s1">    CZ 1 2</span>
+<span class="s1">    TICK</span>
+<span class="s1">    M 0 2</span>
+<span class="s1">&#39;&#39;&#39;</span><span class="p">)</span>
+
+<span class="n">mock_model</span><span class="o">.</span><span class="n">add_noise</span><span class="p">(</span><span class="n">circuit</span><span class="p">,</span> <span class="n">layout</span><span class="p">)</span><span class="o">.</span><span class="n">diagram</span><span class="p">(</span><span class="s2">&quot;timeline-svg&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>A channel can be disabled, scaled or changed for a single component by its name, on a copy to keep the original:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">without_idling</span> <span class="o">=</span> <span class="n">mock_model</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">without_idling</span><span class="o">.</span><span class="n">disable_noise_channel</span><span class="p">(</span><span class="s2">&quot;idling_no_gate&quot;</span><span class="p">)</span>
+<span class="n">without_idling</span><span class="o">.</span><span class="n">scale_noise_channel</span><span class="p">(</span><span class="s2">&quot;tqb_depolarize&quot;</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+
+<span class="n">without_idling</span><span class="o">.</span><span class="n">add_noise</span><span class="p">(</span><span class="n">circuit</span><span class="p">,</span> <span class="n">layout</span><span class="p">)</span><span class="o">.</span><span class="n">diagram</span><span class="p">(</span><span class="s2">&quot;timeline-svg&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="error-budget">
+<h2>4. Error budget<a class="headerlink" href="#error-budget" title="Link to this heading">#</a></h2>
+<p>An <code class="docutils literal notranslate"><span class="pre">ErrorBudget</span></code> shows where the logical error comes from. It runs a memory simulation with the full noise model,
+and once more with each of its channels disabled, so a model with <span class="math notranslate nohighlight">\(n\)</span> channels takes <span class="math notranslate nohighlight">\(n + 1\)</span> simulations. The contribution of a channel is the fraction of the logical
+error rate that disappears without it. The contributions do not add up to one, because the logical error rate is
+not linear in the noise.</p>
+<p>Without a <code class="docutils literal notranslate"><span class="pre">noise_model</span></code> in the options, the budget uses a mock model.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qecs.simulations</span><span class="w"> </span><span class="kn">import</span> <span class="n">ErrorBudget</span>
+
+<span class="n">budget</span> <span class="o">=</span> <span class="n">ErrorBudget</span><span class="p">(</span><span class="n">code</span><span class="o">=</span><span class="n">SurfaceCode</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span> <span class="n">options</span><span class="o">=</span><span class="n">MemorySimulationOptions</span><span class="p">(</span><span class="n">cycle_count</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+<span class="n">budget_res</span> <span class="o">=</span> <span class="n">budget</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">max_shots</span><span class="o">=</span><span class="mi">200_000</span><span class="p">,</span> <span class="n">max_errors</span><span class="o">=</span><span class="mi">2_000</span><span class="p">)</span>
+<span class="n">budget_res</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>For the mock model, the two-qubit gate depolarizing contributes most, followed by the idling of qubits that
+run no gate and by the readout error.</p>
+</section>
+<section id="the-error-suppression-factor">
+<h2>5. The error suppression factor<a class="headerlink" href="#the-error-suppression-factor" title="Link to this heading">#</a></h2>
+<p>The error budget varies the noise at a single distance. The error suppression factor varies the distance instead.</p>
+<p>The error suppression factor <span class="math notranslate nohighlight">\(\Lambda = \varepsilon_d / \varepsilon_{d+2}\)</span> is the factor by which the logical
+error rate per cycle <span class="math notranslate nohighlight">\(\varepsilon_d\)</span> drops when the code distance grows by two. <span class="math notranslate nohighlight">\(\Lambda &gt; 1\)</span> means the noise is
+below threshold, and growing the code helps.
+Simulations reach distances whose patches do not fit on current QPUs.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LambdaSimulation.from_distance_range</span></code> simulates the code at every second distance in a range and fits <span class="math notranslate nohighlight">\(\Lambda\)</span>.
+Every distance has to see the same noise, so the noise model is given explicitly. We use a uniform model at
+<span class="math notranslate nohighlight">\(p = 3 \times 10^{-3}\)</span>, below the threshold of the surface code, so we expect <span class="math notranslate nohighlight">\(\Lambda &gt; 1\)</span>. Its layout covers the
+qubits of the largest code, distance 9.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qecs.simulations</span><span class="w"> </span><span class="kn">import</span> <span class="n">LambdaSimulation</span>
+
+<span class="n">largest</span> <span class="o">=</span> <span class="n">SurfaceCode</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">uniform_model</span> <span class="o">=</span> <span class="n">NoiseModel</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">3e-3</span><span class="p">,</span> <span class="n">CircuitLayout</span><span class="o">.</span><span class="n">from_qubit_count</span><span class="p">(</span><span class="n">num_qubits</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">largest</span><span class="o">.</span><span class="n">used_set</span><span class="p">)))</span>
+
+<span class="n">lambda_sim</span> <span class="o">=</span> <span class="n">LambdaSimulation</span><span class="o">.</span><span class="n">from_distance_range</span><span class="p">(</span>
+    <span class="n">code_factory</span><span class="o">=</span><span class="k">lambda</span> <span class="n">distance</span><span class="p">:</span> <span class="n">SurfaceCode</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">distance</span><span class="p">),</span>
+    <span class="n">distance_start</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">distance_stop</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="n">MemorySimulationOptions</span><span class="p">(</span><span class="n">cycle_count</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">noise_model</span><span class="o">=</span><span class="n">uniform_model</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">lambda_res</span> <span class="o">=</span> <span class="n">lambda_sim</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">max_shots</span><span class="o">=</span><span class="mi">200_000</span><span class="p">,</span> <span class="n">max_errors</span><span class="o">=</span><span class="mi">2_000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lambda_res</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<span class="n">lambda_res</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>With this model, <span class="math notranslate nohighlight">\(\Lambda \approx 2.9\)</span>: the logical error rate per cycle drops from about <span class="math notranslate nohighlight">\(2.5 \times 10^{-3}\)</span>
+at distance 3 to about <span class="math notranslate nohighlight">\(1 \times 10^{-4}\)</span> at distance 9.</p>
+</section>
+<section id="lambda-against-the-strength-of-the-noise">
+<h2>6. <span class="math notranslate nohighlight">\(\Lambda\)</span> against the strength of the noise<a class="headerlink" href="#lambda-against-the-strength-of-the-noise" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">NoiseScaleScan</span></code> reruns a <code class="docutils literal notranslate"><span class="pre">LambdaSimulation</span></code> with the rates of the noise mechanisms multiplied by a common scale,
+and fits <span class="math notranslate nohighlight">\(1 / \Lambda\)</span> against the scale, which grows as the noise grows. Where the fit reaches <span class="math notranslate nohighlight">\(1 / \Lambda = 1\)</span> is the threshold: by how much the
+noise of the QPU may grow before a larger code stops helping, or how much it has to shrink to get there. Leaving a
+mechanism out of <code class="docutils literal notranslate"><span class="pre">mechanisms</span></code> keeps it at its original rate.</p>
+<p>We scan the mock noise model at distances 3 and 5.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qecs.simulations</span><span class="w"> </span><span class="kn">import</span> <span class="n">NoiseScaleScan</span>
+
+<span class="n">largest</span> <span class="o">=</span> <span class="n">SurfaceCode</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">mock_model</span> <span class="o">=</span> <span class="n">NoiseModel</span><span class="o">.</span><span class="n">from_mock</span><span class="p">(</span><span class="n">CircuitLayout</span><span class="o">.</span><span class="n">from_qubit_count</span><span class="p">(</span><span class="n">num_qubits</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">largest</span><span class="o">.</span><span class="n">used_set</span><span class="p">)))</span>
+
+<span class="n">scan</span> <span class="o">=</span> <span class="n">NoiseScaleScan</span><span class="p">(</span>
+    <span class="n">simulation</span><span class="o">=</span><span class="n">LambdaSimulation</span><span class="o">.</span><span class="n">from_distance_range</span><span class="p">(</span>
+        <span class="n">code_factory</span><span class="o">=</span><span class="k">lambda</span> <span class="n">distance</span><span class="p">:</span> <span class="n">SurfaceCode</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">distance</span><span class="p">),</span>
+        <span class="n">distance_start</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+        <span class="n">distance_stop</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="n">options</span><span class="o">=</span><span class="n">MemorySimulationOptions</span><span class="p">(</span><span class="n">cycle_count</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">noise_model</span><span class="o">=</span><span class="n">mock_model</span><span class="p">),</span>
+    <span class="p">),</span>
+    <span class="n">mechanisms</span><span class="o">=</span><span class="n">mock_model</span><span class="o">.</span><span class="n">mechanisms</span><span class="p">,</span>
+    <span class="n">scales</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">scan_res</span> <span class="o">=</span> <span class="n">scan</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">max_shots</span><span class="o">=</span><span class="mi">200_000</span><span class="p">,</span> <span class="n">max_errors</span><span class="o">=</span><span class="mi">2_000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scan_res</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+<span class="n">scan_res</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="experiments_in_depth.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">QEC experiments in depth</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../references.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">References</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#threshold-of-the-surface-code">1. Threshold of the surface code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#simulation-options">2. Simulation options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#noise-models">3. Noise models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-budget">4. Error budget</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-error-suppression-factor">5. The error suppression factor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lambda-against-the-strength-of-the-noise">6. <span class="math notranslate nohighlight">\(\Lambda\)</span> against the strength of the noise</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By IQM QECS developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022-2026, IQM Quantum Computers Oyj, Release 0.1.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on 2026-11-30.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

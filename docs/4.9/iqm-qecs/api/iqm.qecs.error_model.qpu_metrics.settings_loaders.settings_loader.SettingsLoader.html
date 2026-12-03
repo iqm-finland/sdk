@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SettingsLoader &#8212; iqm-qecs 0.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="experiments" href="iqm.qecs.experiments.html" />
+    <link rel="prev" title="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SerializedLocusKey" href="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SerializedLocusKey.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-qecs"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-qecs"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">iqm-qecs</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../API.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="iqm.qecs.html">qecs</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.codes.html">codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.compiler.html">compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.core.html">core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.decoders.html">decoders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.enums.html">enums</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="iqm.qecs.error_model.html">error_model</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.data.html">data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.mechanisms.html">mechanisms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.noise_channel.html">noise_channel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.noise_channels.html">noise_channels</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.noise_model.html">noise_model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.noise_rates.html">noise_rates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.error_model.physics.html">physics</a></li>
+<li class="toctree-l4 current active has-children"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.html">qpu_metrics</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.calibration.html">calibration</a></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.error_metrics.html">error_metrics</a></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.gate_calibration_data.html">gate_calibration_data</a></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.qpu_metrics.html">qpu_metrics</a></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.quality_metrics.html">quality_metrics</a></li>
+<li class="toctree-l5 current active has-children"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.settings_loaders.html">settings_loaders</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.settings_loaders.gate_calibration_data_loader.html">gate_calibration_data_loader</a></li>
+<li class="toctree-l6"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.settings_loaders.quality_metrics_loader.html">quality_metrics_loader</a></li>
+<li class="toctree-l6 current active"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.html">settings_loader</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.experiments.html">experiments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.parameters.html">parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.qpu.html">qpu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.simulations.html">simulations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.surface_code.html">surface_code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.utils.html">utils</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Example notebooks</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>SettingsLoader</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader"><code class="docutils literal notranslate"><span class="pre">SettingsLoader</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.model_config"><code class="docutils literal notranslate"><span class="pre">SettingsLoader.model_config</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.qpu"><code class="docutils literal notranslate"><span class="pre">SettingsLoader.qpu</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.chip_topology"><code class="docutils literal notranslate"><span class="pre">SettingsLoader.chip_topology</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.load_metrics"><code class="docutils literal notranslate"><span class="pre">SettingsLoader.load_metrics()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.model_post_init"><code class="docutils literal notranslate"><span class="pre">SettingsLoader.model_post_init()</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="settingsloader">
+<h1>SettingsLoader<a class="headerlink" href="#settingsloader" title="Link to this heading">#</a></h1>
+<p>Module: <a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.html#module-iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader" title="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader</span></code></a></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SettingsLoader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">qpu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="iqm.qecs.qpu.base.QPU.html#iqm.qecs.qpu.base.QPU" title="iqm.qecs.qpu.base.QPU"><span class="pre">QPU</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">chip_topology</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="../../iqm-exa-common/api/exa.common.qcm_data.chip_topology.ChipTopology.html#exa.common.qcm_data.chip_topology.ChipTopology" title="(in iqm-exa-common v29.2.0)"><span class="pre">ChipTopology</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code>, <a class="reference external" href="https://docs.python.org/3.11/library/abc.html#abc.ABC" title="(in Python v3.11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></a></p>
+<p>Loads QPU metrics (either from a station hosting a QPU or mocked metrics) from an EXA settings tree based on a
+QPU and its chip topology.</p>
+<p class="rubric">Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.model_config" title="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.model_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">model_config</span></code></a></p></td>
+<td><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.qpu" title="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.qpu"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qpu</span></code></a></p></td>
+<td><p>The QPU used to produce the metrics.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.chip_topology" title="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.chip_topology"><code class="xref py py-obj docutils literal notranslate"><span class="pre">chip_topology</span></code></a></p></td>
+<td><p>Topology of the chip implementing the QPU.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.load_metrics" title="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.load_metrics"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_metrics</span></code></a></p></td>
+<td><p>Load the metrics of a QPU from an EXA settings tree, indexed the way the metric models index them.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.model_post_init" title="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.model_post_init"><code class="xref py py-obj docutils literal notranslate"><span class="pre">model_post_init</span></code></a></p></td>
+<td><p>This function is meant to behave like a BaseModel method to initialise private attributes.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>qpu</strong> (<a class="reference internal" href="iqm.qecs.qpu.base.QPU.html#iqm.qecs.qpu.base.QPU" title="iqm.qecs.qpu.base.QPU"><em>QPU</em></a>)</p></li>
+<li><p><strong>chip_topology</strong> (<a class="reference external" href="../../iqm-exa-common/api/exa.common.qcm_data.chip_topology.ChipTopology.html#exa.common.qcm_data.chip_topology.ChipTopology" title="(in iqm-exa-common v29.2.0)"><em>ChipTopology</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">ConfigDict</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'arbitrary_types_allowed':</span> <span class="pre">True}</span></em><a class="headerlink" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.model_config" title="Link to this definition">#</a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.qpu">
+<span class="sig-name descname"><span class="pre">qpu</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="iqm.qecs.qpu.base.QPU.html#iqm.qecs.qpu.base.QPU" title="iqm.qecs.qpu.base.QPU"><span class="pre">QPU</span></a></em><a class="headerlink" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.qpu" title="Link to this definition">#</a></dt>
+<dd><p>The QPU used to produce the metrics.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.chip_topology">
+<span class="sig-name descname"><span class="pre">chip_topology</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="../../iqm-exa-common/api/exa.common.qcm_data.chip_topology.ChipTopology.html#exa.common.qcm_data.chip_topology.ChipTopology" title="(in iqm-exa-common v29.2.0)"><span class="pre">ChipTopology</span></a></em><a class="headerlink" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.chip_topology" title="Link to this definition">#</a></dt>
+<dd><p>Topology of the chip implementing the QPU.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.load_metrics">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">load_metrics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.0)"><span class="pre">SettingNode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict[str,</span> <span class="pre">dict[str</span> <span class="pre">|</span> <span class="pre">tuple[str,</span> <span class="pre">...],</span> <span class="pre">~types.Annotated[bool</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">complex</span> <span class="pre">|</span> <span class="pre">~numpy.ndarray,</span> <span class="pre">~pydantic.functional_validators.PlainValidator(func=~exa.common.data.value.validate_value,</span> <span class="pre">json_schema_input_type=~typing.Any),</span> <span class="pre">~pydantic.functional_serializers.PlainSerializer(func=~exa.common.data.value.serialize_value,</span> <span class="pre">return_type=PydanticUndefined,</span> <span class="pre">when_used=always),</span> <span class="pre">~pydantic.json_schema.WithJsonSchema(json_schema={},</span> <span class="pre">mode=None)]</span> <span class="pre">|</span> <span class="pre">list</span> <span class="pre">|</span> <span class="pre">None]]</span></span></span><a class="headerlink" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.load_metrics" title="Link to this definition">#</a></dt>
+<dd><p>Load the metrics of a QPU from an EXA settings tree, indexed the way the metric models index them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>settings</strong> (<a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.0)"><em>SettingNode</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a>[<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a>, <a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a>[<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a> | <a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><em>tuple</em></a>[<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a>, …], <em>Annotated</em>[<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a> | <a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a> | <a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a> | <a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a> | <a class="reference external" href="https://docs.python.org/3.11/library/functions.html#complex" title="(in Python v3.11)"><em>complex</em></a> | <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><em>ndarray</em></a>, <em>PlainValidator</em>(func=~exa.common.data.value.validate_value, json_schema_input_type=~typing.Any), <em>PlainSerializer</em>(func=~exa.common.data.value.serialize_value, return_type=PydanticUndefined, when_used=always), <em>WithJsonSchema</em>(json_schema={}, mode=None)] | <a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a> | <em>None</em>]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.model_post_init" title="Link to this definition">#</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialise private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>self</strong> (<em>BaseModel</em>) – The BaseModel instance.</p></li>
+<li><p><strong>context</strong> (<em>Any</em>) – The context.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p class="rubric">Inheritance</p>
+<div class="graphviz"><img src="../_images/inheritance-39d97018d4b8e2d200c84638e5eede81d4d2d3e7.png" alt="Inheritance diagram of iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader" usemap="#inheritanced1e3dbaaf4" class="inheritance graphviz" /></div>
+<map id="inheritanced1e3dbaaf4" name="inheritanced1e3dbaaf4">
+<area shape="rect" id="node1" href="https://docs.python.org/3.11/library/abc.html#abc.ABC" target="_top" title="Helper class that provides a standard way to create an ABC using" alt="" coords="24,5,96,53"/>
+<area shape="rect" id="node3" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader" target="_top" title="Loads QPU metrics (either from a station hosting a QPU or mocked metrics) from an EXA settings tree based on a" alt="" coords="132,32,274,80"/>
+</map></section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SerializedLocusKey.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SerializedLocusKey</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="iqm.qecs.experiments.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">experiments</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader"><code class="docutils literal notranslate"><span class="pre">SettingsLoader</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.model_config"><code class="docutils literal notranslate"><span class="pre">SettingsLoader.model_config</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.qpu"><code class="docutils literal notranslate"><span class="pre">SettingsLoader.qpu</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.chip_topology"><code class="docutils literal notranslate"><span class="pre">SettingsLoader.chip_topology</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.load_metrics"><code class="docutils literal notranslate"><span class="pre">SettingsLoader.load_metrics()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.error_model.qpu_metrics.settings_loaders.settings_loader.SettingsLoader.model_post_init"><code class="docutils literal notranslate"><span class="pre">SettingsLoader.model_post_init()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By IQM QECS developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022-2026, IQM Quantum Computers Oyj, Release 0.1.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on 2026-11-30.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

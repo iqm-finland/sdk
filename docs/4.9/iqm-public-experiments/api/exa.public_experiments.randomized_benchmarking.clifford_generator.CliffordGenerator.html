@@ -1,0 +1,818 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>CliffordGenerator &#8212; IQM public experiments 1.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=051bfb12"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>window.MathJax = {"tex": {"macros": {"vr": "\\vec{r}", "ket": ["\\left| #1 \\right\\rangle", 1], "iprod": ["\\left\\langle #1 | #2 \\right\\rangle", 2]}}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="clifford_group_base" href="exa.public_experiments.randomized_benchmarking.clifford_group_base.html" />
+    <link rel="prev" title="exa.public_experiments.randomized_benchmarking.clifford_generator.verify_two_decompositions_equivalent" href="exa.public_experiments.randomized_benchmarking.clifford_generator.verify_two_decompositions_equivalent.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="IQM public experiments 1.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="IQM public experiments 1.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">iqm-public-experiments</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../API.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="exa.public_experiments.html">public_experiments</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="exa.public_experiments.decay_experiments.html">decay_experiments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.decay_experiments.cpmg.html">cpmg</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.decay_experiments.shared.html">shared</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.decay_experiments.t1.html">t1</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.decay_experiments.t2_echo.html">t2_echo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.decay_experiments.t2_ramsey.html">t2_ramsey</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="exa.public_experiments.rabi.html">rabi</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.rabi.get_rabi_sweeps.html">exa.public_experiments.rabi.get_rabi_sweeps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.rabi.parallel_rabi_circuit.html">exa.public_experiments.rabi.parallel_rabi_circuit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.rabi.plot_rabi.html">exa.public_experiments.rabi.plot_rabi</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.rabi.Rabi.html">Rabi</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.rabi.RabiOptions.html">RabiOptions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.html">randomized_benchmarking</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.analysis.html">analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.analyze_helper.html">analyze_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.circuit_2qb.html">circuit_2qb</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.clifford_decomposition_1qb.html">clifford_decomposition_1qb</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.clifford_decomposition_2qb.html">clifford_decomposition_2qb</a></li>
+<li class="toctree-l4 current active"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.clifford_generator.html">clifford_generator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.clifford_group_base.html">clifford_group_base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.default_interleaved_circuits.html">default_interleaved_circuits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.irb_cz.html">irb_cz</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.process_tomography_helper.html">process_tomography_helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.randomized_benchmarking_base.html">randomized_benchmarking_base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.rb_sqb.html">rb_sqb</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.state_tomography_helper.html">state_tomography_helper</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.html">readout_randomized_correlations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.BIT_SEQUENCE.html">exa.public_experiments.readout_randomized_correlations.BIT_SEQUENCE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.BITS.html">exa.public_experiments.readout_randomized_correlations.BITS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.CORRELATION_TYPE.html">exa.public_experiments.readout_randomized_correlations.CORRELATION_TYPE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.CORRELATION.html">exa.public_experiments.readout_randomized_correlations.CORRELATION</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.analyze_readout_correlations_single_qubit.html">exa.public_experiments.readout_randomized_correlations.analyze_readout_correlations_single_qubit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.get_bits.html">exa.public_experiments.readout_randomized_correlations.get_bits</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.get_single_qubit_sweeps.html">exa.public_experiments.readout_randomized_correlations.get_single_qubit_sweeps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.get_thresholding_fitter.html">exa.public_experiments.readout_randomized_correlations.get_thresholding_fitter</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.global_correlation_response.html">exa.public_experiments.readout_randomized_correlations.global_correlation_response</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.local_correlation_response_double.html">exa.public_experiments.readout_randomized_correlations.local_correlation_response_double</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.local_correlation_response_flat.html">exa.public_experiments.readout_randomized_correlations.local_correlation_response_flat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.local_correlation_response_single.html">exa.public_experiments.readout_randomized_correlations.local_correlation_response_single</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.plot_readout_randomized_correlations.html">exa.public_experiments.readout_randomized_correlations.plot_readout_randomized_correlations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.plot_readout_rc_with_extra_sweep.html">exa.public_experiments.readout_randomized_correlations.plot_readout_rc_with_extra_sweep</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.readout_repetition_circuit.html">exa.public_experiments.readout_randomized_correlations.readout_repetition_circuit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.threshold_repeated_single_shot_data.html">exa.public_experiments.readout_randomized_correlations.threshold_repeated_single_shot_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.GlobalCorrModel.html">GlobalCorrModel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.LocalCorrModelDouble.html">LocalCorrModelDouble</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.LocalCorrModelFlat.html">LocalCorrModelFlat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.LocalCorrModelSingle.html">LocalCorrModelSingle</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.ReadoutRCOptions.html">ReadoutRCOptions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.readout_randomized_correlations.ReadoutRandomizedCorrelations.html">ReadoutRandomizedCorrelations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="exa.public_experiments.single_shot_readout.html">single_shot_readout</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.single_shot_readout.analysis.html">analysis</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.single_shot_readout.helper.html">helper</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.single_shot_readout.ssro.html">ssro</a></li>
+<li class="toctree-l4"><a class="reference internal" href="exa.public_experiments.single_shot_readout.three_level_ssro.html">three_level_ssro</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>CliffordGenerator</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.circuits"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.circuits</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.identity_sequences"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.identity_sequences</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.table"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.table</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.num_qubits"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.num_qubits</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.single_qubit_gate_decomposition"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.single_qubit_gate_decomposition</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.cz_circuit"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.cz_circuit</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.interleaved_circuits"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.interleaved_circuits</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.add_interleaved_circuit"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.add_interleaved_circuit()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_size_of_the_group"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.get_size_of_the_group()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_circuit_from_idx"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.get_circuit_from_idx()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_unitary_from_idx"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.get_unitary_from_idx()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_idx_of_inverting_clifford"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.get_idx_of_inverting_clifford()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.generate_list_of_hash_strings"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.generate_list_of_hash_strings()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_clifford_seq"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.get_clifford_seq()</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="cliffordgenerator">
+<h1>CliffordGenerator<a class="headerlink" href="#cliffordgenerator" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">exa.public_experiments.randomized_benchmarking.clifford_generator.</span></span><span class="sig-name descname"><span class="pre">CliffordGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_qubits</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single_qubit_gate_decomposition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cz_circuit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">CZBasicOption.CZ_DIRECT</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interleaved_circuits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3.11/library/functions.html#object" title="(in Python v3.11)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Generator for Clifford circuits.</p>
+<p>This class is used to operate on <code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperation</span></code> s and
+<code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperationList</span></code> s which implement Cliffords. It currently supports 1
+and 2-qubit Clifford groups. The class needs a decomposition of single qubit Cliffords into elementary
+operations, and a definition of a CZ gate to generate all elements of the two-qubit Clifford group in a manner
+similar to one described in <span id="id1">[<a class="reference internal" href="../references.html#id4" title="Jeffrey M. Epstein, Andrew W. Cross, Easwar Magesan, and Jay M. Gambetta. Investigating the limits of randomized benchmarking protocols. Phys. Rev. A, 89:062321, Jun 2014. URL: https://link.aps.org/doi/10.1103/PhysRevA.89.062321, doi:10.1103/PhysRevA.89.062321.">3</a>]</span>. The class is also able to generate identity Clifford sequences
+for Randomized Benchmarking, including interleaved circuits if provided.</p>
+<p>Like <code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperationList</span></code>, this class has two important attributes,
+<a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.num_qubits" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.num_qubits"><code class="xref py py-attr docutils literal notranslate"><span class="pre">num_qubits</span></code></a>, which describes the number of qubits in the Clifford group, and <a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.table" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.table"><code class="xref py py-attr docutils literal notranslate"><span class="pre">table</span></code></a>,
+the <code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumOpTable</span></code> containing all possible <code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumOp</span></code> s which can be used
+to construct circuits. Any <code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperationList</span></code> created by the class will
+share those attributes. The default table is taken from iqm-pulse, but if using this in a context of
+<code class="xref py py-class docutils literal notranslate"><span class="pre">Experiment</span></code>, the correct choice is to pass <code class="docutils literal notranslate"><span class="pre">table=experiment.gate_definitions</span></code>.</p>
+<p>At initialization, the class also requires a definition of single qubit decomposition of Cliffords. This needs to
+be given by a dictionary matching an index from 0-23 to a CircuitOperationList with one qubit, describing the
+circuit in terms of operations present in the table. Alternatively, giving an int from 0 to 3 or a
+<a class="reference internal" href="exa.public_experiments.randomized_benchmarking.clifford_decomposition_1qb.Clifford1QbDecompositionOption.html#exa.public_experiments.randomized_benchmarking.clifford_decomposition_1qb.Clifford1QbDecompositionOption" title="exa.public_experiments.randomized_benchmarking.clifford_decomposition_1qb.Clifford1QbDecompositionOption"><code class="xref py py-class docutils literal notranslate"><span class="pre">Clifford1QbDecompositionOption</span></code></a>, the dictionary is automatically constructed from one of the defaults.
+Keep in mind each alternative decomposition needs to have the single qubit Cliffords matched to the same indices.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">num_qubits=2</span></code>, the class requires a <code class="docutils literal notranslate"><span class="pre">cz_circuit</span></code>, which needs to be a two-qubit circuit whose unitary is
+the CZ unitary. Similarly to single qubit case, you may give a <code class="xref py py-class docutils literal notranslate"><span class="pre">CZBasicOption</span></code> or its name instead. The
+default is just a default implementation of a direct CZ gate.</p>
+<p>At init, additionally any interleaved circuits may be provided. They need to be given as a dictionary,
+matching names to either CircuitOperationLists or functions <span class="math notranslate nohighlight">\(f(n)\)</span> -&gt; CircuitOperationList, where n is the
+number of sequences executed. Specifically it needs to behave such that <span class="math notranslate nohighlight">\(U(f(n)) = U(f(1))^n\)</span>, the unitary
+of <span class="math notranslate nohighlight">\(f(n)\)</span> corresponds to the n-th matrix power of the unitary of <span class="math notranslate nohighlight">\(f(1)\)</span>. Any interleaved circuit must
+implement a Clifford.</p>
+<p>Interleaved gates and circuits may be added later using the <a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.add_interleaved_circuit" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.add_interleaved_circuit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_interleaved_circuit()</span></code></a> method.</p>
+<p>The main usage of the class after it is created is the <a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_clifford_seq" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_clifford_seq"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_clifford_seq()</span></code></a> method, which for given
+interleaved gate and number of Cliffords produces a random identity Clifford sequence, that is a circuit
+constructed with a given number of Cliffords interleaved with the requested circuit, and finishing with an
+inverting Clifford bringing the total unitary to be an identity of corresponding size.</p>
+<p>The already created Clifford identity sequences are stored in the attribute <a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.identity_sequences" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.identity_sequences"><code class="xref py py-attr docutils literal notranslate"><span class="pre">identity_sequences</span></code></a>. This
+attribute is cleared every time the single qubit decomposition, cz circuit or the entirety of the interleaved
+circuits dictionary is changed. Adding new interleaved circuits does not remove it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>num_qubits</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – Number of qubits, either one or two</p></li>
+<li><p><strong>single_qubit_gate_decomposition</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a><em> | </em><a class="reference internal" href="exa.public_experiments.randomized_benchmarking.clifford_decomposition_1qb.Clifford1QbDecompositionOption.html#exa.public_experiments.randomized_benchmarking.clifford_decomposition_1qb.Clifford1QbDecompositionOption" title="exa.public_experiments.randomized_benchmarking.clifford_decomposition_1qb.Clifford1QbDecompositionOption"><em>Clifford1QbDecompositionOption</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a><em>, </em><em>CircuitOperationList</em><em>]</em>) – Decomposition of single qubit Cliffords into gates, given by a default option
+or a dictionary mapping indices 0-23 to circuits.</p></li>
+<li><p><strong>cz_circuit</strong> (<a class="reference internal" href="exa.public_experiments.randomized_benchmarking.clifford_decomposition_2qb.CZBasicOption.html#exa.public_experiments.randomized_benchmarking.clifford_decomposition_2qb.CZBasicOption" title="exa.public_experiments.randomized_benchmarking.clifford_decomposition_2qb.CZBasicOption"><em>CZBasicOption</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em> | </em><em>CircuitOperation</em><em> | </em><em>CircuitOperationList</em><em> | </em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a><em>[</em><em>CircuitOperation</em><em>]</em>) – A circuit describing a CZ gate.</p></li>
+<li><p><strong>interleaved_circuits</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>, </em><em>CircuitOperationList</em><em> | </em><a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.11)"><em>Callable</em></a><em>] </em><em>| </em><em>None</em>) – A dictionary of interleaved circuits.</p></li>
+<li><p><strong>table</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>, </em><em>QuantumOp</em><em>] </em><em>| </em><em>None</em>) – A table of allowed quantum operations.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Module: <a class="reference internal" href="exa.public_experiments.randomized_benchmarking.clifford_generator.html#module-exa.public_experiments.randomized_benchmarking.clifford_generator" title="exa.public_experiments.randomized_benchmarking.clifford_generator"><code class="xref py py-mod docutils literal notranslate"><span class="pre">exa.public_experiments.randomized_benchmarking.clifford_generator</span></code></a></p>
+<p class="rubric">Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.cz_circuit" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.cz_circuit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cz_circuit</span></code></a></p></td>
+<td><p>A circuit used to realize the CZ gate, relevant for 2QB Clifford circuits.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.interleaved_circuits" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.interleaved_circuits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">interleaved_circuits</span></code></a></p></td>
+<td><p>A dict of possible interleaved circuits.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.single_qubit_gate_decomposition" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.single_qubit_gate_decomposition"><code class="xref py py-obj docutils literal notranslate"><span class="pre">single_qubit_gate_decomposition</span></code></a></p></td>
+<td><p>Mapping of single qubit Clifford gate indices to the circuits representing them.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.table" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.table"><code class="xref py py-obj docutils literal notranslate"><span class="pre">table</span></code></a></p></td>
+<td><p>Allowed operations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.num_qubits" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.num_qubits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">num_qubits</span></code></a></p></td>
+<td><p>Number of qubits.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.circuits" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.circuits"><code class="xref py py-obj docutils literal notranslate"><span class="pre">circuits</span></code></a></p></td>
+<td><p>Mapping of Clifford indices to the circuits representing them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.identity_sequences" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.identity_sequences"><code class="xref py py-obj docutils literal notranslate"><span class="pre">identity_sequences</span></code></a></p></td>
+<td><p>Mapping of tuples consisting of the main seed, the supplementary seed, number of random Cliffords, number of interleaved sequences and the name of the interleaved sequence to the full identity circuits generated from this seed combination, containing the given number of Cliffords and given number of interleaved sequences of the specific kind.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.add_interleaved_circuit" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.add_interleaved_circuit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">add_interleaved_circuit</span></code></a></p></td>
+<td><p>Add a new interleaved circuit.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.generate_list_of_hash_strings" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.generate_list_of_hash_strings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_list_of_hash_strings</span></code></a></p></td>
+<td><p>Outputs a list of all the hash strings such that the <code class="docutils literal notranslate"><span class="pre">i</span></code>'th hash string in the list corresponds to the clifford gate with index <code class="docutils literal notranslate"><span class="pre">i</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_circuit_from_idx" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_circuit_from_idx"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_circuit_from_idx</span></code></a></p></td>
+<td><p>Return a circuit corresponding to Clifford number idx.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_clifford_seq" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_clifford_seq"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_clifford_seq</span></code></a></p></td>
+<td><p>Return a full identity Clifford sequence.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_idx_of_inverting_clifford" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_idx_of_inverting_clifford"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_idx_of_inverting_clifford</span></code></a></p></td>
+<td><p>Outputs the index of the single-qubit clifford gate inverting <code class="docutils literal notranslate"><span class="pre">net_unitary</span></code> that should be equal to the unitary of one of the Clifford gates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_size_of_the_group" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_size_of_the_group"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_size_of_the_group</span></code></a></p></td>
+<td><p>Get the total number of Cliffords in the group.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_unitary_from_idx" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_unitary_from_idx"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_unitary_from_idx</span></code></a></p></td>
+<td><p>Outputs the unitary corresponding to the <code class="docutils literal notranslate"><span class="pre">idx</span></code>'th Clifford gate of this group.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.circuits">
+<span class="sig-name descname"><span class="pre">circuits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">CircuitOperationList</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.circuits" title="Link to this definition">#</a></dt>
+<dd><p>Mapping of Clifford indices to the circuits representing them.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.identity_sequences">
+<span class="sig-name descname"><span class="pre">identity_sequences</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">CircuitOperationList</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.identity_sequences" title="Link to this definition">#</a></dt>
+<dd><p>Mapping of tuples consisting of the main seed, the supplementary seed, number of random Cliffords,
+number of interleaved sequences and the name of the interleaved sequence to the full identity circuits generated
+from this seed combination, containing the given number of Cliffords and given number of interleaved sequences
+of the specific kind. The interleaved sequence can be found in <a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.interleaved_circuits" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.interleaved_circuits"><code class="xref py py-attr docutils literal notranslate"><span class="pre">interleaved_circuits</span></code></a> under its name.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.table">
+<span class="sig-name descname"><span class="pre">table</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">QuantumOp</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.table" title="Link to this definition">#</a></dt>
+<dd><p>Allowed operations.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.num_qubits">
+<span class="sig-name descname"><span class="pre">num_qubits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><span class="pre">int</span></a></em><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.num_qubits" title="Link to this definition">#</a></dt>
+<dd><p>Number of qubits. Supported 1 or 2.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.single_qubit_gate_decomposition">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">single_qubit_gate_decomposition</span></span><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.single_qubit_gate_decomposition" title="Link to this definition">#</a></dt>
+<dd><p>Mapping of single qubit Clifford gate indices to the circuits representing them.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.cz_circuit">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">cz_circuit</span></span><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.cz_circuit" title="Link to this definition">#</a></dt>
+<dd><p>A circuit used to realize the CZ gate, relevant for 2QB Clifford circuits.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.interleaved_circuits">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">interleaved_circuits</span></span><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.interleaved_circuits" title="Link to this definition">#</a></dt>
+<dd><p>A dict of possible interleaved circuits.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.add_interleaved_circuit">
+<span class="sig-name descname"><span class="pre">add_interleaved_circuit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">circuit</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.add_interleaved_circuit" title="Link to this definition">#</a></dt>
+<dd><p>Add a new interleaved circuit.</p>
+<p>The interleaved circuit must either be a list of <code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperation</span></code> s,
+<code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperationList</span></code>, or a Callable which takes a number of times the
+circuit is to be executed and returns one of the above types.</p>
+<p>Adding a new circuit in this way preserves the caches of circuits and identity sequences stored in
+<a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.circuits" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.circuits"><code class="xref py py-attr docutils literal notranslate"><span class="pre">circuits</span></code></a> and <a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.identity_sequences" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.identity_sequences"><code class="xref py py-attr docutils literal notranslate"><span class="pre">identity_sequences</span></code></a> respectively, unless a circuit of this name already exist. In
+such a case, it is replaced, and the <a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.identity_sequences" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.identity_sequences"><code class="xref py py-attr docutils literal notranslate"><span class="pre">identity_sequences</span></code></a> cache is cleared.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a>) – The name of the interleaved circuit.</p></li>
+<li><p><strong>circuit</strong> (<em>CircuitOperationList</em><em> | </em><a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.11)"><em>Callable</em></a>) – The circuit to be added.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_size_of_the_group">
+<span class="sig-name descname"><span class="pre">get_size_of_the_group</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_size_of_the_group" title="Link to this definition">#</a></dt>
+<dd><p>Get the total number of Cliffords in the group.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_circuit_from_idx">
+<span class="sig-name descname"><span class="pre">get_circuit_from_idx</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_circuit_from_idx" title="Link to this definition">#</a></dt>
+<dd><p>Return a circuit corresponding to Clifford number idx.</p>
+<p>If that circuit was already calculated, simply fetch it. Otherwise, calculate it using the single qubit
+decomposition and the cz circuit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>idx</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>CircuitOperationList</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_unitary_from_idx">
+<span class="sig-name descname"><span class="pre">get_unitary_from_idx</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_unitary_from_idx" title="Link to this definition">#</a></dt>
+<dd><p>Outputs the unitary corresponding to the <code class="docutils literal notranslate"><span class="pre">idx</span></code>’th Clifford gate of this group.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>idx</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – unique index identifying the Clifford gate.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>numpy array corresponding to the unitary of the clifford gate</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_idx_of_inverting_clifford">
+<span class="sig-name descname"><span class="pre">get_idx_of_inverting_clifford</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">net_unitary</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_idx_of_inverting_clifford" title="Link to this definition">#</a></dt>
+<dd><p>Outputs the index of the single-qubit clifford gate inverting <code class="docutils literal notranslate"><span class="pre">net_unitary</span></code> that should be equal
+to the unitary of one of the Clifford gates.</p>
+<p>The inverting clifford gate is found by first determining its unitary by inverting <code class="docutils literal notranslate"><span class="pre">net_unitary</span></code>.
+Subsequently, the Pauli transfer matrix corresponding to the inverting unitary is computed and the Pauli
+transfer matrix is converted to the corresponding unique hash string. The clifford gate index corresponding
+to the hash string is found using the look-up table.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>net_unitary</strong> (<em>ndarray</em>) – np array corresponding to the net unitary of a clifford gate in this group.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the index of the clifford gate inverting <code class="docutils literal notranslate"><span class="pre">net_unitary</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)">int</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.generate_list_of_hash_strings">
+<span class="sig-name descname"><span class="pre">generate_list_of_hash_strings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.generate_list_of_hash_strings" title="Link to this definition">#</a></dt>
+<dd><p>Outputs a list of all the hash strings such that the <code class="docutils literal notranslate"><span class="pre">i</span></code>’th hash string in the list corresponds
+to the clifford gate with index <code class="docutils literal notranslate"><span class="pre">i</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of hash strings.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)">list</a>[<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)">str</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_clifford_seq">
+<span class="sig-name descname"><span class="pre">get_clifford_seq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gate_sequence_index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">number_of_cliffords</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_interleaved</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interleaved_circuit_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'none'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_clifford_seq" title="Link to this definition">#</a></dt>
+<dd><p>Return a full identity Clifford sequence.</p>
+<p>Generates or fetches a sequence of Cliffords of specified length and interleaved sequence. The seed is
+the master seed, and the variable gate_sequence_index modifies the seed, so that there are multiple sequences
+of the same characteristics.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – A seed used to initialize the random number generator.</p></li>
+<li><p><strong>gate_sequence_index</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – An index whose only role is to change the seed</p></li>
+<li><p><strong>number_of_cliffords</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – The number of cliffords to generate.</p></li>
+<li><p><strong>num_interleaved</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#int" title="(in Python v3.11)"><em>int</em></a>) – The number of interleaved circuits</p></li>
+<li><p><strong>interleaved_circuit_name</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a>) – Name of the interleaved circuit. Should exist in <a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.interleaved_circuits" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.interleaved_circuits"><code class="xref py py-attr docutils literal notranslate"><span class="pre">interleaved_circuits</span></code></a> as
+a key. If it does not, use <a class="reference internal" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.add_interleaved_circuit" title="exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.add_interleaved_circuit"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_interleaved_circuit()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperationList</span></code> containing the identity Clifford sequence.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>CircuitOperationList</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="exa.public_experiments.randomized_benchmarking.clifford_generator.verify_two_decompositions_equivalent.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">exa.public_experiments.randomized_benchmarking.clifford_generator.verify_two_decompositions_equivalent</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="exa.public_experiments.randomized_benchmarking.clifford_group_base.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">clifford_group_base</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.circuits"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.circuits</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.identity_sequences"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.identity_sequences</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.table"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.table</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.num_qubits"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.num_qubits</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.single_qubit_gate_decomposition"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.single_qubit_gate_decomposition</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.cz_circuit"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.cz_circuit</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.interleaved_circuits"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.interleaved_circuits</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.add_interleaved_circuit"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.add_interleaved_circuit()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_size_of_the_group"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.get_size_of_the_group()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_circuit_from_idx"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.get_circuit_from_idx()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_unitary_from_idx"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.get_unitary_from_idx()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_idx_of_inverting_clifford"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.get_idx_of_inverting_clifford()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.generate_list_of_hash_strings"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.generate_list_of_hash_strings()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exa.public_experiments.randomized_benchmarking.clifford_generator.CliffordGenerator.get_clifford_seq"><code class="docutils literal notranslate"><span class="pre">CliffordGenerator.get_clifford_seq()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By IQM Quantum Computers Oyj
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, IQM Quantum Computers Oyj.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on 2026-11-30.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

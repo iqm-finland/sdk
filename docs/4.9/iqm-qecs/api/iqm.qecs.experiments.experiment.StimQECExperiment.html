@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>StimQECExperiment &#8212; iqm-qecs 0.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=a1637f0b"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/iqm.qecs.experiments.experiment.StimQECExperiment';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="StimQECExperimentOptions" href="iqm.qecs.experiments.experiment.StimQECExperimentOptions.html" />
+    <link rel="prev" title="iqm.qecs.experiments.experiment.analyze_exa_qec_experiment" href="iqm.qecs.experiments.experiment.analyze_exa_qec_experiment.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-qecs"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-qecs"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">iqm-qecs</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../API.html">API Reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="iqm.qecs.html">qecs</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.codes.html">codes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.compiler.html">compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.core.html">core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.decoders.html">decoders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.enums.html">enums</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.error_model.html">error_model</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="iqm.qecs.experiments.html">experiments</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.html">analysis_helpers</a></li>
+<li class="toctree-l4 current active has-children"><a class="reference internal" href="iqm.qecs.experiments.experiment.html">experiment</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.experiments.experiment.analyze_exa_qec_experiment.html">iqm.qecs.experiments.experiment.analyze_exa_qec_experiment</a></li>
+<li class="toctree-l5 current active"><a class="current reference internal" href="#">StimQECExperiment</a></li>
+<li class="toctree-l5"><a class="reference internal" href="iqm.qecs.experiments.experiment.StimQECExperimentOptions.html">StimQECExperimentOptions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.experiments.experiment_helpers.html">experiment_helpers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.experiments.memory.html">memory</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.experiments.settings_utils.html">settings_utils</a></li>
+<li class="toctree-l4"><a class="reference internal" href="iqm.qecs.experiments.simulate_glue.html">simulate_glue</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.parameters.html">parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.qpu.html">qpu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.simulations.html">simulations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.surface_code.html">surface_code</a></li>
+<li class="toctree-l3"><a class="reference internal" href="iqm.qecs.utils.html">utils</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/index.html">Example notebooks</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/iqm.qecs.experiments.experiment.StimQECExperiment.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>StimQECExperiment</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.name"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.name</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.default_label"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.default_label</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.options"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.options</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.default_options"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.default_options</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.default_analyze_function"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.default_analyze_function()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.parallel_group"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.parallel_group</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.update_settings"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.update_settings()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.update_compilation_context"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.update_compilation_context()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.setup_additional_init_properties"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.setup_additional_init_properties()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.process_run_components"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.process_run_components()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.simulate"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.simulate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="stimqecexperiment">
+<h1>StimQECExperiment<a class="headerlink" href="#stimqecexperiment" title="Link to this heading">#</a></h1>
+<p>Module: <a class="reference internal" href="iqm.qecs.experiments.experiment.html#module-iqm.qecs.experiments.experiment" title="iqm.qecs.experiments.experiment"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.qecs.experiments.experiment</span></code></a></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="iqm.qecs.experiments.experiment.StimQECExperiment">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">StimQECExperiment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">circuit_generation_function</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">SubTGF</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">FullTGF</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#iqm.qecs.experiments.experiment.StimQECExperiment" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="../../iqm-exa-core/api/exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment" title="(in iqm-exa-core v21.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Experiment</span></code></a></p>
+<p>Experiment subclass serving as a base class for defining Experiments where the circuit generation function
+outputs quantum error correction experiment circuits in the Stim format.</p>
+<p>Compile all Stim circuits to TimeBox and then to Playlist, run the experiment. In post-processing and analysis,
+find the detector and observable flip events and decode.</p>
+<p class="rubric">Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.default_label" title="iqm.qecs.experiments.experiment.StimQECExperiment.default_label"><code class="xref py py-obj docutils literal notranslate"><span class="pre">default_label</span></code></a></p></td>
+<td><p>The default label for the experiment.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.default_options" title="iqm.qecs.experiments.experiment.StimQECExperiment.default_options"><code class="xref py py-obj docutils literal notranslate"><span class="pre">default_options</span></code></a></p></td>
+<td><p>Default experiment options.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.name" title="iqm.qecs.experiments.experiment.StimQECExperiment.name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></a></p></td>
+<td><p>Unique identifier for the experiment class.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.parallel_group" title="iqm.qecs.experiments.experiment.StimQECExperiment.parallel_group"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parallel_group</span></code></a></p></td>
+<td><p>Unit of parallelization for the experiment.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.options" title="iqm.qecs.experiments.experiment.StimQECExperiment.options"><code class="xref py py-obj docutils literal notranslate"><span class="pre">options</span></code></a></p></td>
+<td><p>Experiment options in effect for this instance.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.default_analyze_function" title="iqm.qecs.experiments.experiment.StimQECExperiment.default_analyze_function"><code class="xref py py-obj docutils literal notranslate"><span class="pre">default_analyze_function</span></code></a></p></td>
+<td><p>Basic analysis for the base class QEC Stim Experiment.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.process_run_components" title="iqm.qecs.experiments.experiment.StimQECExperiment.process_run_components"><code class="xref py py-obj docutils literal notranslate"><span class="pre">process_run_components</span></code></a></p></td>
+<td><p>Process <cite>components</cite> and <cite>subscribed_components</cite> inputs given by the user into runnable components.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.setup_additional_init_properties" title="iqm.qecs.experiments.experiment.StimQECExperiment.setup_additional_init_properties"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setup_additional_init_properties</span></code></a></p></td>
+<td><p>Change the input_type and add needed stages.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.simulate" title="iqm.qecs.experiments.experiment.StimQECExperiment.simulate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulate</span></code></a></p></td>
+<td><p>Simulate the experiment to get results.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.update_compilation_context" title="iqm.qecs.experiments.experiment.StimQECExperiment.update_compilation_context"><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_compilation_context</span></code></a></p></td>
+<td><p>Add missing fidelities to <code class="docutils literal notranslate"><span class="pre">settings</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.update_settings" title="iqm.qecs.experiments.experiment.StimQECExperiment.update_settings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_settings</span></code></a></p></td>
+<td><p>Add all the useful info to the circuit.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>label</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em> | </em><em>None</em>)</p></li>
+<li><p><strong>circuit_generation_function</strong> (<em>CircuitGenerationFunction</em><em> | </em><em>None</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.experiments.experiment.StimQECExperiment.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'stim_qec_experiment'</span></em><a class="headerlink" href="#iqm.qecs.experiments.experiment.StimQECExperiment.name" title="Link to this definition">#</a></dt>
+<dd><p>Unique identifier for the experiment class. Used to differentiate between different datasets in the database.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.experiments.experiment.StimQECExperiment.default_label">
+<span class="sig-name descname"><span class="pre">default_label</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Stim</span> <span class="pre">QEC</span> <span class="pre">Experiment'</span></em><a class="headerlink" href="#iqm.qecs.experiments.experiment.StimQECExperiment.default_label" title="Link to this definition">#</a></dt>
+<dd><p>The default label for the experiment. Inheriting classes may override this attribute.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.experiments.experiment.StimQECExperiment.options">
+<span class="sig-name descname"><span class="pre">options</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="iqm.qecs.experiments.experiment.StimQECExperimentOptions.html#iqm.qecs.experiments.experiment.StimQECExperimentOptions" title="iqm.qecs.experiments.experiment.StimQECExperimentOptions"><span class="pre">StimQECExperimentOptions</span></a></em><a class="headerlink" href="#iqm.qecs.experiments.experiment.StimQECExperiment.options" title="Link to this definition">#</a></dt>
+<dd><p>Experiment options in effect for this instance.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.experiments.experiment.StimQECExperiment.default_options">
+<span class="sig-name descname"><span class="pre">default_options</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ExperimentOptions</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">StimQECExperimentOptions(readout_mode='single_shot_threshold',</span> <span class="pre">readout_programming_mode='custom',</span> <span class="pre">active_reset_cycles=None,</span> <span class="pre">used_measure_operations={'terminal':</span> <span class="pre">'measure_fidelity',</span> <span class="pre">'heralding':</span> <span class="pre">'measure',</span> <span class="pre">'reset_at_end':</span> <span class="pre">'measure'},</span> <span class="pre">repetitions=2048,</span> <span class="pre">subscribed_components=None,</span> <span class="pre">subscribe_routing_loci_for=None,</span> <span class="pre">exclude_operations_for=None,</span> <span class="pre">data_size_safety_switch=True,</span> <span class="pre">force_ragged_data=True,</span> <span class="pre">dynamical_decoupling=False,</span> <span class="pre">detect_leakage=False,</span> <span class="pre">classifier='DistanceClassifier',</span> <span class="pre">reset_ancilla=False)</span></em><a class="headerlink" href="#iqm.qecs.experiments.experiment.StimQECExperiment.default_options" title="Link to this definition">#</a></dt>
+<dd><p>Default experiment options. Inheriting classes may override this attribute to suit their use case.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.experiments.experiment.StimQECExperiment.default_analyze_function">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">default_analyze_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.11)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">run_result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">RunResult</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2024.10.1.dev0)"><span class="pre">Dataset</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">chip_topology</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="../../iqm-exa-common/api/exa.common.qcm_data.chip_topology.ChipTopology.html#exa.common.qcm_data.chip_topology.ChipTopology" title="(in iqm-exa-common v29.2.0)"><span class="pre">ChipTopology</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">decoders</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.11)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="iqm.qecs.decoders.decoders.DecoderType.html#iqm.qecs.decoders.decoders.DecoderType" title="iqm.qecs.decoders.decoders.DecoderType"><span class="pre">DecoderType</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(DecoderType.PYMATCHING,)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">custom_decoders</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="iqm.qecs.decoders.decoders.Decoder.html#iqm.qecs.decoders.decoders.Decoder" title="iqm.qecs.decoders.decoders.Decoder"><span class="pre">Decoder</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">confidence</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.95</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_metrics</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics.html#iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics" title="iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics"><span class="pre">ErrorMetrics</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="iqm.qecs.error_model.noise_model.NoiseModel.html#iqm.qecs.error_model.noise_model.NoiseModel" title="iqm.qecs.error_model.noise_model.NoiseModel"><span class="pre">NoiseModel</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_select_leakage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="../../iqm-exa-core/api/exa.core.analyze_result.analyze_result.AnalyzeResult.html#exa.core.analyze_result.analyze_result.AnalyzeResult" title="(in iqm-exa-core v21.0.0)"><span class="pre">AnalyzeResult</span></a></span></span><a class="headerlink" href="#iqm.qecs.experiments.experiment.StimQECExperiment.default_analyze_function" title="Link to this definition">#</a></dt>
+<dd><p>Basic analysis for the base class QEC Stim Experiment.</p>
+<p>Please write your own analysis if doing something specific, but feel free to copy or reuse code from here.</p>
+<p>Extract the Stim circuit corresponding to the given sweep spot from the run result. Order measured data according
+to the order in the Stim circuit. Then, use <cite>stim.Circuit.compile_m2d_converter</cite> to convert them to detection events
+and observable flip events. Use the provided decoder to decode with the Detector Error Model also compiled from the
+circuit via Stim.</p>
+<p>Add all the data to the dataset, that is, detection events, observable flips, logical errors, detection
+event fraction, logical error probability and its lower and upper confidence-interval half-widths from the
+posterior Beta distribution (see <a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.post_process.logical_error_probability_stats.html#iqm.qecs.experiments.analysis_helpers.post_process.logical_error_probability_stats" title="iqm.qecs.experiments.analysis_helpers.post_process.logical_error_probability_stats"><code class="xref py py-func docutils literal notranslate"><span class="pre">logical_error_probability_stats()</span></code></a>).</p>
+<p>Finally, if there has been a sweep of any kind, add logical error probability vs sweeps plot. Always add a plot of
+detection event fraction, matched to qubits via coords in the stim Circuit. If there have been sweeps, use the last
+circuit by default for plotting of detection event fraction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>group</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.11)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>]</em>) – Physical qubits.</p></li>
+<li><p><strong>run_result</strong> (<em>RunResult</em>) – Full run result.</p></li>
+<li><p><strong>data_color</strong> (<a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2024.10.1.dev0)"><em>Dataset</em></a>) – Dataset with data corresponding only to the group selected.</p></li>
+<li><p><strong>chip_topology</strong> (<a class="reference external" href="../../iqm-exa-common/api/exa.common.qcm_data.chip_topology.ChipTopology.html#exa.common.qcm_data.chip_topology.ChipTopology" title="(in iqm-exa-common v29.2.0)"><em>ChipTopology</em></a>) – Topology of the chip, for the calibration of the run, see
+<a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics.html#iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics.from_run_definition" title="iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics.from_run_definition"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ErrorMetrics.from_run_definition()</span></code></a>.</p></li>
+<li><p><strong>decoders</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.11)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em> | </em><a class="reference internal" href="iqm.qecs.decoders.decoders.DecoderType.html#iqm.qecs.decoders.decoders.DecoderType" title="iqm.qecs.decoders.decoders.DecoderType"><em>DecoderType</em></a><em>]</em>) – Sequence of decoder name strings or <code class="xref py py-class docutils literal notranslate"><span class="pre">DecoderType</span></code>
+enum members. Names are resolved against <code class="docutils literal notranslate"><span class="pre">custom_decoders</span></code> first, then against built-in
+decoders (<code class="xref py py-class docutils literal notranslate"><span class="pre">DecoderType</span></code>).
+Defaults to <code class="docutils literal notranslate"><span class="pre">(DecoderType.PYMATCHING,)</span></code>.  Each decoder is used for decoding and
+the results are stacked along a <code class="docutils literal notranslate"><span class="pre">&quot;decoder&quot;</span></code> dimension in the resulting dataset.
+Pass an empty sequence (e.g. <code class="docutils literal notranslate"><span class="pre">[]</span></code>) to skip decoding entirely.</p></li>
+<li><p><strong>custom_decoders</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>, </em><a class="reference internal" href="iqm.qecs.decoders.decoders.Decoder.html#iqm.qecs.decoders.decoders.Decoder" title="iqm.qecs.decoders.decoders.Decoder"><em>Decoder</em></a><em>] </em><em>| </em><em>None</em>) – Optional dict mapping decoder name to <code class="xref py py-class docutils literal notranslate"><span class="pre">Decoder</span></code> instances
+providing custom decoder implementations.  A decoder name in <code class="docutils literal notranslate"><span class="pre">decoders</span></code> is first
+looked up as a key in this dict; if not found, it is resolved as a built-in decoder.</p></li>
+<li><p><strong>confidence</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#float" title="(in Python v3.11)"><em>float</em></a>) – Size of the confidence interval for the posterior distribution for the logical error probability
+given the data, used to calculate low and high error bars.</p></li>
+<li><p><strong>error_metrics</strong> (<a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics.html#iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics" title="iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics"><em>ErrorMetrics</em></a><em> | </em><em>None</em>) – Error metrics to build the noise model of the circuits from, applied to every group.
+Exclusive with <code class="docutils literal notranslate"><span class="pre">noise_model</span></code>. If neither is given, the noise
+model is built from the calibration in the settings of the run, see <a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.calibration.get_run_noise_model.html#iqm.qecs.experiments.analysis_helpers.calibration.get_run_noise_model" title="iqm.qecs.experiments.analysis_helpers.calibration.get_run_noise_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_run_noise_model()</span></code></a>.</p></li>
+<li><p><strong>noise_model</strong> (<a class="reference internal" href="iqm.qecs.error_model.noise_model.NoiseModel.html#iqm.qecs.error_model.noise_model.NoiseModel" title="iqm.qecs.error_model.noise_model.NoiseModel"><em>NoiseModel</em></a><em> | </em><em>None</em>) – Noise model of the circuits, applied to every group. Exclusive with <code class="docutils literal notranslate"><span class="pre">error_metrics</span></code>.</p></li>
+<li><p><strong>post_select_leakage</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/functions.html#bool" title="(in Python v3.11)"><em>bool</em></a>) – Whether to leave out every shot in which any qubit read the F state from the detection
+event fractions and logical error probabilities. Needs a run with <code class="docutils literal notranslate"><span class="pre">detect_leakage</span></code> on hardware.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Full analyze result.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/exceptions.html#ValueError" title="(in Python v3.11)"><strong>ValueError</strong></a> – If both <code class="docutils literal notranslate"><span class="pre">error_metrics</span></code> and <code class="docutils literal notranslate"><span class="pre">noise_model</span></code> are given, or either for a run recorded before
+    the layer durations were stored.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="../../iqm-exa-core/api/exa.core.analyze_result.analyze_result.AnalyzeResult.html#exa.core.analyze_result.analyze_result.AnalyzeResult" title="(in iqm-exa-core v21.0.0)"><em>AnalyzeResult</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="iqm.qecs.experiments.experiment.StimQECExperiment.parallel_group">
+<span class="sig-name descname"><span class="pre">parallel_group</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ParallelGroup</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'colored_groups'</span></em><a class="headerlink" href="#iqm.qecs.experiments.experiment.StimQECExperiment.parallel_group" title="Link to this definition">#</a></dt>
+<dd><p>Unit of parallelization for the experiment. Determines the
+logic for processing and validation of the experiment’s run components (see <a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.process_run_components" title="iqm.qecs.experiments.experiment.StimQECExperiment.process_run_components"><code class="xref py py-meth docutils literal notranslate"><span class="pre">process_run_components()</span></code></a>).
+Certain commonly encountered parallel groups are defined in <code class="xref py py-class docutils literal notranslate"><span class="pre">ParallelGroup</span></code>, but a custom
+string may also be used and the <a class="reference internal" href="#iqm.qecs.experiments.experiment.StimQECExperiment.process_run_components" title="iqm.qecs.experiments.experiment.StimQECExperiment.process_run_components"><code class="xref py py-meth docutils literal notranslate"><span class="pre">process_run_components()</span></code></a> may be overridden to process these appropriately.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.experiments.experiment.StimQECExperiment.update_settings">
+<span class="sig-name descname"><span class="pre">update_settings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">qubits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">couplers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.0)"><span class="pre">SettingNode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#iqm.qecs.experiments.experiment.StimQECExperiment.update_settings" title="Link to this definition">#</a></dt>
+<dd><p>Add all the useful info to the circuit.</p>
+<p>Sets <code class="docutils literal notranslate"><span class="pre">remove_reset</span></code> in the stim compilation stage based on the <code class="docutils literal notranslate"><span class="pre">reset_ancilla</span></code> option.
+Sets <code class="docutils literal notranslate"><span class="pre">dynamical_decoupling</span></code> in the stim to timebox stage based on the option of the same name.
+Adds three-state classifier settings when <code class="docutils literal notranslate"><span class="pre">detect_leakage</span></code> is set.
+Sets <code class="docutils literal notranslate"><span class="pre">terminal_measure_gate_name</span></code> in the stim to timebox stage based on the
+<code class="docutils literal notranslate"><span class="pre">used_measure_operations[&quot;terminal&quot;]</span></code> option.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>qubits</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>]</em>) – Qubits of the experiment.</p></li>
+<li><p><strong>couplers</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>]</em>) – Couplers of the experiment.</p></li>
+<li><p><strong>settings</strong> (<a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.0)"><em>SettingNode</em></a>) – Settings tree to update, modified in place.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.experiments.experiment.StimQECExperiment.update_compilation_context">
+<span class="sig-name descname"><span class="pre">update_compilation_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/typing.html#typing.Any" title="(in Python v3.11)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentGrouping</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.0)"><span class="pre">SettingNode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#iqm.qecs.experiments.experiment.StimQECExperiment.update_compilation_context" title="Link to this definition">#</a></dt>
+<dd><p>Add missing fidelities to <code class="docutils literal notranslate"><span class="pre">settings</span></code>.</p>
+<p>Only add an entry when it isn’t present. Calibration observation can be missing when user overrides a gate’s
+default implementation and provides the settings tree manually to the experiment. Covers all qubits and
+couplers of the chip.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>context</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3.11/library/typing.html#typing.Any" title="(in Python v3.11)"><em>Any</em></a><em>]</em>) – Compilation context, unused.</p></li>
+<li><p><strong>components</strong> (<em>ComponentGrouping</em>) – Component grouping of the experiment, unused.</p></li>
+<li><p><strong>settings</strong> (<a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.0)"><em>SettingNode</em></a>) – Settings tree to update, modified in place.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.experiments.experiment.StimQECExperiment.setup_additional_init_properties">
+<span class="sig-name descname"><span class="pre">setup_additional_init_properties</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#iqm.qecs.experiments.experiment.StimQECExperiment.setup_additional_init_properties" title="Link to this definition">#</a></dt>
+<dd><p>Change the input_type and add needed stages.</p>
+<p>It is done here and not at the class definition, because we actually want the TimeBox set up for the compiler,
+as the stim passes output TimeBoxes directly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.experiments.experiment.StimQECExperiment.process_run_components">
+<span class="sig-name descname"><span class="pre">process_run_components</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ComponentGrouping</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.0)"><span class="pre">SettingNode</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><span class="pre">ComponentGrouping</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#iqm.qecs.experiments.experiment.StimQECExperiment.process_run_components" title="Link to this definition">#</a></dt>
+<dd><p>Process <cite>components</cite> and <cite>subscribed_components</cite> inputs given by the user into runnable components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>components</strong> (<em>ComponentGrouping</em>) – The components given as the run argument by the user.</p></li>
+<li><p><strong>settings</strong> (<a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.0)"><em>SettingNode</em></a><em> | </em><em>None</em>) – Settings to set before sweeping. Defaults to <cite>None</cite> if settings are not needed to process run
+components.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Processed run components and the subscribed_components.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><em>tuple</em></a>[<em>ComponentGrouping</em>, <a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a>[<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a>] | <a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a>[<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a>, <a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a>[<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a>]]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="iqm.qecs.experiments.experiment.StimQECExperiment.simulate">
+<span class="sig-name descname"><span class="pre">simulate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_sweep_ranges</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="../../iqm-exa-common/api/exa.common.control.sweep.option.sweep_options.SweepOptions.html#exa.common.control.sweep.option.sweep_options.SweepOptions" title="(in iqm-exa-common v29.2.0)"><span class="pre">SweepOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="../../iqm-exa-common/api/exa.common.control.sweep.option.sweep_options.SweepOptions.html#exa.common.control.sweep.option.sweep_options.SweepOptions" title="(in iqm-exa-common v29.2.0)"><span class="pre">SweepOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Parameter.html#exa.common.data.parameter.Parameter" title="(in iqm-exa-common v29.2.0)"><span class="pre">Parameter</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="../../iqm-exa-common/api/exa.common.control.sweep.option.sweep_options.SweepOptions.html#exa.common.control.sweep.option.sweep_options.SweepOptions" title="(in iqm-exa-common v29.2.0)"><span class="pre">SweepOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><span class="pre">ndarray</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sweeps</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Sweep.html#exa.common.data.parameter.Sweep" title="(in iqm-exa-common v29.2.0)"><span class="pre">Sweep</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Sweep.html#exa.common.data.parameter.Sweep" title="(in iqm-exa-common v29.2.0)"><span class="pre">Sweep</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.0)"><span class="pre">SettingNode</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">run_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/uuid.html#uuid.UUID" title="(in Python v3.11)"><span class="pre">UUID</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/typing.html#typing.Any" title="(in Python v3.11)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simulator</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'stim'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">error_metrics</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics.html#iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics" title="iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics"><span class="pre">ErrorMetrics</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="iqm.qecs.error_model.noise_model.NoiseModel.html#iqm.qecs.error_model.noise_model.NoiseModel" title="iqm.qecs.error_model.noise_model.NoiseModel"><span class="pre">NoiseModel</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3.11/library/constants.html#None" title="(in Python v3.11)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="../../iqm-exa-core/api/exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment" title="(in iqm-exa-core v21.0.0)"><span class="pre">Experiment</span></a></span></span><a class="headerlink" href="#iqm.qecs.experiments.experiment.StimQECExperiment.simulate" title="Link to this definition">#</a></dt>
+<dd><p>Simulate the experiment to get results.</p>
+<p>The run result is appended to <code class="xref py py-attr docutils literal notranslate"><span class="pre">run_results</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>components</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>] </em><em>| </em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>, </em><em>...</em><em>]</em><em>] </em><em>| </em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>, </em><em>...</em><em>]</em><em>]</em><em>] </em><em>| </em><em>None</em>) – The names of the “computational” components for the experiment. Typically, this means
+the qubits that are involved in the playlist generation, but in specific experiments this could be
+anything else as well (e.g. the couplers or some combination of the couplers and qubits).
+The components can be given as a flat list, a grouped list (list of tuples) or as an already
+partitioned list (i.e. “color groups”) of lists of tuples.</p></li>
+<li><p><strong>default_sweep_ranges</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a><em>[</em><em>None</em><em> | </em><a class="reference external" href="../../iqm-exa-common/api/exa.common.control.sweep.option.sweep_options.SweepOptions.html#exa.common.control.sweep.option.sweep_options.SweepOptions" title="(in iqm-exa-common v29.2.0)"><em>SweepOptions</em></a><em> | </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><em>ndarray</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><em>tuple</em></a><em>[</em><a class="reference external" href="../../iqm-exa-common/api/exa.common.control.sweep.option.sweep_options.SweepOptions.html#exa.common.control.sweep.option.sweep_options.SweepOptions" title="(in iqm-exa-common v29.2.0)"><em>SweepOptions</em></a><em> | </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><em>ndarray</em></a><em>]</em><em>] </em><em>| </em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em> | </em><a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Parameter.html#exa.common.data.parameter.Parameter" title="(in iqm-exa-common v29.2.0)"><em>Parameter</em></a><em>, </em><a class="reference external" href="../../iqm-exa-common/api/exa.common.control.sweep.option.sweep_options.SweepOptions.html#exa.common.control.sweep.option.sweep_options.SweepOptions" title="(in iqm-exa-common v29.2.0)"><em>SweepOptions</em></a><em> | </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.3)"><em>ndarray</em></a><em>] </em><em>| </em><em>None</em>) – New ranges for the default sweeps. These values replace the <cite>sweep.options</cite> defined
+in the sweeps in <cite>self.get_default_sweeps</cite>.</p></li>
+<li><p><strong>sweeps</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a><em>[</em><a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Sweep.html#exa.common.data.parameter.Sweep" title="(in iqm-exa-common v29.2.0)"><em>Sweep</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#tuple" title="(in Python v3.11)"><em>tuple</em></a><em>[</em><a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Sweep.html#exa.common.data.parameter.Sweep" title="(in iqm-exa-common v29.2.0)"><em>Sweep</em></a><em>, </em><em>...</em><em>]</em><em>] </em><em>| </em><em>None</em>) – Additional user-defined sweeps.</p></li>
+<li><p><strong>settings</strong> (<a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.0)"><em>SettingNode</em></a><em> | </em><em>None</em>) – All settings to set before sweeping.
+By default, uses the return value of <code class="xref py py-meth docutils literal notranslate"><span class="pre">get_settings()</span></code> when called without arguments.</p></li>
+<li><p><strong>run_id</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/uuid.html#uuid.UUID" title="(in Python v3.11)"><em>UUID</em></a><em> | </em><em>None</em>) – Run ID. Added automatically if not specified.</p></li>
+<li><p><strong>context</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#dict" title="(in Python v3.11)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3.11/library/typing.html#typing.Any" title="(in Python v3.11)"><em>Any</em></a><em>] </em><em>| </em><em>None</em>) – Optional custom Compiler context.</p></li>
+<li><p><strong>simulator</strong> (<a class="reference external" href="https://docs.python.org/3.11/library/stdtypes.html#str" title="(in Python v3.11)"><em>str</em></a>) – Simulator to use, defaults to “stim”. It needs to be able to accept “stim.Circuit” as input.</p></li>
+<li><p><strong>error_metrics</strong> (<a class="reference internal" href="iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics.html#iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics" title="iqm.qecs.error_model.qpu_metrics.error_metrics.ErrorMetrics"><em>ErrorMetrics</em></a><em> | </em><em>None</em>) – Error metrics to build the noise model of the circuits from, applied to every group.
+Exclusive with <code class="docutils literal notranslate"><span class="pre">noise_model</span></code>. If neither is given, the
+noise model is built from the calibration in the settings of the run, see <a class="reference internal" href="iqm.qecs.experiments.analysis_helpers.calibration.get_run_noise_model.html#iqm.qecs.experiments.analysis_helpers.calibration.get_run_noise_model" title="iqm.qecs.experiments.analysis_helpers.calibration.get_run_noise_model"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_run_noise_model()</span></code></a>.</p></li>
+<li><p><strong>noise_model</strong> (<a class="reference internal" href="iqm.qecs.error_model.noise_model.NoiseModel.html#iqm.qecs.error_model.noise_model.NoiseModel" title="iqm.qecs.error_model.noise_model.NoiseModel"><em>NoiseModel</em></a><em> | </em><em>None</em>) – Noise model of the circuits, applied to every group. Exclusive with <code class="docutils literal notranslate"><span class="pre">error_metrics</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>self.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3.11/library/exceptions.html#ValueError" title="(in Python v3.11)"><strong>ValueError</strong></a> – If both <code class="docutils literal notranslate"><span class="pre">error_metrics</span></code> and <code class="docutils literal notranslate"><span class="pre">noise_model</span></code> are given.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="../../iqm-exa-core/api/exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment" title="(in iqm-exa-core v21.0.0)"><em>Experiment</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p class="rubric">Inheritance</p>
+<div class="graphviz"><img src="../_images/inheritance-b01b201a16004daca6c3cda633295892809ec83e.png" alt="Inheritance diagram of iqm.qecs.experiments.experiment.StimQECExperiment" usemap="#inheritancec8222d0892" class="inheritance graphviz" /></div>
+<map id="inheritancec8222d0892" name="inheritancec8222d0892">
+<area shape="rect" id="node1" href="../../iqm-exa-core/api/exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment" target="_top" title="Base class for multi&#45;qubit experiments." alt="" coords="5,5,119,53"/>
+<area shape="rect" id="node2" href="#iqm.qecs.experiments.experiment.StimQECExperiment" target="_top" title="Experiment subclass serving as a base class for defining Experiments where the circuit generation function" alt="" coords="137,5,321,53"/>
+</map></section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="iqm.qecs.experiments.experiment.analyze_exa_qec_experiment.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">iqm.qecs.experiments.experiment.analyze_exa_qec_experiment</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="iqm.qecs.experiments.experiment.StimQECExperimentOptions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">StimQECExperimentOptions</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.name"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.name</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.default_label"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.default_label</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.options"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.options</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.default_options"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.default_options</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.default_analyze_function"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.default_analyze_function()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.parallel_group"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.parallel_group</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.update_settings"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.update_settings()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.update_compilation_context"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.update_compilation_context()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.setup_additional_init_properties"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.setup_additional_init_properties()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.process_run_components"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.process_run_components()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#iqm.qecs.experiments.experiment.StimQECExperiment.simulate"><code class="docutils literal notranslate"><span class="pre">StimQECExperiment.simulate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By IQM QECS developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022-2026, IQM Quantum Computers Oyj, Release 0.1.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on 2026-11-30.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

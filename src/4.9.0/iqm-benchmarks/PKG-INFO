@@ -1,0 +1,611 @@
+Metadata-Version: 2.4
+Name: iqm-benchmarks
+Version: 4.1.0
+Summary: Benchmarks and characterization on IQM quantum processors
+Project-URL: Documentation, https://docs.iqm.tech/iqm-benchmarks/
+Project-URL: Homepage, https://pypi.org/project/iqm-benchmarks/
+Author-email: IQM Quantum Computers Oyj <info@iqm.tech>
+License-Expression: Apache-2.0 AND MIT
+License-File: LICENSE.txt
+Classifier: Intended Audience :: Science/Research
+Classifier: Programming Language :: Python :: 3
+Classifier: Topic :: Scientific/Engineering :: Physics
+Requires-Python: <3.15,>=3.11
+Requires-Dist: cvxpy<2,>=1.8
+Requires-Dist: iqm-client[qiskit]
+Requires-Dist: iqm-pulla
+Requires-Dist: iqm-pulse
+Requires-Dist: iqm-station-control-client
+Requires-Dist: joblib<2,>=1.4.2
+Requires-Dist: lmfit<2,>=1.2
+Requires-Dist: matplotlib<4,>=3.9.2
+Requires-Dist: more-itertools<12,>=11.1.0
+Requires-Dist: mthree<4,>=3.0
+Requires-Dist: myst-nb<2,>=1.2.0
+Requires-Dist: networkx<4,>=3.3
+Requires-Dist: numba<0.64,>=0.61.0
+Requires-Dist: numpy<3,>=2.2
+Requires-Dist: pycurl<8,>=7.45.3
+Requires-Dist: pyyaml!=5.4.0,!=5.4.1,!=6.0.0
+Requires-Dist: qiskit-ibm-runtime<=0.43.1
+Requires-Dist: qiskit<2.2,>=1.2.4
+Requires-Dist: requests<3,>=2.32.3
+Requires-Dist: rustworkx<=1
+Requires-Dist: threadpoolctl<4,>=3.1
+Requires-Dist: tqdm<5,>=4.66.5
+Requires-Dist: types-requests
+Requires-Dist: uncertainties<3.3,>=3.2.2
+Requires-Dist: xarray>=2024.10.0
+Provides-Extra: examples
+Requires-Dist: notebook; extra == 'examples'
+Provides-Extra: examples-pin-all
+Provides-Extra: examples-pin-iqm
+Provides-Extra: pin-all
+Provides-Extra: pin-iqm
+Requires-Dist: alabaster==1.0.0; extra == "examples-pin-all"
+Requires-Dist: annotated-types==0.7.0; extra == "examples-pin-all"
+Requires-Dist: anyio==4.12.1; extra == "examples-pin-all"
+Requires-Dist: appnope==0.1.4; (sys_platform == 'darwin') and extra == "examples-pin-all"
+Requires-Dist: argon2-cffi==25.1.0; extra == "examples-pin-all"
+Requires-Dist: argon2-cffi-bindings==25.1.0; extra == "examples-pin-all"
+Requires-Dist: arrow==1.4.0; extra == "examples-pin-all"
+Requires-Dist: asteval==1.0.8; extra == "examples-pin-all"
+Requires-Dist: asttokens==3.0.1; extra == "examples-pin-all"
+Requires-Dist: async-lru==2.1.0; extra == "examples-pin-all"
+Requires-Dist: attrs==22.2.0; extra == "examples-pin-all"
+Requires-Dist: babel==2.18.0; extra == "examples-pin-all"
+Requires-Dist: beautifulsoup4==4.14.3; extra == "examples-pin-all"
+Requires-Dist: bleach==6.3.0; extra == "examples-pin-all"
+Requires-Dist: certifi==2026.10.19; extra == "examples-pin-all"
+Requires-Dist: cffi==2.0.0; extra == "examples-pin-all"
+Requires-Dist: charset-normalizer==3.4.4; extra == "examples-pin-all"
+Requires-Dist: clarabel==0.11.1; extra == "examples-pin-all"
+Requires-Dist: click==8.1.6; extra == "examples-pin-all"
+Requires-Dist: colorama==0.4.6; (sys_platform == 'win32') and extra == "examples-pin-all"
+Requires-Dist: comm==0.2.3; extra == "examples-pin-all"
+Requires-Dist: contourpy==1.3.3; extra == "examples-pin-all"
+Requires-Dist: cryptography==46.0.4; extra == "examples-pin-all"
+Requires-Dist: cvxpy==1.8.0; extra == "examples-pin-all"
+Requires-Dist: cycler==0.12.1; extra == "examples-pin-all"
+Requires-Dist: cython==3.2.4; extra == "examples-pin-all"
+Requires-Dist: debugpy==1.8.20; extra == "examples-pin-all"
+Requires-Dist: decorator==5.2.1; extra == "examples-pin-all"
+Requires-Dist: defusedxml==0.7.1; extra == "examples-pin-all"
+Requires-Dist: dill==0.4.1; extra == "examples-pin-all"
+Requires-Dist: docutils==0.21.2; extra == "examples-pin-all"
+Requires-Dist: executing==2.2.1; extra == "examples-pin-all"
+Requires-Dist: fastjsonschema==2.21.2; extra == "examples-pin-all"
+Requires-Dist: fonttools==4.61.1; extra == "examples-pin-all"
+Requires-Dist: fqdn==1.5.1; extra == "examples-pin-all"
+Requires-Dist: googleapis-common-protos==1.72.0; extra == "examples-pin-all"
+Requires-Dist: greenlet==3.3.1; ((python_full_version < '3.14' and platform_machine == 'AMD64') or (python_full_version < '3.14' and platform_machine == 'WIN32') or (python_full_version < '3.14' and platform_machine == 'aarch64') or (python_full_version < '3.14' and platform_machine == 'amd64') or (python_full_version < '3.14' and platform_machine == 'ppc64le') or (python_full_version < '3.14' and platform_machine == 'win32') or (python_full_version < '3.14' and platform_machine == 'x86_64')) and extra == "examples-pin-all"
+Requires-Dist: grpcio==1.76.0; extra == "examples-pin-all"
+Requires-Dist: h11==0.16.0; extra == "examples-pin-all"
+Requires-Dist: highspy==1.12.0; extra == "examples-pin-all"
+Requires-Dist: httpcore==1.0.9; extra == "examples-pin-all"
+Requires-Dist: httpx==0.28.1; extra == "examples-pin-all"
+Requires-Dist: ibm-cloud-sdk-core==3.24.1; extra == "examples-pin-all"
+Requires-Dist: ibm-platform-services==0.66.1; extra == "examples-pin-all"
+Requires-Dist: idna==3.11; extra == "examples-pin-all"
+Requires-Dist: imagesize==2.0.0; extra == "examples-pin-all"
+Requires-Dist: importlib-metadata==7.1.0; extra == "examples-pin-all"
+Requires-Dist: ipykernel==7.1.0; extra == "examples-pin-all"
+Requires-Dist: ipython==8.21.0; extra == "examples-pin-all"
+Requires-Dist: iqm-client==37.1.0; extra == "examples-pin-all"
+Requires-Dist: iqm-data-definitions==3.3.0; extra == "examples-pin-all"
+Requires-Dist: iqm-exa-common==29.2.0; extra == "examples-pin-all"
+Requires-Dist: iqm-pulla==17.0.0; extra == "examples-pin-all"
+Requires-Dist: iqm-pulse==16.1.0; extra == "examples-pin-all"
+Requires-Dist: iqm-station-control-client==15.1.0; extra == "examples-pin-all"
+Requires-Dist: isoduration==20.11.0; extra == "examples-pin-all"
+Requires-Dist: jedi==0.18.2; extra == "examples-pin-all"
+Requires-Dist: jinja2==3.1.6; extra == "examples-pin-all"
+Requires-Dist: joblib==1.5.3; extra == "examples-pin-all"
+Requires-Dist: json5==0.13.0; extra == "examples-pin-all"
+Requires-Dist: jsonpointer==3.0.0; extra == "examples-pin-all"
+Requires-Dist: jsonschema==4.26.0; extra == "examples-pin-all"
+Requires-Dist: jsonschema-specifications==2025.9.1; extra == "examples-pin-all"
+Requires-Dist: jupyter-cache==1.0.1; extra == "examples-pin-all"
+Requires-Dist: jupyter-client==8.8.0; extra == "examples-pin-all"
+Requires-Dist: jupyter-core==5.9.1; extra == "examples-pin-all"
+Requires-Dist: jupyter-events==0.12.0; extra == "examples-pin-all"
+Requires-Dist: jupyter-lsp==2.3.0; extra == "examples-pin-all"
+Requires-Dist: jupyter-server==2.17.0; extra == "examples-pin-all"
+Requires-Dist: jupyter-server-terminals==0.5.4; extra == "examples-pin-all"
+Requires-Dist: jupyterlab==4.5.3; extra == "examples-pin-all"
+Requires-Dist: jupyterlab-pygments==0.3.0; extra == "examples-pin-all"
+Requires-Dist: jupyterlab-server==2.28.0; extra == "examples-pin-all"
+Requires-Dist: kiwisolver==1.4.9; extra == "examples-pin-all"
+Requires-Dist: lark==1.3.1; extra == "examples-pin-all"
+Requires-Dist: llvmlite==0.46.0; extra == "examples-pin-all"
+Requires-Dist: lmfit==1.3.4; extra == "examples-pin-all"
+Requires-Dist: markdown-it-py==4.0.0; extra == "examples-pin-all"
+Requires-Dist: markupsafe==3.0.3; extra == "examples-pin-all"
+Requires-Dist: matplotlib==3.10.8; extra == "examples-pin-all"
+Requires-Dist: matplotlib-inline==0.2.1; extra == "examples-pin-all"
+Requires-Dist: mdit-py-plugins==0.5.0; extra == "examples-pin-all"
+Requires-Dist: mdurl==0.1.2; extra == "examples-pin-all"
+Requires-Dist: mistune==3.2.0; extra == "examples-pin-all"
+Requires-Dist: more-itertools==11.1.0; extra == "examples-pin-all"
+Requires-Dist: mthree==3.0.0; extra == "examples-pin-all"
+Requires-Dist: myst-nb==1.4.0; extra == "examples-pin-all"
+Requires-Dist: myst-parser==5.0.0; extra == "examples-pin-all"
+Requires-Dist: nbclient==0.5.13; extra == "examples-pin-all"
+Requires-Dist: nbconvert==7.17.0; extra == "examples-pin-all"
+Requires-Dist: nbformat==5.10.4; extra == "examples-pin-all"
+Requires-Dist: nest-asyncio==1.6.0; extra == "examples-pin-all"
+Requires-Dist: networkx==3.3; extra == "examples-pin-all"
+Requires-Dist: notebook==7.5.3; extra == "examples-pin-all"
+Requires-Dist: notebook-shim==0.2.4; extra == "examples-pin-all"
+Requires-Dist: numba==0.63.1; extra == "examples-pin-all"
+Requires-Dist: numpy==2.3.5; extra == "examples-pin-all"
+Requires-Dist: opentelemetry-api==1.40.0; extra == "examples-pin-all"
+Requires-Dist: opentelemetry-exporter-otlp==1.40.0; extra == "examples-pin-all"
+Requires-Dist: opentelemetry-exporter-otlp-proto-common==1.40.0; extra == "examples-pin-all"
+Requires-Dist: opentelemetry-exporter-otlp-proto-grpc==1.40.0; extra == "examples-pin-all"
+Requires-Dist: opentelemetry-exporter-otlp-proto-http==1.40.0; extra == "examples-pin-all"
+Requires-Dist: opentelemetry-proto==1.40.0; extra == "examples-pin-all"
+Requires-Dist: opentelemetry-sdk==1.40.0; extra == "examples-pin-all"
+Requires-Dist: opentelemetry-semantic-conventions==0.61b0; extra == "examples-pin-all"
+Requires-Dist: optype==0.15.0; extra == "examples-pin-all"
+Requires-Dist: orjson==3.11.6; extra == "examples-pin-all"
+Requires-Dist: osqp==1.1.0; extra == "examples-pin-all"
+Requires-Dist: overrides==7.7.0; (python_full_version < '3.12') and extra == "examples-pin-all"
+Requires-Dist: packaging==24.2; extra == "examples-pin-all"
+Requires-Dist: pandas==2.3.3; extra == "examples-pin-all"
+Requires-Dist: pandocfilters==1.5.1; extra == "examples-pin-all"
+Requires-Dist: parso==0.8.5; extra == "examples-pin-all"
+Requires-Dist: pexpect==4.9.0; (sys_platform != 'win32') and extra == "examples-pin-all"
+Requires-Dist: pillow==13.0.0; extra == "examples-pin-all"
+Requires-Dist: platformdirs==4.5.1; extra == "examples-pin-all"
+Requires-Dist: prometheus-client==0.21.0; extra == "examples-pin-all"
+Requires-Dist: prompt-toolkit==3.0.52; extra == "examples-pin-all"
+Requires-Dist: protobuf==6.33.6; extra == "examples-pin-all"
+Requires-Dist: psutil==7.2.2; extra == "examples-pin-all"
+Requires-Dist: ptyprocess==0.7.0; ((sys_platform != 'win32') or (os_name != 'nt')) and extra == "examples-pin-all"
+Requires-Dist: pure-eval==0.2.3; extra == "examples-pin-all"
+Requires-Dist: pycparser==3.0; (implementation_name != 'PyPy') and extra == "examples-pin-all"
+Requires-Dist: pycurl==7.49.0; extra == "examples-pin-all"
+Requires-Dist: pydantic==2.12.5; extra == "examples-pin-all"
+Requires-Dist: pydantic-core==2.41.5; extra == "examples-pin-all"
+Requires-Dist: pygments==2.19.2; extra == "examples-pin-all"
+Requires-Dist: pyjwt==2.14.0; extra == "examples-pin-all"
+Requires-Dist: pylatexenc==2.10; extra == "examples-pin-all"
+Requires-Dist: pyparsing==3.3.2; extra == "examples-pin-all"
+Requires-Dist: pyspnego==0.12.1; extra == "examples-pin-all"
+Requires-Dist: python-dateutil==2.9.0.post0; extra == "examples-pin-all"
+Requires-Dist: python-dotenv==1.2.2; extra == "examples-pin-all"
+Requires-Dist: python-json-logger==2.0.4; extra == "examples-pin-all"
+Requires-Dist: python-rapidjson==1.25; extra == "examples-pin-all"
+Requires-Dist: pytz==2024.1; extra == "examples-pin-all"
+Requires-Dist: pywinpty==3.0.2; (os_name == 'nt') and extra == "examples-pin-all"
+Requires-Dist: pyyaml==6.0.3; extra == "examples-pin-all"
+Requires-Dist: pyzmq==27.1.0; extra == "examples-pin-all"
+Requires-Dist: qiskit==2.1.2; extra == "examples-pin-all"
+Requires-Dist: qiskit-aer==0.17.2; extra == "examples-pin-all"
+Requires-Dist: qiskit-ibm-runtime==0.43.1; extra == "examples-pin-all"
+Requires-Dist: referencing==0.37.0; extra == "examples-pin-all"
+Requires-Dist: requests==2.32.3; extra == "examples-pin-all"
+Requires-Dist: requests-ntlm==1.3.0; extra == "examples-pin-all"
+Requires-Dist: rfc3339-validator==0.1.4; extra == "examples-pin-all"
+Requires-Dist: rfc3986-validator==0.1.1; extra == "examples-pin-all"
+Requires-Dist: rfc3987-syntax==1.1.0; extra == "examples-pin-all"
+Requires-Dist: roman-numerals==4.1.0; extra == "examples-pin-all"
+Requires-Dist: roman-numerals-py==4.1.0; extra == "examples-pin-all"
+Requires-Dist: rpds-py==0.30.0; extra == "examples-pin-all"
+Requires-Dist: ruamel-yaml==0.17.32; extra == "examples-pin-all"
+Requires-Dist: ruamel-yaml-clib==0.2.11; (python_full_version < '3.12' and platform_python_implementation == 'CPython') and extra == "examples-pin-all"
+Requires-Dist: runningman==2.3.0; extra == "examples-pin-all"
+Requires-Dist: rustworkx==0.17.1; extra == "examples-pin-all"
+Requires-Dist: scipy==1.17.0; extra == "examples-pin-all"
+Requires-Dist: scipy-stubs==1.16.0.0; extra == "examples-pin-all"
+Requires-Dist: scs==3.2.11; extra == "examples-pin-all"
+Requires-Dist: send2trash==2.1.0; extra == "examples-pin-all"
+Requires-Dist: setuptools==80.10.2; extra == "examples-pin-all"
+Requires-Dist: six==1.16.0; extra == "examples-pin-all"
+Requires-Dist: snowballstemmer==3.0.1; extra == "examples-pin-all"
+Requires-Dist: soupsieve==2.8.3; extra == "examples-pin-all"
+Requires-Dist: sphinx==8.2.3; extra == "examples-pin-all"
+Requires-Dist: sphinxcontrib-applehelp==2.0.0; extra == "examples-pin-all"
+Requires-Dist: sphinxcontrib-devhelp==2.0.0; extra == "examples-pin-all"
+Requires-Dist: sphinxcontrib-htmlhelp==2.1.0; extra == "examples-pin-all"
+Requires-Dist: sphinxcontrib-jsmath==1.0.1; extra == "examples-pin-all"
+Requires-Dist: sphinxcontrib-qthelp==2.0.0; extra == "examples-pin-all"
+Requires-Dist: sphinxcontrib-serializinghtml==2.0.0; extra == "examples-pin-all"
+Requires-Dist: sqlalchemy==2.0.43; extra == "examples-pin-all"
+Requires-Dist: sspilib==0.5.0; (sys_platform == 'win32') and extra == "examples-pin-all"
+Requires-Dist: stack-data==0.6.3; extra == "examples-pin-all"
+Requires-Dist: stevedore==5.6.0; extra == "examples-pin-all"
+Requires-Dist: tabulate==0.10.0; extra == "examples-pin-all"
+Requires-Dist: terminado==0.18.1; extra == "examples-pin-all"
+Requires-Dist: threadpoolctl==3.6.0; extra == "examples-pin-all"
+Requires-Dist: tinycss2==1.4.0; extra == "examples-pin-all"
+Requires-Dist: tornado==6.5.4; extra == "examples-pin-all"
+Requires-Dist: tqdm==4.67.2; extra == "examples-pin-all"
+Requires-Dist: traitlets==5.9.0; extra == "examples-pin-all"
+Requires-Dist: types-protobuf==6.32.1.20251210; extra == "examples-pin-all"
+Requires-Dist: types-requests==2.32.4.20260107; extra == "examples-pin-all"
+Requires-Dist: types-six==1.17.0.20251009; extra == "examples-pin-all"
+Requires-Dist: types-tqdm==4.67.2.20260202; extra == "examples-pin-all"
+Requires-Dist: typing-extensions==4.15.0; extra == "examples-pin-all"
+Requires-Dist: typing-inspection==0.4.2; extra == "examples-pin-all"
+Requires-Dist: tzdata==2025.3; extra == "examples-pin-all"
+Requires-Dist: uncertainties==3.2.3; extra == "examples-pin-all"
+Requires-Dist: uri-template==1.3.0; extra == "examples-pin-all"
+Requires-Dist: urllib3==2.6.3; extra == "examples-pin-all"
+Requires-Dist: wcwidth==0.5.3; extra == "examples-pin-all"
+Requires-Dist: webcolors==25.10.0; extra == "examples-pin-all"
+Requires-Dist: webencodings==0.5.1; extra == "examples-pin-all"
+Requires-Dist: websocket-client==1.9.0; extra == "examples-pin-all"
+Requires-Dist: xarray==2024.10.0; extra == "examples-pin-all"
+Requires-Dist: zipp==3.23.0; extra == "examples-pin-all"
+Requires-Dist: iqm-client==37.1.0; extra == "examples-pin-iqm"
+Requires-Dist: iqm-data-definitions==3.3.0; extra == "examples-pin-iqm"
+Requires-Dist: iqm-exa-common==29.2.0; extra == "examples-pin-iqm"
+Requires-Dist: iqm-pulla==17.0.0; extra == "examples-pin-iqm"
+Requires-Dist: iqm-pulse==16.1.0; extra == "examples-pin-iqm"
+Requires-Dist: iqm-station-control-client==15.1.0; extra == "examples-pin-iqm"
+Requires-Dist: notebook; extra == "examples-pin-iqm"
+Requires-Dist: alabaster==1.0.0; extra == "pin-all"
+Requires-Dist: annotated-types==0.7.0; extra == "pin-all"
+Requires-Dist: appnope==0.1.4; (sys_platform == 'darwin') and extra == "pin-all"
+Requires-Dist: asteval==1.0.8; extra == "pin-all"
+Requires-Dist: asttokens==3.0.1; extra == "pin-all"
+Requires-Dist: attrs==22.2.0; extra == "pin-all"
+Requires-Dist: babel==2.18.0; extra == "pin-all"
+Requires-Dist: certifi==2026.10.19; extra == "pin-all"
+Requires-Dist: cffi==2.0.0; extra == "pin-all"
+Requires-Dist: charset-normalizer==3.4.4; extra == "pin-all"
+Requires-Dist: clarabel==0.11.1; extra == "pin-all"
+Requires-Dist: click==8.1.6; extra == "pin-all"
+Requires-Dist: colorama==0.4.6; (sys_platform == 'win32') and extra == "pin-all"
+Requires-Dist: comm==0.2.3; extra == "pin-all"
+Requires-Dist: contourpy==1.3.3; extra == "pin-all"
+Requires-Dist: cryptography==46.0.4; extra == "pin-all"
+Requires-Dist: cvxpy==1.8.0; extra == "pin-all"
+Requires-Dist: cycler==0.12.1; extra == "pin-all"
+Requires-Dist: cython==3.2.4; extra == "pin-all"
+Requires-Dist: debugpy==1.8.20; extra == "pin-all"
+Requires-Dist: decorator==5.2.1; extra == "pin-all"
+Requires-Dist: dill==0.4.1; extra == "pin-all"
+Requires-Dist: docutils==0.21.2; extra == "pin-all"
+Requires-Dist: executing==2.2.1; extra == "pin-all"
+Requires-Dist: fastjsonschema==2.21.2; extra == "pin-all"
+Requires-Dist: fonttools==4.61.1; extra == "pin-all"
+Requires-Dist: googleapis-common-protos==1.72.0; extra == "pin-all"
+Requires-Dist: greenlet==3.3.1; ((python_full_version < '3.14' and platform_machine == 'AMD64') or (python_full_version < '3.14' and platform_machine == 'WIN32') or (python_full_version < '3.14' and platform_machine == 'aarch64') or (python_full_version < '3.14' and platform_machine == 'amd64') or (python_full_version < '3.14' and platform_machine == 'ppc64le') or (python_full_version < '3.14' and platform_machine == 'win32') or (python_full_version < '3.14' and platform_machine == 'x86_64')) and extra == "pin-all"
+Requires-Dist: grpcio==1.76.0; extra == "pin-all"
+Requires-Dist: highspy==1.12.0; extra == "pin-all"
+Requires-Dist: ibm-cloud-sdk-core==3.24.1; extra == "pin-all"
+Requires-Dist: ibm-platform-services==0.66.1; extra == "pin-all"
+Requires-Dist: idna==3.11; extra == "pin-all"
+Requires-Dist: imagesize==2.0.0; extra == "pin-all"
+Requires-Dist: importlib-metadata==7.1.0; extra == "pin-all"
+Requires-Dist: ipykernel==7.1.0; extra == "pin-all"
+Requires-Dist: ipython==8.21.0; extra == "pin-all"
+Requires-Dist: iqm-client==37.1.0; extra == "pin-all"
+Requires-Dist: iqm-data-definitions==3.3.0; extra == "pin-all"
+Requires-Dist: iqm-exa-common==29.2.0; extra == "pin-all"
+Requires-Dist: iqm-pulla==17.0.0; extra == "pin-all"
+Requires-Dist: iqm-pulse==16.1.0; extra == "pin-all"
+Requires-Dist: iqm-station-control-client==15.1.0; extra == "pin-all"
+Requires-Dist: jedi==0.18.2; extra == "pin-all"
+Requires-Dist: jinja2==3.1.6; extra == "pin-all"
+Requires-Dist: joblib==1.5.3; extra == "pin-all"
+Requires-Dist: jsonschema==4.26.0; extra == "pin-all"
+Requires-Dist: jsonschema-specifications==2025.9.1; extra == "pin-all"
+Requires-Dist: jupyter-cache==1.0.1; extra == "pin-all"
+Requires-Dist: jupyter-client==8.8.0; extra == "pin-all"
+Requires-Dist: jupyter-core==5.9.1; extra == "pin-all"
+Requires-Dist: kiwisolver==1.4.9; extra == "pin-all"
+Requires-Dist: llvmlite==0.46.0; extra == "pin-all"
+Requires-Dist: lmfit==1.3.4; extra == "pin-all"
+Requires-Dist: markdown-it-py==4.0.0; extra == "pin-all"
+Requires-Dist: markupsafe==3.0.3; extra == "pin-all"
+Requires-Dist: matplotlib==3.10.8; extra == "pin-all"
+Requires-Dist: matplotlib-inline==0.2.1; extra == "pin-all"
+Requires-Dist: mdit-py-plugins==0.5.0; extra == "pin-all"
+Requires-Dist: mdurl==0.1.2; extra == "pin-all"
+Requires-Dist: more-itertools==11.1.0; extra == "pin-all"
+Requires-Dist: mthree==3.0.0; extra == "pin-all"
+Requires-Dist: myst-nb==1.4.0; extra == "pin-all"
+Requires-Dist: myst-parser==5.0.0; extra == "pin-all"
+Requires-Dist: nbclient==0.5.13; extra == "pin-all"
+Requires-Dist: nbformat==5.10.4; extra == "pin-all"
+Requires-Dist: nest-asyncio==1.6.0; extra == "pin-all"
+Requires-Dist: networkx==3.3; extra == "pin-all"
+Requires-Dist: numba==0.63.1; extra == "pin-all"
+Requires-Dist: numpy==2.3.5; extra == "pin-all"
+Requires-Dist: opentelemetry-api==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-exporter-otlp==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-exporter-otlp-proto-common==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-exporter-otlp-proto-grpc==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-exporter-otlp-proto-http==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-proto==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-sdk==1.40.0; extra == "pin-all"
+Requires-Dist: opentelemetry-semantic-conventions==0.61b0; extra == "pin-all"
+Requires-Dist: optype==0.15.0; extra == "pin-all"
+Requires-Dist: orjson==3.11.6; extra == "pin-all"
+Requires-Dist: osqp==1.1.0; extra == "pin-all"
+Requires-Dist: packaging==24.2; extra == "pin-all"
+Requires-Dist: pandas==2.3.3; extra == "pin-all"
+Requires-Dist: parso==0.8.5; extra == "pin-all"
+Requires-Dist: pexpect==4.9.0; (sys_platform != 'win32') and extra == "pin-all"
+Requires-Dist: pillow==13.0.0; extra == "pin-all"
+Requires-Dist: platformdirs==4.5.1; extra == "pin-all"
+Requires-Dist: prompt-toolkit==3.0.52; extra == "pin-all"
+Requires-Dist: protobuf==6.33.6; extra == "pin-all"
+Requires-Dist: psutil==7.2.2; extra == "pin-all"
+Requires-Dist: ptyprocess==0.7.0; (sys_platform != 'win32') and extra == "pin-all"
+Requires-Dist: pure-eval==0.2.3; extra == "pin-all"
+Requires-Dist: pycparser==3.0; (implementation_name != 'PyPy') and extra == "pin-all"
+Requires-Dist: pycurl==7.49.0; extra == "pin-all"
+Requires-Dist: pydantic==2.12.5; extra == "pin-all"
+Requires-Dist: pydantic-core==2.41.5; extra == "pin-all"
+Requires-Dist: pygments==2.19.2; extra == "pin-all"
+Requires-Dist: pyjwt==2.14.0; extra == "pin-all"
+Requires-Dist: pylatexenc==2.10; extra == "pin-all"
+Requires-Dist: pyparsing==3.3.2; extra == "pin-all"
+Requires-Dist: pyspnego==0.12.1; extra == "pin-all"
+Requires-Dist: python-dateutil==2.9.0.post0; extra == "pin-all"
+Requires-Dist: python-dotenv==1.2.2; extra == "pin-all"
+Requires-Dist: python-rapidjson==1.25; extra == "pin-all"
+Requires-Dist: pytz==2024.1; extra == "pin-all"
+Requires-Dist: pyyaml==6.0.3; extra == "pin-all"
+Requires-Dist: pyzmq==27.1.0; extra == "pin-all"
+Requires-Dist: qiskit==2.1.2; extra == "pin-all"
+Requires-Dist: qiskit-aer==0.17.2; extra == "pin-all"
+Requires-Dist: qiskit-ibm-runtime==0.43.1; extra == "pin-all"
+Requires-Dist: referencing==0.37.0; extra == "pin-all"
+Requires-Dist: requests==2.32.3; extra == "pin-all"
+Requires-Dist: requests-ntlm==1.3.0; extra == "pin-all"
+Requires-Dist: roman-numerals==4.1.0; extra == "pin-all"
+Requires-Dist: roman-numerals-py==4.1.0; extra == "pin-all"
+Requires-Dist: rpds-py==0.30.0; extra == "pin-all"
+Requires-Dist: ruamel-yaml==0.17.32; extra == "pin-all"
+Requires-Dist: ruamel-yaml-clib==0.2.11; (python_full_version < '3.12' and platform_python_implementation == 'CPython') and extra == "pin-all"
+Requires-Dist: runningman==2.3.0; extra == "pin-all"
+Requires-Dist: rustworkx==0.17.1; extra == "pin-all"
+Requires-Dist: scipy==1.17.0; extra == "pin-all"
+Requires-Dist: scipy-stubs==1.16.0.0; extra == "pin-all"
+Requires-Dist: scs==3.2.11; extra == "pin-all"
+Requires-Dist: setuptools==80.10.2; extra == "pin-all"
+Requires-Dist: six==1.16.0; extra == "pin-all"
+Requires-Dist: snowballstemmer==3.0.1; extra == "pin-all"
+Requires-Dist: sphinx==8.2.3; extra == "pin-all"
+Requires-Dist: sphinxcontrib-applehelp==2.0.0; extra == "pin-all"
+Requires-Dist: sphinxcontrib-devhelp==2.0.0; extra == "pin-all"
+Requires-Dist: sphinxcontrib-htmlhelp==2.1.0; extra == "pin-all"
+Requires-Dist: sphinxcontrib-jsmath==1.0.1; extra == "pin-all"
+Requires-Dist: sphinxcontrib-qthelp==2.0.0; extra == "pin-all"
+Requires-Dist: sphinxcontrib-serializinghtml==2.0.0; extra == "pin-all"
+Requires-Dist: sqlalchemy==2.0.43; extra == "pin-all"
+Requires-Dist: sspilib==0.5.0; (sys_platform == 'win32') and extra == "pin-all"
+Requires-Dist: stack-data==0.6.3; extra == "pin-all"
+Requires-Dist: stevedore==5.6.0; extra == "pin-all"
+Requires-Dist: tabulate==0.10.0; extra == "pin-all"
+Requires-Dist: threadpoolctl==3.6.0; extra == "pin-all"
+Requires-Dist: tornado==6.5.4; extra == "pin-all"
+Requires-Dist: tqdm==4.67.2; extra == "pin-all"
+Requires-Dist: traitlets==5.9.0; extra == "pin-all"
+Requires-Dist: types-protobuf==6.32.1.20251210; extra == "pin-all"
+Requires-Dist: types-requests==2.32.4.20260107; extra == "pin-all"
+Requires-Dist: types-six==1.17.0.20251009; extra == "pin-all"
+Requires-Dist: types-tqdm==4.67.2.20260202; extra == "pin-all"
+Requires-Dist: typing-extensions==4.15.0; extra == "pin-all"
+Requires-Dist: typing-inspection==0.4.2; extra == "pin-all"
+Requires-Dist: tzdata==2025.3; extra == "pin-all"
+Requires-Dist: uncertainties==3.2.3; extra == "pin-all"
+Requires-Dist: urllib3==2.6.3; extra == "pin-all"
+Requires-Dist: wcwidth==0.5.3; extra == "pin-all"
+Requires-Dist: xarray==2024.10.0; extra == "pin-all"
+Requires-Dist: zipp==3.23.0; extra == "pin-all"
+Requires-Dist: iqm-client==37.1.0; extra == "pin-iqm"
+Requires-Dist: iqm-data-definitions==3.3.0; extra == "pin-iqm"
+Requires-Dist: iqm-exa-common==29.2.0; extra == "pin-iqm"
+Requires-Dist: iqm-pulla==17.0.0; extra == "pin-iqm"
+Requires-Dist: iqm-pulse==16.1.0; extra == "pin-iqm"
+Requires-Dist: iqm-station-control-client==15.1.0; extra == "pin-iqm"
+Description-Content-Type: text/markdown
+
+# IQM Benchmarks
+
+IQM Benchmarks is a suite of Quantum Characterization, Verification, and
+Validation (QCVV) tools for quantum computing. It is designed to be a
+comprehensive tool for benchmarking quantum hardware. The suite is designed
+to be modular, allowing users to easily add new benchmarks and customize
+existing ones. The suite is designed to be easy to use, with a simple API
+that allows users to run benchmarks with a single command.
+
+Below is a list of the benchmarks currently available in the suite:
+
+- Gates / Layers:
+  - Standard Clifford Randomized Benchmarking
+    [[Phys. Rev. A 85, 042311](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.85.042311)
+    (2012)]
+  - Interleaved Randomized Benchmarking
+    [[Phys. Rev. Lett. 109, 080505](https://doi.org/10.1103/PhysRevLett.109.080505)
+    (2012)]
+  - Compressive Gate Set Tomography
+    [[PRX Quantum 4, 010325](https://journals.aps.org/prxquantum/abstract/10.1103/PRXQuantum.4.010325)
+    (2023)] (Optional dependencies required)
+  - Mirror Randomized Benchmarking
+    [[Phys. Rev. Lett. 129, 150502](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.129.150502)
+    (2022)]
+  - Error Per Layered Gate
+    [[arXiv:2311.05933 [quant-ph]](https://arxiv.org/abs/2311.05933)
+    (2023)]
+- Holistic:
+  - Quantum Volume
+    [[Phys. Rev. A 100, 032328](https://doi.org/10.1103/PhysRevA.100.032328)
+    (2019)]
+  - CLOPS
+    [[arXiv:2110.14108 [quant-ph]](https://arxiv.org/abs/2110.14108)
+    (2021)]
+- Entanglement:
+  - GHZ State Fidelity
+    [[arXiv:0712.0921 [quant-ph]](https://arxiv.org/abs/0712.0921)
+    (2007)]
+  - Graph State Bipartite Entanglement
+    [[Adv. Quantum Technol., 2100061](https://doi.org/10.1002/qute.202100061)
+    (2021)]
+- Optimization:
+  - Q-Score
+    [[IEEE Trans. Quantum Eng., 2](https://doi.org/10.1109/TQE.2021.3090207)
+    (2021)]
+
+The project is split into different benchmarks, all inheriting
+from the `Benchmark` parent class.
+Each individual benchmark takes
+as an argument their own `BenchmarkConfigurationBase` class.
+
+## Characterize Physical Hardware
+
+The IQM Benchmarks suite is designed to be used with real quantum hardware.
+To use the suite, you will need to have access to a quantum computer. The suite
+is designed to work with both IQM Resonance (IQM's quantum cloud service) and
+on-prem devices, but can be easily adapted to work with other quantum
+computing platforms.
+
+To use the suite with IQM Resonance, you will need to set up an account and
+obtain an API token. You can then set the `IQM_TOKEN` environment variable to
+your API token. The suite will automatically use this token to authenticate
+with IQM Resonance.
+
+```python
+import os
+os.environ["IQM_TOKEN"] = "your_token"
+```
+
+### Using a Jupyter notebook or Python script
+
+You can easily set up one or more benchmarks by defining a configuration
+for them. For example, for Randomized, Interleaved and Mirror Benchmarking,
+or Quantum Volume:
+
+```python
+from iqm.benchmarks.randomized_benchmarking.interleaved_rb.interleaved_rb \
+    import InterleavedRBConfiguration
+from iqm.benchmarks.randomized_benchmarking.mirror_rb.mirror_rb \
+    import MirrorRBConfiguration
+from iqm.benchmarks.quantum_volume.quantum_volume \
+    import QuantumVolumeConfiguration
+
+EXAMPLE_IRB = InterleavedRBConfiguration(
+    qubits_array=[[3,4],[8,9]],
+    sequence_lengths=[2**(m+1)-1 for m in range(7)],
+    num_circuit_samples=30,
+    shots=2**10,
+    parallel_execution=True,
+    interleaved_gate = "iSwapGate",
+    interleaved_gate_params = None,
+    simultaneous_fit = ["amplitude", "offset"],
+)
+
+EXAMPLE_MRB = MirrorRBConfiguration(
+    qubits_array=[[0,1],
+                  [0,1,3,4],
+                  [0,1,3,4,8,9],
+                  [0,1,3,4,8,9,13,14],
+                  [0,1,3,4,8,9,13,14,17,18]],
+    depths_array=[[2**m for m in range(9)],
+                  [2**m for m in range(8)],
+                  [2**m for m in range(7)],
+                  [2**m for m in range(6)],
+                  [2**m for m in range(5)]],
+    num_circuit_samples=10,
+    num_pauli_samples=5,
+    shots=2**8,
+    two_qubit_gate_ensemble={"CZGate": 0.7, "iSwapGate": 0.3},
+    density_2q_gates=0.25,
+)
+
+EXAMPLE_QV = QuantumVolumeConfiguration(
+    num_circuits=800,
+    shots=2**8,
+    num_sigmas=2,
+    choose_qubits_routine="custom",
+    custom_qubits_array=[[0,1,2,3], [0,1,3,4]],
+    max_circuits_per_batch=100,
+    rem=True,
+    mit_shots=1_000,
+)
+```
+
+In order to execute them, you must specify a backend:
+
+- First you need to specify the quantum computer name, i.e. "garnet"
+- Then you need to specify the base URL of the quantum computer.
+
+Also, you need to reference the benchmark configuration you want to run:
+
+```python
+from iqm.benchmarks.randomized_benchmarking.mirror_rb.mirror_rb import *
+from iqm.qiskit_iqm import IQMProvider
+
+quantum_computer = "" # the quantum computer name. i.e. "emerald", "garnet", "sirius"
+iqm_server_url = "https://resonance.iqm.tech/" # base url
+
+provider = IQMProvider(iqm_server_url, quantum_computer=quantum_computer)
+backend = provider.get_backend()
+
+EXAMPLE_EXPERIMENT = MirrorRandomizedBenchmarking(backend, EXAMPLE_MRB)
+EXAMPLE_EXPERIMENT.run()
+```
+
+Full examples on how to run benchmarks and analyze the results can be found in
+the `docs/examples` folder.
+
+## Installation
+
+> **Note:** [uv](https://docs.astral.sh/uv/) is highly recommended
+> for practical Python environment and package management.
+> The supported Python versions are
+> >=3.11, <3.15.
+
+```bash
+uv pip install iqm-benchmarks
+```
+
+### Optional extras
+
+The following optional extras are available:
+
+- `examples`: Example Jupyter notebooks and related dependencies
+
+All extras are inter-compatible and each adds more dependencies
+on top of the base install. To install all of them:
+
+```bash
+uv pip install "iqm-benchmarks[examples]"
+```
+
+### Reproducible installations
+
+For reproducible installations, pinned dependency extras
+are available:
+
+- `pin-iqm`: pins inter-IQM package dependencies to exact
+  co-released versions.
+- `pin-all`: like `pin-iqm`, but additionally pins all
+  transitive third-party dependencies.
+
+These can be combined with other extras. The following
+combined extras are available:
+
+- `examples-pin-iqm`
+- `examples-pin-all`
+
+For example:
+
+```bash
+uv pip install "iqm-benchmarks[examples-pin-all]"
+```
+
+All extras are inter-compatible, so you can combine multiple
+extras with pinning as needed.
+
+> **Note:** This package was tested at release time for clean
+> installation with `uv 0.13.6` and `pip 25.1.1`.
+> Other versions are likely to work but are not verified
+> per release.

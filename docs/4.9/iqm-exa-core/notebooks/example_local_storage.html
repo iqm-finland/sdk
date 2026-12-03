@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Local storage example &#8212; iqm-exa-core 21.0.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=63862cf7" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9b5ba494"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/example_local_storage';</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="API reference" href="../API.html" />
+    <link rel="prev" title="Experiment basic usage" href="experiment_basics.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="2026-11-30"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">iqm-exa-core</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../basic_guide/index.html">Basics of EXA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guide/index.html">Creating EXA experiments</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Example Notebooks</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="experiment_basics.html">Experiment Basic Usage</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Local Storage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../API.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notebooks/example_local_storage.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Local storage example</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#initialize-local-storage">Initialize local storage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-the-live-default-calibration-set">Load the live default calibration set</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-rabi">Run Rabi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#save-the-results-to-both-the-live-backend-and-local-storage">Save the results, to both the live backend and local storage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-a-second-stash-local-tag-live-default-calibration">Load a second stash: local tag + live default calibration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-an-observation-set-in-local-storage">Build an observation set, in local storage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-the-new-local-observation-set">Load the new local observation set</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="local-storage-example">
+<h1>Local storage example<a class="headerlink" href="#local-storage-example" title="Link to this heading">#</a></h1>
+<p>This notebook demonstrates <code class="docutils literal notranslate"><span class="pre">exa.core.local_storage.LocalStorage</span></code>, a fully local, file-backed
+implementation of <code class="docutils literal notranslate"><span class="pre">StorageInterface</span></code> that requires no database or server. It shows how to:</p>
+<ul class="simple">
+<li><p>run an experiment using calibration loaded from a live backend,</p></li>
+<li><p>save the resulting observations both to the live backend and to a local file,</p></li>
+<li><p>load observations from local storage alongside a live calibration set,</p></li>
+<li><p>build a new observation set purely in local storage, and</p></li>
+<li><p>reload that local observation set later.</p></li>
+</ul>
+<p>This is useful for e.g. keeping scratch/exploratory observations out of the shared database, or working
+fully offline against previously saved data.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">exa.core</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">exa.core.provider</span><span class="w"> </span><span class="kn">import</span> <span class="n">provider</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">exa.core.local_storage</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalStorage</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">exa.public_experiments</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rabi</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">iqm.station_control.interface.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ObservationSetDefinition</span><span class="p">,</span> <span class="n">ObservationSetType</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Connect to a station</p></li>
+<li><p>Use a matching experiment configuration file</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">provider</span><span class="o">.</span><span class="n">init_iqm_server_runtime</span><span class="p">(</span>
+    <span class="n">iqm_server_url</span><span class="o">=</span><span class="s2">&quot;IQM_SERVER_URL&quot;</span><span class="p">,</span>
+    <span class="c1"># experiment_configuration_path=&quot;../../../exa-core/docs/notebooks/experiment.yml&quot;, # optional</span>
+    <span class="n">username</span><span class="o">=</span><span class="s2">&quot;USERNAME&quot;</span><span class="p">,</span>
+    <span class="n">quantum_computer</span><span class="o">=</span><span class="s2">&quot;qc_name&quot;</span><span class="p">,</span>
+    <span class="n">token</span><span class="o">=</span><span class="s2">&quot;token_here, or alternatively set the IQM_TOKEN env varible&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="initialize-local-storage">
+<h2>Initialize local storage<a class="headerlink" href="#initialize-local-storage" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LocalStorage</span></code> can be used purely in-memory (<code class="docutils literal notranslate"><span class="pre">LocalStorage()</span></code>), or pointed at a JSON file so its
+contents survive across notebook/kernel restarts. We use the latter here.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">local_storage</span> <span class="o">=</span> <span class="n">LocalStorage</span><span class="p">(</span><span class="s2">&quot;local_storage_example.json&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="load-the-live-default-calibration-set">
+<h2>Load the live default calibration set<a class="headerlink" href="#load-the-live-default-calibration-set" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">GetCalibrationSet(&quot;default&quot;)</span></code> loads the backend’s current default calibration set (this replaces the
+now-deprecated <code class="docutils literal notranslate"><span class="pre">GetDefaultCalibrationSet</span></code> rule). Registering the resulting stash as the global default
+observation loading rules makes it the calibration source for the experiments run below.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rules</span> <span class="o">=</span> <span class="p">[</span><span class="n">ec</span><span class="o">.</span><span class="n">GetCalibrationSet</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">)]</span>
+<span class="n">obs_stash</span> <span class="o">=</span> <span class="n">ec</span><span class="o">.</span><span class="n">get_loaded_stash_from_rules</span><span class="p">(</span><span class="n">rules</span><span class="p">)</span>
+<span class="n">ec</span><span class="o">.</span><span class="n">set_global_default_observation_loading_rules</span><span class="p">([</span><span class="n">ec</span><span class="o">.</span><span class="n">LatestFromStash</span><span class="p">(</span><span class="n">obs_stash</span><span class="p">)])</span>
+<span class="n">tags</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;local_storage_example&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="run-rabi">
+<h2>Run Rabi<a class="headerlink" href="#run-rabi" title="Link to this heading">#</a></h2>
+<p>The simplest way to execute and analyze an experiment, relying on the calibration loaded above.</p>
+<p>We do this as an easy way to generate some observations.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">Rabi</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">()</span><span class="o">.</span><span class="n">analyze</span><span class="p">()</span>
+<span class="n">result</span><span class="o">.</span><span class="n">render_report</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="save-the-results-to-both-the-live-backend-and-local-storage">
+<h2>Save the results, to both the live backend and local storage<a class="headerlink" href="#save-the-results-to-both-the-live-backend-and-local-storage" title="Link to this heading">#</a></h2>
+<p>Each <code class="docutils literal notranslate"><span class="pre">save()</span></code> call independently persists the tagged observations: the first call writes to the live
+backend (the ambient storage configured above), the second writes the same observations into
+<code class="docutils literal notranslate"><span class="pre">local_storage</span></code> instead, via the <code class="docutils literal notranslate"><span class="pre">storage_interface</span></code> override. These end up as two separate sets of
+observations, one per backend, sharing the same tag.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">result</span><span class="o">.</span><span class="n">observations</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span><span class="o">.</span><span class="n">tag</span><span class="p">(</span><span class="n">tags</span><span class="o">=</span><span class="n">tags</span><span class="p">)</span><span class="o">.</span><span class="n">stash</span><span class="p">(</span><span class="n">obs_stash</span><span class="p">)</span>
+<span class="n">obs_stash</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">storage</span><span class="o">=</span><span class="n">local_storage</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="load-a-second-stash-local-tag-live-default-calibration">
+<h2>Load a second stash: local tag + live default calibration<a class="headerlink" href="#load-a-second-stash-local-tag-live-default-calibration" title="Link to this heading">#</a></h2>
+<p>Loading rules can mix storages freely: here <code class="docutils literal notranslate"><span class="pre">GetCalibrationSet(&quot;default&quot;)</span></code> still reads from the live
+backend, while <code class="docutils literal notranslate"><span class="pre">GetLatestForTags(tags,</span> <span class="pre">storage=local_storage)</span></code> reads only from
+<code class="docutils literal notranslate"><span class="pre">local_storage</span></code>, in the same call.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rules_2</span> <span class="o">=</span> <span class="p">[</span><span class="n">ec</span><span class="o">.</span><span class="n">GetCalibrationSet</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">),</span> <span class="n">ec</span><span class="o">.</span><span class="n">GetLatestForTags</span><span class="p">(</span><span class="n">tags</span><span class="p">,</span> <span class="n">storage</span><span class="o">=</span><span class="n">local_storage</span><span class="p">)]</span>
+<span class="n">obs_stash_2</span> <span class="o">=</span> <span class="n">ec</span><span class="o">.</span><span class="n">get_loaded_stash_from_rules</span><span class="p">(</span><span class="n">rules_2</span><span class="p">)</span>
+<span class="n">obs_stash_2</span><span class="o">.</span><span class="n">get_db_observations</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="build-an-observation-set-in-local-storage">
+<h2>Build an observation set, in local storage<a class="headerlink" href="#build-an-observation-set-in-local-storage" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">exa.core.observation_set_utils.create_observation_set</span></code> only targets the ambient storage, so to create
+an observation set in <code class="docutils literal notranslate"><span class="pre">local_storage</span></code> specifically, we call its <code class="docutils literal notranslate"><span class="pre">create_observation_set</span></code> method
+directly with a hand-built <code class="docutils literal notranslate"><span class="pre">ObservationSetDefinition</span></code>.</p>
+<p>Note that all observations you add to the set must already exist in <code class="docutils literal notranslate"><span class="pre">local_storage</span></code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get our previously tagged observations</span>
+<span class="n">rules_3</span> <span class="o">=</span> <span class="p">[</span><span class="n">ec</span><span class="o">.</span><span class="n">GetLatestForTags</span><span class="p">(</span><span class="n">tags</span><span class="p">,</span> <span class="n">storage</span><span class="o">=</span><span class="n">local_storage</span><span class="p">)]</span>
+<span class="n">obs_stash_3</span> <span class="o">=</span> <span class="n">ec</span><span class="o">.</span><span class="n">get_loaded_stash_from_rules</span><span class="p">(</span><span class="n">rules_3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">observations</span> <span class="o">=</span> <span class="p">[</span><span class="n">obs</span> <span class="k">for</span> <span class="n">obs_list</span> <span class="ow">in</span> <span class="n">obs_stash_3</span><span class="o">.</span><span class="n">get_db_observations</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">obs</span> <span class="ow">in</span> <span class="n">obs_list</span><span class="p">]</span>
+<span class="n">local_observation_set</span> <span class="o">=</span> <span class="n">local_storage</span><span class="o">.</span><span class="n">create_observation_set</span><span class="p">(</span>
+    <span class="n">ObservationSetDefinition</span><span class="p">(</span>
+        <span class="n">observation_set_type</span><span class="o">=</span><span class="n">ObservationSetType</span><span class="o">.</span><span class="n">GENERIC_SET</span><span class="p">,</span>
+        <span class="n">observation_ids</span><span class="o">=</span><span class="p">[</span><span class="n">obs</span><span class="o">.</span><span class="n">observation_id</span> <span class="k">for</span> <span class="n">obs</span> <span class="ow">in</span> <span class="n">observations</span><span class="p">],</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+<span class="n">local_observation_set</span><span class="o">.</span><span class="n">observation_set_id</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="load-the-new-local-observation-set">
+<h2>Load the new local observation set<a class="headerlink" href="#load-the-new-local-observation-set" title="Link to this heading">#</a></h2>
+<p>Finally, reload the observation set we just created, entirely from local storage.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rules_4</span> <span class="o">=</span> <span class="p">[</span><span class="n">ec</span><span class="o">.</span><span class="n">GetObservationSet</span><span class="p">(</span><span class="n">local_observation_set</span><span class="o">.</span><span class="n">observation_set_id</span><span class="p">,</span> <span class="n">storage</span><span class="o">=</span><span class="n">local_storage</span><span class="p">)]</span>
+<span class="n">obs_stash_4</span> <span class="o">=</span> <span class="n">ec</span><span class="o">.</span><span class="n">get_loaded_stash_from_rules</span><span class="p">(</span><span class="n">rules_4</span><span class="p">)</span>
+<span class="n">obs_stash_4</span><span class="o">.</span><span class="n">get_db_observations</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="experiment_basics.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Experiment basic usage</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../API.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">API reference</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#initialize-local-storage">Initialize local storage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-the-live-default-calibration-set">Load the live default calibration set</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-rabi">Run Rabi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#save-the-results-to-both-the-live-backend-and-local-storage">Save the results, to both the live backend and local storage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-a-second-stash-local-tag-live-default-calibration">Load a second stash: local tag + live default calibration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-an-observation-set-in-local-storage">Build an observation set, in local storage</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-the-new-local-observation-set">Load the new local observation set</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By IQM Quantum Computers Oyj
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.0.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on 2026-11-30.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
