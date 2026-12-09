@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>EXA Configuration File &#8212; iqm-exa-core 21.0.0 documentation</title>
+    <title>EXA Configuration File &#8212; iqm-exa-core 21.0.1 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=9b5ba494"></script>
+    <script src="../_static/documentation_options.js?v=20a72689"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -54,7 +54,7 @@
     <link rel="prev" title="Sequences" href="sequence.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="2026-11-30"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   </head>
   
   
@@ -144,8 +144,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.0 documentation - Home"/>
-    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.0 documentation - Home"/>`);</script>
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.1 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.1 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -411,10 +411,10 @@ you can skip loading the configuration.</p>
 <h3>Section: <code class="docutils literal notranslate"><span class="pre">gate_definitions</span></code><a class="headerlink" href="#section-gate-definitions" title="Link to this heading">#</a></h3>
 <p>This section allows defining new gates, their properties and implementations.</p>
 <p>Each key in this section is the name of a gate/quantum operation, and the content corresponds
-to a <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.quantum_ops.QuantumOp.html#iqm.pulse.quantum_ops.QuantumOp" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.pulse.quantum_ops.QuantumOp</span></code></a>. When creating instruction schedules,
+to a <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.quantum_ops.QuantumOp.html#iqm.pulse.quantum_ops.QuantumOp" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.pulse.quantum_ops.QuantumOp</span></code></a>. When creating instruction schedules,
 the gate name can be used to get an implementation from the schedule builder.</p>
 <p>Some gate names such as “measure”, “prx” and “cz” are reserved for the canonical native operations
-defined in <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.gates.default_gates.html#module-iqm.pulse.gates.default_gates" title="(in iqm.pulse v16.1.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse.gates.default_gates</span></code></a>. They may appear in the <code class="docutils literal notranslate"><span class="pre">gate_definitions</span></code> section, but you can
+defined in <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.gates.default_gates.html#module-iqm.pulse.gates.default_gates" title="(in iqm.pulse v16.1.1)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse.gates.default_gates</span></code></a>. They may appear in the <code class="docutils literal notranslate"><span class="pre">gate_definitions</span></code> section, but you can
 only change their <code class="xref py py-attr docutils literal notranslate"><span class="pre">implementations</span></code> and <code class="xref py py-attr docutils literal notranslate"><span class="pre">defaults_for_locus</span></code> attributes.</p>
 <p>Example of the <code class="docutils literal notranslate"><span class="pre">gate_definitions</span></code> section:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">gate_definitions</span><span class="p">:</span>
@@ -434,7 +434,7 @@ only change their <code class="xref py py-attr docutils literal notranslate"><sp
 </section>
 <section id="section-gates-used">
 <h3>Section: <code class="docutils literal notranslate"><span class="pre">gates_used</span></code><a class="headerlink" href="#section-gates-used" title="Link to this heading">#</a></h3>
-<p>This section is a simple list of gate names, which must be canonical native operations from <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a>,
+<p>This section is a simple list of gate names, which must be canonical native operations from <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.1)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a>,
 or defined in the <code class="docutils literal notranslate"><span class="pre">gate_definitions</span></code> section. Only the gates listed here will appear in the EXA
 settings tree and be available to the experiments.</p>
 <p>If the section is missing, all the canonical gates and the gates defined in <code class="docutils literal notranslate"><span class="pre">gate_definitions</span></code> will be
@@ -472,7 +472,7 @@ overridden by calibration observations.</p>
 Each component is associated with a set of operations that can be performed on it,
 and each operation is a link to a controller exposed by Station Control.</p>
 <p>In standard setups, the components and their operations follow a naming convention,
-see <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.config.ExperimentConfiguration.html#iqm.cpc.core.config.ExperimentConfiguration.add_conventional_controller_mapping" title="(in IQM Pulla v17.0.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_conventional_controller_mapping()</span></code></a>,
+see <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.config.ExperimentConfiguration.html#iqm.cpc.core.config.ExperimentConfiguration.add_conventional_controller_mapping" title="(in IQM Pulla v17.0.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_conventional_controller_mapping()</span></code></a>,
 and we do not need to define them explicitly.
 Instead, we can define a top-level key and value <code class="docutils literal notranslate"><span class="pre">controller_mapping:</span> <span class="pre">&quot;qpu_convention&quot;</span></code>.</p>
 <p>When the convention is used, the <code class="docutils literal notranslate"><span class="pre">components</span></code> and <code class="docutils literal notranslate"><span class="pre">component_groups</span></code> sections
@@ -662,7 +662,7 @@ By IQM Quantum Computers Oyj
 
   <p class="copyright">
     
-      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.0.
+      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.1.
       <br/>
     
   </p>
@@ -671,7 +671,7 @@ By IQM Quantum Computers Oyj
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on 2026-11-30.
+  Last updated on 2026-12-08.
   <br/>
 </p>
   </div>

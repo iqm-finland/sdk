@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Sweep generation &#8212; iqm-exa-core 21.0.0 documentation</title>
+    <title>Sweep generation &#8212; iqm-exa-core 21.0.1 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=9b5ba494"></script>
+    <script src="../_static/documentation_options.js?v=20a72689"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -54,7 +54,7 @@
     <link rel="prev" title="Circuit generation functions" href="circuit.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="2026-11-30"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   </head>
   
   
@@ -144,8 +144,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.0 documentation - Home"/>
-    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.0 documentation - Home"/>`);</script>
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.1 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.1 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -382,15 +382,15 @@ a dimension of the measured data <a class="reference external" href="https://doc
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>Q: Wait a second, you just said that every setting can be swept! What is happening?</strong></p>
-<p>A: You can create a <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Sweep.html#exa.common.data.parameter.Sweep" title="(in iqm-exa-common v29.2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sweep</span></code></a> from any <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Setting.html#exa.common.data.parameter.Setting" title="(in iqm-exa-common v29.2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Setting</span></code></a>,
-that much is absolutely true. It is done through the <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Setting.html#exa.common.data.parameter.Setting.sweep" title="(in iqm-exa-common v29.2.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sweep()</span></code></a> method, like
+<p>A: You can create a <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Sweep.html#exa.common.data.parameter.Sweep" title="(in iqm-exa-common v29.2.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sweep</span></code></a> from any <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Setting.html#exa.common.data.parameter.Setting" title="(in iqm-exa-common v29.2.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Setting</span></code></a>,
+that much is absolutely true. It is done through the <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Setting.html#exa.common.data.parameter.Setting.sweep" title="(in iqm-exa-common v29.2.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sweep()</span></code></a> method, like
 demonstrated before, and you can add that sweep to your experiment. However, not every sweep will affect execution
 of your experiment directly, or at all. Some settings are given as information, which can be used and referenced,
 and so is valuable, but does not do anything or cannot be <em>set</em> at the instrument level. Some settings have an
 explicit <code class="docutils literal notranslate"><span class="pre">read_only</span></code> property, which prevents them from being changed or swept. This is what this section
 is about.</p>
 </div>
-<p>In Exa, the setting tree is a <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SettingNode</span></code></a> object, containing 5 separate sections:</p>
+<p>In Exa, the setting tree is a <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SettingNode</span></code></a> object, containing 5 separate sections:</p>
 <ol class="arabic simple">
 <li><p>Controllers. This section contains all the settings that directly affect some instrument participating in experiment
 execution. This is the only section which is actually submitted to the station. Modifying most of the settings here,
@@ -401,7 +401,7 @@ is necessary. For example, <code class="docutils literal notranslate"><span clas
 sweeping a duration of anything, it has to be
 a multiple of one time sample.</p></li>
 <li><p>Gates. Here, all the gate calibration data is stored. These settings populate the
-<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScheduleBuilder</span></code></a> we learnt about in the section concerning <a class="reference internal" href="circuit.html"><span class="doc">circuit</span></a> design.
+<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScheduleBuilder</span></code></a> we learnt about in the section concerning <a class="reference internal" href="circuit.html"><span class="doc">circuit</span></a> design.
 If sweeping a setting from this section, each time the circuit generation function is called during compilation,
 the builder will contain modified calibration data, adjusted by the sweep.</p></li>
 <li><p>Gate definitions. Here, the definitions of operations are stored, as well as which implementations are default for
@@ -418,7 +418,7 @@ alter the compilation process producing the schedule for that specific sweep spo
 </ol>
 <p>In summary, section 1 settings affect the <strong>instruments</strong> themselves, while sections 2 and 5 affect the <strong>instructions</strong>
 we give the instruments. This is an important distinction. All the sweeps from sections 2 and 5, collectively known as
-hardware sweeps, are combined into one very long <a class="reference external" href="../../iqm-data-definitions/api/iqm.models.playlist.playlist.Playlist.html#iqm.models.playlist.playlist.Playlist" title="(in IQM data definitions v3.3.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Playlist</span></code></a> before being sent to be
+hardware sweeps, are combined into one very long <a class="reference external" href="../../iqm-data-definitions/api/iqm.models.playlist.playlist.Playlist.html#iqm.models.playlist.playlist.Playlist" title="(in IQM data definitions v3.3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Playlist</span></code></a> before being sent to be
 executed. This means the time needed to switch from one value to the next is only limited by the sampling time of those
 instruments (in practice you might want to reset your qubits, but you don’t have to). On the other hand, the controllers
 settings need to be modified between executing subsequent playlists. As a result, the hardware sweep spots, or sweeps
@@ -464,7 +464,7 @@ across the codebase.</p></li>
     <span class="k">return</span> <span class="n">qubit_first_sweeps</span>
 </pre></div>
 </div>
-<p>The type annotation <code class="docutils literal notranslate"><span class="pre">Sweeps</span></code> is list[<a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Sweep.html#exa.common.data.parameter.Sweep" title="(in iqm-exa-common v29.2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sweep</span></code></a> | tuple[<a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Sweep.html#exa.common.data.parameter.Sweep" title="(in iqm-exa-common v29.2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sweep</span></code></a>, …]],
+<p>The type annotation <code class="docutils literal notranslate"><span class="pre">Sweeps</span></code> is list[<a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Sweep.html#exa.common.data.parameter.Sweep" title="(in iqm-exa-common v29.2.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sweep</span></code></a> | tuple[<a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Sweep.html#exa.common.data.parameter.Sweep" title="(in iqm-exa-common v29.2.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sweep</span></code></a>, …]],
 which is as far as those can be nested. The output of the sweep generation function needs to be a list of either tuples
 of sweeps, or individual sweeps. The sweeps are then, as much as possible, executed from left to right. The first sweep
 becomes the innermost loop, changing the fastest, and the last sweep becomes the outermost loop, changing the slowest.</p>
@@ -504,7 +504,7 @@ choose which way you prefer.</p></li>
 <p>The first argument to the sweep generation functions always is, like in the case of the circuit
 generation function, either <code class="docutils literal notranslate"><span class="pre">components</span></code> or <code class="docutils literal notranslate"><span class="pre">group</span></code>. The other arguments can be any default context arguments.
 Two commonly used ones are <code class="docutils literal notranslate"><span class="pre">chip_topology</span></code>, which the framework will
-populate with a <a class="reference external" href="../../iqm-exa-common/api/exa.common.qcm_data.chip_topology.ChipTopology.html#exa.common.qcm_data.chip_topology.ChipTopology" title="(in iqm-exa-common v29.2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChipTopology</span></code></a> corresponding to the QPU the experiment is
+populate with a <a class="reference external" href="../../iqm-exa-common/api/exa.common.qcm_data.chip_topology.ChipTopology.html#exa.common.qcm_data.chip_topology.ChipTopology" title="(in iqm-exa-common v29.2.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChipTopology</span></code></a> corresponding to the QPU the experiment is
 executed on, and <code class="docutils literal notranslate"><span class="pre">settings</span></code>, populated with the full setting tree. The other context arguments are discussed in
 the <a class="reference internal" href="compiler.html"><span class="doc">next chapter</span></a>.</p>
 <p>You may add additional arguments, which can be anything, and their
@@ -851,7 +851,7 @@ By IQM Quantum Computers Oyj
 
   <p class="copyright">
     
-      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.0.
+      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.1.
       <br/>
     
   </p>
@@ -860,7 +860,7 @@ By IQM Quantum Computers Oyj
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on 2026-11-30.
+  Last updated on 2026-12-08.
   <br/>
 </p>
   </div>

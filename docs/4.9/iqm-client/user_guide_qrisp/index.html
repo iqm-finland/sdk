@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Qrisp on IQM user guide &#8212; IQM client 37.1.0 documentation</title>
+    <title>Qrisp on IQM user guide &#8212; IQM client 37.1.1 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=6cbf55e8"></script>
+    <script src="../_static/documentation_options.js?v=d743d7f5"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -52,7 +52,7 @@
     <link rel="prev" title="iqm-client" href="../readme.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="2026-11-30"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   </head>
   
   
@@ -142,8 +142,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="IQM client 37.1.0 documentation - Home"/>
-    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="IQM client 37.1.0 documentation - Home"/>`);</script>
+    <img src="../_static/logo.png" class="logo__image only-light" alt="IQM client 37.1.1 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="IQM client 37.1.1 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -852,7 +852,7 @@ that have no direct gate-level equivalent, assuming they are calibrated in the c
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>If you have already built a custom <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compiler.Compiler.html#iqm.cpc.compiler.compiler.Compiler" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Compiler</span></code></a> instance, you can give it
+<p>If you have already built a custom <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compiler.Compiler.html#iqm.cpc.compiler.compiler.Compiler" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Compiler</span></code></a> instance, you can give it
 via the <code class="docutils literal notranslate"><span class="pre">compiler</span></code> keyword to the IQMBackend constructor.</p>
 <p>You can also use a more detailed pulse-level workflow where you typically</p>
 <ol class="arabic simple">
@@ -915,7 +915,7 @@ This is useful for verifying waveforms and timing before submitting to hardware:
 instructions such as delays, barriers, and custom gate implementations.</p>
 <section id="using-native-iqm-quantum-operations-in-a-circuit">
 <h3>Using native IQM quantum operations in a circuit<a class="headerlink" href="#using-native-iqm-quantum-operations-in-a-circuit" title="Link to this heading">#</a></h3>
-<p>Use <a class="reference internal" href="../api/iqm.qrisp_iqm.pulse_operation.quantum_op_to_qrisp_func.html#iqm.qrisp_iqm.pulse_operation.quantum_op_to_qrisp_func" title="iqm.qrisp_iqm.pulse_operation.quantum_op_to_qrisp_func"><code class="xref py py-func docutils literal notranslate"><span class="pre">quantum_op_to_qrisp_func()</span></code></a> to expose an IQM <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.quantum_ops.QuantumOp.html#iqm.pulse.quantum_ops.QuantumOp" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumOp</span></code></a>
+<p>Use <a class="reference internal" href="../api/iqm.qrisp_iqm.pulse_operation.quantum_op_to_qrisp_func.html#iqm.qrisp_iqm.pulse_operation.quantum_op_to_qrisp_func" title="iqm.qrisp_iqm.pulse_operation.quantum_op_to_qrisp_func"><code class="xref py py-func docutils literal notranslate"><span class="pre">quantum_op_to_qrisp_func()</span></code></a> to expose an IQM <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.quantum_ops.QuantumOp.html#iqm.pulse.quantum_ops.QuantumOp" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumOp</span></code></a>
 as a Qrisp gate function that can be used alongside standard operations like <code class="docutils literal notranslate"><span class="pre">h</span></code>, <code class="docutils literal notranslate"><span class="pre">cx</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">measure</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iqm.pulse.quantum_ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantumOp</span>
@@ -950,7 +950,7 @@ and append them to a circuit:</p>
 </pre></div>
 </div>
 <p>The delay operation already has a predefined pulse-level implementation in IQM Pulse. To learn how
-to implement entirely new pulse-level quantum operations, please consult the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a> docs.</p>
+to implement entirely new pulse-level quantum operations, please consult the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.1)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a> docs.</p>
 </section>
 <section id="jasp-tracing-with-extract-iqm-pulse">
 <h3>Jasp tracing with <code class="docutils literal notranslate"><span class="pre">extract_iqm_pulse</span></code><a class="headerlink" href="#jasp-tracing-with-extract-iqm-pulse" title="Link to this heading">#</a></h3>
@@ -1151,7 +1151,7 @@ By IQM Quantum Computers Oyj
 
   <p class="copyright">
     
-      © Copyright 2021, IQM Quantum Computers Oyj, Release 37.1.0.
+      © Copyright 2021, IQM Quantum Computers Oyj, Release 37.1.1.
       <br/>
     
   </p>
@@ -1160,7 +1160,7 @@ By IQM Quantum Computers Oyj
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on 2026-11-30.
+  Last updated on 2026-12-08.
   <br/>
 </p>
   </div>

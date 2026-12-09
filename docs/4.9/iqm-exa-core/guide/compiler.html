@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Configuring compiler passes &#8212; iqm-exa-core 21.0.0 documentation</title>
+    <title>Configuring compiler passes &#8212; iqm-exa-core 21.0.1 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=9b5ba494"></script>
+    <script src="../_static/documentation_options.js?v=20a72689"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -54,7 +54,7 @@
     <link rel="prev" title="Sweep generation" href="sweep.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="2026-11-30"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   </head>
   
   
@@ -144,8 +144,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.0 documentation - Home"/>
-    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.0 documentation - Home"/>`);</script>
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.1 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.1 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -362,18 +362,18 @@ document.write(`
   <section id="configuring-compiler-passes">
 <span id="guide-compiler"></span><h1>Configuring compiler passes<a class="headerlink" href="#configuring-compiler-passes" title="Link to this heading">#</a></h1>
 <p>Under the hood, the <a class="reference internal" href="../api/exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment" title="exa.core.experiment.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">Experiment</span></code></a> uses the Circuit-to-Pulse-Compiler
-(CPC, <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compiler.Compiler.html#iqm.cpc.compiler.compiler.Compiler" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Compiler</span></code></a>) to produce the final <a class="reference external" href="../../iqm-data-definitions/api/iqm.models.playlist.playlist.Playlist.html#iqm.models.playlist.playlist.Playlist" title="(in IQM data definitions v3.3.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Playlist</span></code></a>
+(CPC, <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compiler.Compiler.html#iqm.cpc.compiler.compiler.Compiler" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Compiler</span></code></a>) to produce the final <a class="reference external" href="../../iqm-data-definitions/api/iqm.models.playlist.playlist.Playlist.html#iqm.models.playlist.playlist.Playlist" title="(in IQM data definitions v3.3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Playlist</span></code></a>
 and <code class="xref py py-class docutils literal notranslate"><span class="pre">RunDefinition</span></code> which are sent to the station for execution. You might even view
 the Experiment as a thin layer on top of the
 Compiler, or a convenience class which simply lets you define the circuits and analysis, but all the “heavy lifting”
 is done elsewhere.</p>
 <p>In this chapter we will learn more about how the Compiler works and how to modify it to best serve the specific
-experiment we are writing. It is heavily recommended to also consult the <a class="reference external" href="../../iqm-pulla/index.html" title="(in IQM Pulla v17.0.0)"><span class="xref std std-doc">compiler documentation</span></a>,
-specifically the <a class="reference external" href="../../iqm-pulla/Compilation%20Stages.html" title="(in IQM Pulla v17.0.0)"><span class="xref std std-doc">compilation stages</span></a>.</p>
+experiment we are writing. It is heavily recommended to also consult the <a class="reference external" href="../../iqm-pulla/index.html" title="(in IQM Pulla v17.0.1)"><span class="xref std std-doc">compiler documentation</span></a>,
+specifically the <a class="reference external" href="../../iqm-pulla/Compilation%20Stages.html" title="(in IQM Pulla v17.0.1)"><span class="xref std std-doc">compilation stages</span></a>.</p>
 <section id="what-is-a-compilation-pass">
 <h2>What is a compilation pass?<a class="headerlink" href="#what-is-a-compilation-pass" title="Link to this heading">#</a></h2>
 <p>In CPC, the compilation pass is simply a function that takes some <code class="docutils literal notranslate"><span class="pre">data</span></code>, which could be an abstract circuit of some
-kind, a list of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a>es, or even <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.playlist.schedule.Schedule.html#iqm.pulse.playlist.schedule.Schedule" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schedule</span></code></a>,
+kind, a list of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a>es, or even <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.playlist.schedule.Schedule.html#iqm.pulse.playlist.schedule.Schedule" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schedule</span></code></a>,
 and also some context arguments, and produces a different kind of data, potentially modifying the context.</p>
 <p>It could be visualized as a generic “process”, in the style of Bob Coecke and Aleks Kissinger, with time flowing left to
 right:</p>
@@ -395,8 +395,8 @@ function is functionally equivalent to a pass that only takes context as input:<
 <p>Context is simply a dictionary of objects and variables which can be helpful in compilation. The default context contains:</p>
 <ol class="arabic simple">
 <li><p>The full settings tree under key “settings”.</p></li>
-<li><p>The calibrated <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScheduleBuilder</span></code></a> under the key “builder”.</p></li>
-<li><p>The <a class="reference external" href="../../iqm-exa-common/api/exa.common.qcm_data.chip_topology.ChipTopology.html#exa.common.qcm_data.chip_topology.ChipTopology" title="(in iqm-exa-common v29.2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChipTopology</span></code></a> under the key “chip_topology”.</p></li>
+<li><p>The calibrated <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScheduleBuilder</span></code></a> under the key “builder”.</p></li>
+<li><p>The <a class="reference external" href="../../iqm-exa-common/api/exa.common.qcm_data.chip_topology.ChipTopology.html#exa.common.qcm_data.chip_topology.ChipTopology" title="(in iqm-exa-common v29.2.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChipTopology</span></code></a> under the key “chip_topology”.</p></li>
 <li><p>All the components given to the run and properly processed, under the key “components”.</p></li>
 </ol>
 <p>And also some other things. If a pass function has an argument matching the name of one of the <strong>default</strong> context variables
@@ -410,8 +410,8 @@ arbitrary stateful effects to your compiler pass functions. As such there’s no
 so any stateful effects should be achievable.</p>
 <p>The first argument to the pass function should always be the circuit payload - circuits, timeboxes, schedules,
 etc – the actual thing being compiled. Any further arguments other than <code class="docutils literal notranslate"><span class="pre">context</span></code> or the aforementioned default variables
-need to be typed and conform to the supported <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Setting.html#exa.common.data.parameter.Setting" title="(in iqm-exa-common v29.2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Setting</span></code></a> data types.</p>
-<p>The passes are arranged into <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compilation_stage.CompilationStage.html#iqm.cpc.compiler.compilation_stage.CompilationStage" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CompilationStage</span></code></a> s, although this arrangement is
+need to be typed and conform to the supported <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Setting.html#exa.common.data.parameter.Setting" title="(in iqm-exa-common v29.2.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Setting</span></code></a> data types.</p>
+<p>The passes are arranged into <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compilation_stage.CompilationStage.html#iqm.cpc.compiler.compilation_stage.CompilationStage" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CompilationStage</span></code></a> s, although this arrangement is
 mostly for convenience and to arrange the passes according to abstraction layers they operate on – in the end, all the
 passes are executed in order.</p>
 <p>The entire experiment execution can be visualized like so:</p>
@@ -435,7 +435,7 @@ are often changed.</p>
 <p>The option <a class="reference internal" href="../api/exa.core.experiment_options.ExperimentOptions.html#exa.core.experiment_options.ExperimentOptions.readout_programming_mode" title="exa.core.experiment_options.ExperimentOptions.readout_programming_mode"><code class="xref py py-attr docutils literal notranslate"><span class="pre">readout_programming_mode</span></code></a> takes values from
 <a class="reference internal" href="../api/exa.core.experiment_definitions.ReadoutProgrammingMode.html#exa.core.experiment_definitions.ReadoutProgrammingMode" title="exa.core.experiment_definitions.ReadoutProgrammingMode"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReadoutProgrammingMode</span></code></a>. This option affects settings of the passes:</p>
 <ol class="arabic simple">
-<li><p>Heralding pass <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.standard_stages.prepend_heralding.html#iqm.cpc.compiler.standard_stages.prepend_heralding" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepend_heralding()</span></code></a> - if set to <code class="docutils literal notranslate"><span class="pre">'heralding'</span></code>, adds a
+<li><p>Heralding pass <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.standard_stages.prepend_heralding.html#iqm.cpc.compiler.standard_stages.prepend_heralding" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepend_heralding()</span></code></a> - if set to <code class="docutils literal notranslate"><span class="pre">'heralding'</span></code>, adds a
 readout <strong>before</strong> the circuit execution. You can use it in analysis to post-select the data, keeping only those where the
 heralding readouts found the qubits in the ground state.</p></li>
 <li><p>Terminal measurement pass <a class="reference internal" href="../api/exa.core.experiment.stages.add_terminal_measurement.html#exa.core.experiment.stages.add_terminal_measurement" title="exa.core.experiment.stages.add_terminal_measurement"><code class="xref py py-func docutils literal notranslate"><span class="pre">add_terminal_measurement()</span></code></a> - if set to <code class="docutils literal notranslate"><span class="pre">'classic'</span></code>,
@@ -455,7 +455,7 @@ experiments that use repeated or otherwise non-trivial readout operations.</p>
 are performed on each qubit before each shot. The active reset refers to a measurement followed by a conditional bit
 flip using the X gate. If this option is not <code class="docutils literal notranslate"><span class="pre">None</span></code>, the passive wait of the “reset_wait” between two subsequent realizations of the
 circuit is removed, so setting it to 0 will result in a “restless” experiment. This option affects the
-<a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.standard_stages.prepend_reset.html#iqm.cpc.compiler.standard_stages.prepend_reset" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepend_reset()</span></code></a> pass.</p>
+<a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.standard_stages.prepend_reset.html#iqm.cpc.compiler.standard_stages.prepend_reset" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">prepend_reset()</span></code></a> pass.</p>
 </section>
 <section id="used-measure-operations">
 <h3>Used measure operations<a class="headerlink" href="#used-measure-operations" title="Link to this heading">#</a></h3>
@@ -485,8 +485,8 @@ actual execution, the setting is still in the <code class="docutils literal notr
 <h3>Job options<a class="headerlink" href="#job-options" title="Link to this heading">#</a></h3>
 <p>Finally, the options <a class="reference internal" href="../api/exa.core.experiment_options.ExperimentOptions.html#exa.core.experiment_options.ExperimentOptions.data_size_safety_switch" title="exa.core.experiment_options.ExperimentOptions.data_size_safety_switch"><code class="xref py py-attr docutils literal notranslate"><span class="pre">data_size_safety_switch</span></code></a> and
 <a class="reference internal" href="../api/exa.core.experiment_options.ExperimentOptions.html#exa.core.experiment_options.ExperimentOptions.force_ragged_data" title="exa.core.experiment_options.ExperimentOptions.force_ragged_data"><code class="xref py py-attr docutils literal notranslate"><span class="pre">force_ragged_data</span></code></a> affect the
-<a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.standard_stages.create_run_definition.html#iqm.cpc.compiler.standard_stages.create_run_definition" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_run_definition()</span></code></a> pass, which is by default the last pass executed by
-the <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compiler.Compiler.html#iqm.cpc.compiler.compiler.Compiler" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Compiler</span></code></a>, building the final <code class="xref py py-class docutils literal notranslate"><span class="pre">RunDefinition</span></code>
+<a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.standard_stages.create_run_definition.html#iqm.cpc.compiler.standard_stages.create_run_definition" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_run_definition()</span></code></a> pass, which is by default the last pass executed by
+the <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compiler.Compiler.html#iqm.cpc.compiler.compiler.Compiler" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Compiler</span></code></a>, building the final <code class="xref py py-class docutils literal notranslate"><span class="pre">RunDefinition</span></code>
 sent to the station for execution. They affect the size and shape of the dataset.</p>
 <p>The data size safety switch should generally be never False by default in your experiment, but the users can switch
 it to run a longer version of experiment. You should force ragged data if the number of readouts on qubits may change
@@ -503,31 +503,31 @@ abstract circuit, you should change the <a class="reference internal" href="../a
 class.</p>
 <p>The input type affects the default passes added to the compiler when initializing your experiment class. With
 circuit input type, the compiler will also receive some default circuit level passes. Those passes assume the input is
-an iterable of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Circuit</span></code></a>, which contain <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.CircuitOperation.html#iqm.pulse.builder.CircuitOperation" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperation</span></code></a> s
+an iterable of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Circuit</span></code></a>, which contain <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.CircuitOperation.html#iqm.pulse.builder.CircuitOperation" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperation</span></code></a> s
 and some metadata. Unless that is what you want your circuit generation function to output, you will need to create your
-own passes that convert the abstract circuit you create into either an iterable of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Circuit</span></code></a>
-or an iterable of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a> (where you would delete the default circuit passes).</p>
+own passes that convert the abstract circuit you create into either an iterable of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Circuit</span></code></a>
+or an iterable of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a> (where you would delete the default circuit passes).</p>
 <p>This behaviour is to ensure that when the circuit generation function is added as the <strong>first pass</strong>, and it will always
 be first because it does not take any data input, the output produced by it will actually match the input of the first
 default pass.</p>
-<p>The default stages and passes are detailed in the <a class="reference external" href="../../iqm-pulla/Compilation%20Stages.html" title="(in IQM Pulla v17.0.0)"><span class="xref std std-doc">CPC documentation</span></a>. The
+<p>The default stages and passes are detailed in the <a class="reference external" href="../../iqm-pulla/Compilation%20Stages.html" title="(in IQM Pulla v17.0.1)"><span class="xref std std-doc">CPC documentation</span></a>. The
 Experiment does one additional pass on the pulse level, the aforementioned <a class="reference internal" href="../api/exa.core.experiment.stages.add_terminal_measurement.html#exa.core.experiment.stages.add_terminal_measurement" title="exa.core.experiment.stages.add_terminal_measurement"><code class="xref py py-func docutils literal notranslate"><span class="pre">add_terminal_measurement()</span></code></a>
 pass, which is not in the default compiler used for circuit execution.</p>
 </section>
 <section id="post-processing-passes">
 <h2>Post-processing passes<a class="headerlink" href="#post-processing-passes" title="Link to this heading">#</a></h2>
 <p>At the moment, the post-processing passes work a bit differently in <a class="reference internal" href="../api/exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment" title="exa.core.experiment.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">Experiment</span></code></a>,
-compared to the standalone use of the <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compiler.Compiler.html#iqm.cpc.compiler.compiler.Compiler" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Compiler</span></code></a>. When running experiments, the
+compared to the standalone use of the <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compiler.Compiler.html#iqm.cpc.compiler.compiler.Compiler" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Compiler</span></code></a>. When running experiments, the
 raw data is saved in the database as a binary, and only then sent to the user. It is also possible to extract the data
 from the database long after the experiment has been run, using the experiment <code class="docutils literal notranslate"><span class="pre">run_id</span></code> and the class method
 <a class="reference internal" href="../api/exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment.get_by_run_id" title="exa.core.experiment.experiment.Experiment.get_by_run_id"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_by_run_id()</span></code></a>. In that situation, the originally used context is lost.</p>
-<p>The first pass, <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.post_process.construct_run_result.html#iqm.cpc.compiler.post_process.construct_run_result" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">iqm.cpc.compiler.post_process.construct_run_result()</span></code></a> produces a <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.run_result.RunResult.html#iqm.cpc.core.run_result.RunResult" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.cpc.core.run_result.RunResult</span></code></a> object,
+<p>The first pass, <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.post_process.construct_run_result.html#iqm.cpc.compiler.post_process.construct_run_result" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">iqm.cpc.compiler.post_process.construct_run_result()</span></code></a> produces a <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.run_result.RunResult.html#iqm.cpc.core.run_result.RunResult" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.cpc.core.run_result.RunResult</span></code></a> object,
 which contains not just data, but also all the settings used when preparing the run, and many additional run properties,
 which you can also affect by adding passes to the <code class="docutils literal notranslate"><span class="pre">job_stage</span></code> which stash relevant objects into the <code class="docutils literal notranslate"><span class="pre">RunDefinition</span></code>,
 to be accessible later. The original <code class="docutils literal notranslate"><span class="pre">context</span></code> used to compile the run definition is lost, and the post-processing
 passes start with an empty <code class="docutils literal notranslate"><span class="pre">context</span></code> dictionary. They may freely add objects to the context and then later reference
 them.</p>
-<p>You should not modify the first post-processing stage, which just makes the <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.run_result.RunResult.html#iqm.cpc.core.run_result.RunResult" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.cpc.core.run_result.RunResult</span></code></a>.
+<p>You should not modify the first post-processing stage, which just makes the <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.run_result.RunResult.html#iqm.cpc.core.run_result.RunResult" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.cpc.core.run_result.RunResult</span></code></a>.
 The second post-processing stage converts all the raw data into convenient derived variables. Which variables are
 calculated depends on the <a class="reference internal" href="../api/exa.core.experiment_options.ExperimentOptions.html#exa.core.experiment_options.ExperimentOptions.readout_mode" title="exa.core.experiment_options.ExperimentOptions.readout_mode"><code class="xref py py-attr docutils literal notranslate"><span class="pre">readout_mode</span></code></a> option. We will discuss it
 more in the <a class="reference internal" href="analysis.html"><span class="doc">analysis</span></a> chapter, as this information is needed there to understand what variables are
@@ -540,9 +540,9 @@ passes could be simply modified by the user when running and prototyping the exp
 </section>
 <section id="adding-and-deleting-passes">
 <h2>Adding and deleting passes<a class="headerlink" href="#adding-and-deleting-passes" title="Link to this heading">#</a></h2>
-<p>Addition of new passes is also detailed in the <a class="reference external" href="../../iqm-pulla/Compilation%20Stages.html" title="(in IQM Pulla v17.0.0)"><span class="xref std std-doc">CPC documentation</span></a>, but let’s take
+<p>Addition of new passes is also detailed in the <a class="reference external" href="../../iqm-pulla/Compilation%20Stages.html" title="(in IQM Pulla v17.0.1)"><span class="xref std std-doc">CPC documentation</span></a>, but let’s take
 a second on how to do it when writing an <a class="reference internal" href="../api/exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment" title="exa.core.experiment.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">Experiment</span></code></a> subclass.</p>
-<p>The <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compiler.Compiler.html#iqm.cpc.compiler.compiler.Compiler" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Compiler</span></code></a> is attached as an attribute <code class="xref py py-attr docutils literal notranslate"><span class="pre">compiler</span></code>,
+<p>The <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compiler.Compiler.html#iqm.cpc.compiler.compiler.Compiler" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Compiler</span></code></a> is attached as an attribute <code class="xref py py-attr docutils literal notranslate"><span class="pre">compiler</span></code>,
 and created at initialization. The Experiment also has attributes <a class="reference internal" href="../api/exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment.circuit_stages" title="exa.core.experiment.experiment.Experiment.circuit_stages"><code class="xref py py-attr docutils literal notranslate"><span class="pre">circuit_stages</span></code></a>,
 <a class="reference internal" href="../api/exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment.pulse_stages" title="exa.core.experiment.experiment.Experiment.pulse_stages"><code class="xref py py-attr docutils literal notranslate"><span class="pre">pulse_stages</span></code></a>, and <a class="reference internal" href="../api/exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment.final_stages" title="exa.core.experiment.experiment.Experiment.final_stages"><code class="xref py py-attr docutils literal notranslate"><span class="pre">final_stages</span></code></a>,
 which are deepcopied into the Compiler at initialization. You can override those attributes, so that during the
@@ -559,17 +559,17 @@ override the <a class="reference internal" href="../api/exa.core.experiment.expe
 </section>
 <section id="compiling-abstract-circuits">
 <h2>Compiling abstract circuits<a class="headerlink" href="#compiling-abstract-circuits" title="Link to this heading">#</a></h2>
-<p>The <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compiler.Compiler.html#iqm.cpc.compiler.compiler.Compiler" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Compiler</span></code></a> abstraction allows you to write experiments which take your favourite
+<p>The <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.compiler.compiler.Compiler.html#iqm.cpc.compiler.compiler.Compiler" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Compiler</span></code></a> abstraction allows you to write experiments which take your favourite
 quantum language and compile it into IQM data formats. As mentioned above, all you need to do is define additional
-circuit-level passes, which will finally result in either a list of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Circuit</span></code></a> s or
-directly a list of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a> es.</p>
+circuit-level passes, which will finally result in either a list of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Circuit</span></code></a> s or
+directly a list of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a> es.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>Q: Why would I want to use TimeBoxes?</strong></p>
-<p>A: The IQM <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Circuit</span></code></a> class is simply a flat list of circuit operations,
+<p>A: The IQM <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Circuit</span></code></a> class is simply a flat list of circuit operations,
 assuming the circuit abstraction, i.e. only the order of the gates matters. If your abstract language has a concept
 of otherwise commuting operations happening simultaneously or non-simultaneously, this concept will be entirely
-dropped when converting to <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Circuit</span></code></a>. Such languages are for example
+dropped when converting to <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Circuit</span></code></a>. Such languages are for example
 Cirq or Stim. To maintain this abstraction, you need to not only compile to Circuit differently, but skip the
 class altogether.</p>
 </div>
@@ -597,7 +597,7 @@ structure:</p>
     <span class="o">...</span>
 </pre></div>
 </div>
-<p>Because the function (not shown here) <code class="docutils literal notranslate"><span class="pre">_map_moment_to_timebox</span></code> returns <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a>, the
+<p>Because the function (not shown here) <code class="docutils literal notranslate"><span class="pre">_map_moment_to_timebox</span></code> returns <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a>, the
 later resolution and scheduling passes will respect that each of <strong>those</strong> boxes is a hard-boundary time-space region,
 and the gates included in that moment are indeed happening simultaneously, while gates included in different moments are
 forbidden to overlap in time.</p>
@@ -710,7 +710,7 @@ By IQM Quantum Computers Oyj
 
   <p class="copyright">
     
-      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.0.
+      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.1.
       <br/>
     
   </p>
@@ -719,7 +719,7 @@ By IQM Quantum Computers Oyj
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on 2026-11-30.
+  Last updated on 2026-12-08.
   <br/>
 </p>
   </div>

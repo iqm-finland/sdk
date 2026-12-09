@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Observations &#8212; iqm-exa-core 21.0.0 documentation</title>
+    <title>Observations &#8212; iqm-exa-core 21.0.1 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=9b5ba494"></script>
+    <script src="../_static/documentation_options.js?v=20a72689"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -54,7 +54,7 @@
     <link rel="prev" title="Data access" href="database.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="2026-11-30"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   </head>
   
   
@@ -144,8 +144,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.0 documentation - Home"/>
-    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.0 documentation - Home"/>`);</script>
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.1 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.1 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -394,12 +394,12 @@ which effectively turns on the observation loading globally.</p>
 <div class="dropdown admonition">
 <p class="admonition-title">Customized loading</p>
 <p>The loading is handled by the
-<a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.observation.observation_handler.ObservationHandler.html#iqm.cpc.core.observation.observation_handler.ObservationHandler" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">observation_handler</span></code></a>
+<a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.observation.observation_handler.ObservationHandler.html#iqm.cpc.core.observation.observation_handler.ObservationHandler" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">observation_handler</span></code></a>
 attribute of the experiment instance.
 The handler provides a way to manage which observations will be loaded and how.
 It contains rules that are used to resolve which observations to load, and also contains the loaded values.</p>
 <p>You can manage the rules by
-<a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.observation.observation_handler.ObservationHandler.html#iqm.cpc.core.observation.observation_handler.ObservationHandler.set_load_rules" title="(in IQM Pulla v17.0.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_load_rules()</span></code></a>.
+<a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.observation.observation_handler.ObservationHandler.html#iqm.cpc.core.observation.observation_handler.ObservationHandler.set_load_rules" title="(in IQM Pulla v17.0.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_load_rules()</span></code></a>.
 For example, the following lines set rules such that for <code class="docutils literal notranslate"><span class="pre">'QB2'</span></code>, the latest observations will be loaded,
 and for <code class="docutils literal notranslate"><span class="pre">'QB3'</span></code> nothing is loaded.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">experiment</span><span class="o">.</span><span class="n">observation_handler</span><span class="o">.</span><span class="n">set_load_rules</span><span class="p">(</span><span class="n">load_rules</span><span class="o">=</span><span class="p">[</span><span class="n">GetLatest</span><span class="p">()],</span> <span class="n">component_names</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;QB2&#39;</span><span class="p">])</span>
@@ -432,7 +432,7 @@ observations mapped to their <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <p>In typical notebook use, however, what the user usually wants is to initialize the stash using a list of loading rules,
-similarly to initialising an <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.observation.observation_handler.ObservationHandler.html#iqm.cpc.core.observation.observation_handler.ObservationHandler" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ObservationHandler</span></code></a>. For this
+similarly to initialising an <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.observation.observation_handler.ObservationHandler.html#iqm.cpc.core.observation.observation_handler.ObservationHandler" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ObservationHandler</span></code></a>. For this
 purpose, one may use
 <a class="reference internal" href="../api/exa.core.observation.observation_stash.get_loaded_stash_from_rules.html#exa.core.observation.observation_stash.get_loaded_stash_from_rules" title="exa.core.observation.observation_stash.get_loaded_stash_from_rules"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_loaded_stash_from_rules()</span></code></a>. For each observation,
 it will go through the provided list of rules and try to load the observation, and once the DB returns a value,
@@ -631,7 +631,7 @@ By IQM Quantum Computers Oyj
 
   <p class="copyright">
     
-      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.0.
+      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.1.
       <br/>
     
   </p>
@@ -640,7 +640,7 @@ By IQM Quantum Computers Oyj
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on 2026-11-30.
+  Last updated on 2026-12-08.
   <br/>
 </p>
   </div>

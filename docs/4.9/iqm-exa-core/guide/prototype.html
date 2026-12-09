@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Prototyping your experiment &#8212; iqm-exa-core 21.0.0 documentation</title>
+    <title>Prototyping your experiment &#8212; iqm-exa-core 21.0.1 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=9b5ba494"></script>
+    <script src="../_static/documentation_options.js?v=20a72689"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -54,7 +54,7 @@
     <link rel="prev" title="Conceptualization: What is my experiment?" href="concept.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="2026-11-30"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   </head>
   
   
@@ -144,8 +144,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.0 documentation - Home"/>
-    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.0 documentation - Home"/>`);</script>
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.1 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.1 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -396,17 +396,17 @@ It will need to sweep a <strong>phase</strong>, or the angle of applied Z rotati
 </div>
 <p>Let’s unpack this. First, the argument <code class="docutils literal notranslate"><span class="pre">components</span></code> will be populated with the components we later pass when we run
 the experiment. In this case, we will use two qubits. The argument <code class="docutils literal notranslate"><span class="pre">builder</span></code> is
-<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScheduleBuilder</span></code></a>, which Experiment will populate automatically with the correct gate calibration.
+<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScheduleBuilder</span></code></a>, which Experiment will populate automatically with the correct gate calibration.
 Then, any remaining arguments will be turned into <strong>circuit settings</strong> for us to change or sweep, with the default
 value given in the signature.</p>
 <p>Inside the function we first create all the gates, and then add them to the circuit in order. This is of course a
 matter of preference. Some gates, like <code class="docutils literal notranslate"><span class="pre">u</span></code> or <code class="docutils literal notranslate"><span class="pre">rz</span></code> admit arguments, others, like <code class="docutils literal notranslate"><span class="pre">cz</span></code>, don’t. What the
-<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder.get_implementation" title="(in iqm.pulse v16.1.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_implementation()</span></code></a> call is returning is a <strong>gate factory</strong>, a class
+<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder.get_implementation" title="(in iqm.pulse v16.1.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_implementation()</span></code></a> call is returning is a <strong>gate factory</strong>, a class
 containing the calibration for a specific locus, which is then called to produce the gate implementations. The locus
 can be any sequence, for example tuple or list, of computational components.</p>
 <p>You may observe that the circuit does not contain any measurements. This is because by default, Experiment appends measurements
 to the circuit automatically during the compilation. I will explain how to modify this behaviour shortly.</p>
-<p>Notice that the final output of this function is a list, and it is a list of these <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a>
+<p>Notice that the final output of this function is a list, and it is a list of these <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a>
 objects. When the function is called, the <code class="docutils literal notranslate"><span class="pre">builder</span></code> will know all the calibration and thus the output of the
 function will contain unscheduled pulses, which are later scheduled into a full playlist. This means what is output
 isn’t really an abstract circuit, but a very specific series of pulses implementing a circuit. Nevertheless, the
@@ -416,7 +416,7 @@ circuit generation function is called that because it can be created while think
 <span class="n">bell_settings</span> <span class="o">=</span> <span class="n">bell_exp</span><span class="o">.</span><span class="n">get_settings</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>We also create a <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SettingNode</span></code></a> object that contains all the experimental settings,
+<p>We also create a <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.setting_node.SettingNode.html#exa.common.data.setting_node.SettingNode" title="(in iqm-exa-common v29.2.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SettingNode</span></code></a> object that contains all the experimental settings,
 including instrument settings, gate calibrations and circuit parameters. Let’s create a <a class="reference internal" href="sweep.html"><span class="doc">sweep</span></a> over the
 phase:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">phase_sweep</span> <span class="o">=</span> <span class="n">bell_settings</span><span class="o">.</span><span class="n">stages</span><span class="o">.</span><span class="n">circuit_generation</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">phase</span><span class="o">.</span><span class="n">sweep</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
@@ -441,8 +441,8 @@ inspected further. We see that the schedule we had in mind is correctly represen
 </pre></div>
 </div>
 <p>We now wait until the experiment has run. Afterwards, we may access the run result under <code class="docutils literal notranslate"><span class="pre">bell_exp.last_run</span></code>. This is
-a <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.run_result.RunResult.html#iqm.cpc.core.run_result.RunResult" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RunResult</span></code></a> object, which contains two main attributes: <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.run_result.RunResult.html#iqm.cpc.core.run_result.RunResult.run_definition" title="(in IQM Pulla v17.0.0)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">run_definition</span></code></a>
-and <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.run_result.RunResult.html#iqm.cpc.core.run_result.RunResult.dataset" title="(in IQM Pulla v17.0.0)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">dataset</span></code></a>. The former is a collection of metadata and additional properties
+a <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.run_result.RunResult.html#iqm.cpc.core.run_result.RunResult" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RunResult</span></code></a> object, which contains two main attributes: <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.run_result.RunResult.html#iqm.cpc.core.run_result.RunResult.run_definition" title="(in IQM Pulla v17.0.1)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">run_definition</span></code></a>
+and <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.run_result.RunResult.html#iqm.cpc.core.run_result.RunResult.dataset" title="(in IQM Pulla v17.0.1)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">dataset</span></code></a>. The former is a collection of metadata and additional properties
 that characterize the experimental run <strong>before</strong> the execution, and the latter is an <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.Dataset</span></code></a> object
 containing the collected and post-processed experimental data.</p>
 <p>A good practice is to take note of the experiment run id, a UUID under which the collected data are stored in the
@@ -787,7 +787,7 @@ By IQM Quantum Computers Oyj
 
   <p class="copyright">
     
-      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.0.
+      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.1.
       <br/>
     
   </p>
@@ -796,7 +796,7 @@ By IQM Quantum Computers Oyj
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on 2026-11-30.
+  Last updated on 2026-12-08.
   <br/>
 </p>
   </div>
