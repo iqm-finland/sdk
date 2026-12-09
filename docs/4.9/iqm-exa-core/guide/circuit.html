@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Circuit generation functions &#8212; iqm-exa-core 21.0.0 documentation</title>
+    <title>Circuit generation functions &#8212; iqm-exa-core 21.0.1 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=9b5ba494"></script>
+    <script src="../_static/documentation_options.js?v=20a72689"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -55,7 +55,7 @@
     <link rel="prev" title="Making an Experiment subclass" href="subclass.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="2026-11-30"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   </head>
   
   
@@ -145,8 +145,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.0 documentation - Home"/>
-    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.0 documentation - Home"/>`);</script>
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.1 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.1 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -365,21 +365,21 @@ document.write(`
 <span id="guide-circuit"></span><h1>Circuit generation functions<a class="headerlink" href="#circuit-generation-functions" title="Link to this heading">#</a></h1>
 <p>This is the first detailed section of the guide. By now, you should already know how to write a simple experiment. In
 this section, we will explore the generation of circuits in more detail. This section will have a lot of overlap with
-the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a> <a class="reference external" href="../../iqm-pulse/index.html" title="(in iqm.pulse v16.1.0)"><span class="xref std std-doc">documentation</span></a>, so it is recommended to check it too for full understanding.</p>
+the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.1)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a> <a class="reference external" href="../../iqm-pulse/index.html" title="(in iqm.pulse v16.1.1)"><span class="xref std std-doc">documentation</span></a>, so it is recommended to check it too for full understanding.</p>
 <p>The circuit is a heart of the experiment. It defines what is executed on the device. The circuit will look differently
 depending on the abstraction level of the experiment. As mentioned in the <a class="reference internal" href="concept.html"><span class="doc">conceptualization</span></a> part of
 the guide, we have broadly three abstraction levels: pulse, circuit and semi-abstract, mixing the two.</p>
 <p>The circuit generation function always needs to take arguments <code class="docutils literal notranslate"><span class="pre">components</span></code> (or <code class="docutils literal notranslate"><span class="pre">group</span></code> for parallel experiments)
-and <code class="docutils literal notranslate"><span class="pre">builder</span></code> and output a <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a>, so what defines the abstraction level are the tools you can
+and <code class="docutils literal notranslate"><span class="pre">builder</span></code> and output a <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a>, so what defines the abstraction level are the tools you can
 use to create it. Roughly speaking:</p>
 <ol class="arabic simple">
-<li><p>In pulse-level circuit generation, you’d work directly with <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.playlist.schedule.Schedule.html#iqm.pulse.playlist.schedule.Schedule" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schedule</span></code></a>, defining the final
+<li><p>In pulse-level circuit generation, you’d work directly with <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.playlist.schedule.Schedule.html#iqm.pulse.playlist.schedule.Schedule" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schedule</span></code></a>, defining the final
 time-resolved experiment schedule, and then wrap it into an atomic TimeBox. This is not really recommended outside
 of very specific cases that require it, but I will describe how to do it. In most cases however, it is recommended
-to create a custom <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.quantum_ops.QuantumOp.html#iqm.pulse.quantum_ops.QuantumOp" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumOp</span></code></a> and <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.gate_implementation.GateImplementation.html#iqm.pulse.gate_implementation.GateImplementation" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">GateImplementation</span></code></a>
+to create a custom <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.quantum_ops.QuantumOp.html#iqm.pulse.quantum_ops.QuantumOp" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumOp</span></code></a> and <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.gate_implementation.GateImplementation.html#iqm.pulse.gate_implementation.GateImplementation" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">GateImplementation</span></code></a>
 and work on a semi-abstract level, if possible.</p></li>
 <li><p>In semi-abstract circuit generation, which is the default one, you’d create TimeBoxes directly by asking the
-<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScheduleBuilder</span></code></a> for gate implementations. You may want to create your own gates, or use custom
+<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScheduleBuilder</span></code></a> for gate implementations. You may want to create your own gates, or use custom
 calibration, which replaces some of the calibrated parameters of the gate, but you’d let the compilation resolve
 the scheduling and timing, and handle which parts of which gate are executed on which physical instrument.</p></li>
 <li><p>In circuit-level generation, you’d create an abstract quantum circuit, and then only at the very end ask the
@@ -394,10 +394,10 @@ functions. I will talk about the other two levels at the end.</p>
 <section id="picking-gates-and-implementations">
 <h2>Picking gates and implementations<a class="headerlink" href="#picking-gates-and-implementations" title="Link to this heading">#</a></h2>
 <p>In IQM Pulse there are several gates defined. You can always check which gates are currently available to you by viewing
-the <code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumOpTable</span></code> attached to <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScheduleBuilder</span></code></a> as
+the <code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumOpTable</span></code> attached to <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScheduleBuilder</span></code></a> as
 <code class="xref py py-attr docutils literal notranslate"><span class="pre">ScheduleBuilder.op_table</span></code>.</p>
 <p>The most standard single qubit gate is called <code class="docutils literal notranslate"><span class="pre">prx</span></code>, standing for phased x rotation. QASM calls this gate <code class="docutils literal notranslate"><span class="pre">r</span></code>.
-Calling <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder.get_implementation" title="(in iqm.pulse v16.1.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_implementation()</span></code></a> returns a special object known as a gate factory. This object
+Calling <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder.get_implementation" title="(in iqm.pulse v16.1.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_implementation()</span></code></a> returns a special object known as a gate factory. This object
 is populated with the calibration for the gate and implementation selected, and calling it produces TimeBoxes
 implementing different variants of the gate. Some gates, like <code class="docutils literal notranslate"><span class="pre">prx</span></code>, have arguments. This gate has two arguments,
 rotation angle and phase. Phase 0 corresponds to an X rotation, phase <span class="math notranslate nohighlight">\(\pi/2\)</span> to Y rotation. We can generate some
@@ -411,7 +411,7 @@ TimeBoxes like so:</p>
 </pre></div>
 </div>
 <p>Each of the default gates, such as <code class="docutils literal notranslate"><span class="pre">prx</span></code> also generates a builder shortcut method, which you can use if you prefer it.
-They are generated when the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScheduleBuilder</span></code></a> instance is initialized, so any gates you add
+They are generated when the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ScheduleBuilder</span></code></a> instance is initialized, so any gates you add
 afterwards will not have one.</p>
 <p>There is also a <code class="docutils literal notranslate"><span class="pre">u</span></code> gate, which corresponds to a single qubit unitary. This gate is by default implemented using
 a single <code class="docutils literal notranslate"><span class="pre">prx</span></code> gate and virtual Z rotations that happen at the beginning and end of the gate, without increasing the
@@ -456,11 +456,11 @@ the experiment less flexible, and narrows its focus, but sometimes it is exactly
 </section>
 <section id="combining-the-boxes">
 <h2>Combining the boxes<a class="headerlink" href="#combining-the-boxes" title="Link to this heading">#</a></h2>
-<p>Each of the outputs of a factory is a <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a>. In most cases, they will be <strong>atomic</strong> boxes,
-or boxes that do not contain other TimeBoxes, and instead define a full time-resolved <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.playlist.schedule.Schedule.html#iqm.pulse.playlist.schedule.Schedule" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schedule</span></code></a>.
+<p>Each of the outputs of a factory is a <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a>. In most cases, they will be <strong>atomic</strong> boxes,
+or boxes that do not contain other TimeBoxes, and instead define a full time-resolved <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.playlist.schedule.Schedule.html#iqm.pulse.playlist.schedule.Schedule" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schedule</span></code></a>.
 This schedule might include instructions on one or multiple channels. It also has a well defined duration, and blocks
-all the involved channels for the duration (see the definitions of all the concepts in <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a>
-<a class="reference external" href="../../iqm-pulse/concepts.html" title="(in iqm.pulse v16.1.0)"><span class="xref std std-doc">documentation</span></a>).</p>
+all the involved channels for the duration (see the definitions of all the concepts in <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.1)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a>
+<a class="reference external" href="../../iqm-pulse/concepts.html" title="(in iqm.pulse v16.1.1)"><span class="xref std std-doc">documentation</span></a>).</p>
 <p>Another type of TimeBox is a composite one. This box contains other TimeBoxes, and is not scheduled, which means it is
 not yet decided when exactly would the specific pulses and other instructions be executed. If two atomic boxes are
 included in a composite box in a certain order, and they contain the same channels, only then we can say that the later
@@ -471,7 +471,7 @@ nesting TimeBoxes, this is enough to specify the order and timing of instruction
 multiple composite boxes.</p>
 <div class="admonition hint">
 <p class="admonition-title">Hint</p>
-<p>Read carefully the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a> <a class="reference external" href="../../iqm-pulse/using_builder.html" title="(in iqm.pulse v16.1.0)"><span class="xref std std-doc">documentation</span></a> regarding working with TimeBoxes,
+<p>Read carefully the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.1)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a> <a class="reference external" href="../../iqm-pulse/using_builder.html" title="(in iqm.pulse v16.1.1)"><span class="xref std std-doc">documentation</span></a> regarding working with TimeBoxes,
 they are powerful tools offering both flexibility and precision!</p>
 </div>
 <p>After going through the iqm-pulse documentation regarding TimeBoxes, let’s have a look at a slightly non-trivial example
@@ -566,7 +566,7 @@ have durations, because the duration depends on the scheduling. Not all hope is 
 qubit 0 is being measured. The measure operation can only be repeated with certain frequency, so calculating this extra
 time is quite complicated manually, as it depends on whether the minimum waiting time or the circuit duration is longer.
 The circuit duration is not simply the sum of durations of individual gates – that would be wasteful.</p>
-<p>For more information about the pulse timing, check the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a> <a class="reference external" href="../../iqm-pulse/pulse_timing.html" title="(in iqm.pulse v16.1.0)"><span class="xref std std-doc">documentation</span></a>.</p>
+<p>For more information about the pulse timing, check the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.1)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a> <a class="reference external" href="../../iqm-pulse/pulse_timing.html" title="(in iqm.pulse v16.1.1)"><span class="xref std std-doc">documentation</span></a>.</p>
 </section>
 </section>
 <section id="to-measure-or-not-to-measure">
@@ -637,13 +637,13 @@ the user. It is up to you whether that is something that would be supported in a
 <p>Exa is an experimentalist’s tool. Using it means you would like at least a little bit of control over the pulse level.
 However, sometimes it is useful to start from a large, abstract circuit and modify it a little bit. In IQM QCCSW there
 are compiling tools for languages such as Qrisp, Qiskit and Cirq, which when applied would yield circuits in the “IQM
-format”. What is that format? At the bottom, it is a sequence of objects of type <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.CircuitOperation.html#iqm.pulse.builder.CircuitOperation" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperation</span></code></a>.</p>
+format”. What is that format? At the bottom, it is a sequence of objects of type <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.CircuitOperation.html#iqm.pulse.builder.CircuitOperation" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperation</span></code></a>.</p>
 <p>These operations may or may not be mapped to physical qubits, but they do contain names of placeholder / logical qubits, in
-their <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.CircuitOperation.html#iqm.pulse.builder.CircuitOperation.locus" title="(in iqm.pulse v16.1.0)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">locus</span></code></a> attribute. These are tuples of one or more computational elements (qubits or
+their <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.CircuitOperation.html#iqm.pulse.builder.CircuitOperation.locus" title="(in iqm.pulse v16.1.1)"><code class="xref py py-attr docutils literal notranslate"><span class="pre">locus</span></code></a> attribute. These are tuples of one or more computational elements (qubits or
 resonators). Different names should be mapped to different physical elements.</p>
 <p>In circuit generation function, you are given the list of physical components to act on, so if you want to use this
 abstract circuit, you need to map the loci of all operations onto your physical components and create corresponding
-TimeBoxes. This can be done using the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder.circuit_to_timebox" title="(in iqm.pulse v16.1.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">circuit_to_timebox()</span></code></a> method:</p>
+TimeBoxes. This can be done using the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder.circuit_to_timebox" title="(in iqm.pulse v16.1.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">circuit_to_timebox()</span></code></a> method:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_timebox</span><span class="p">(</span><span class="n">components</span><span class="p">,</span> <span class="n">builder</span><span class="p">:</span> <span class="n">ScheduleBuilder</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
 
     <span class="c1"># create our circuit somehow</span>
@@ -658,7 +658,7 @@ TimeBoxes. This can be done using the <a class="reference external" href="../../
 that TimeBoxes can be combined arbitrarily, so it is possible to add further pulse-level modifications to the resulting
 TimeBox by converting it yourself.</p>
 <p>If you would like, it is also possible to create such an abstract circuit from scratch in the generation function. To
-do that, use the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.CircuitOperationList.html#iqm.pulse.circuit_operations.CircuitOperationList" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperationList</span></code></a>, which extends the inbuilt list with
+do that, use the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.CircuitOperationList.html#iqm.pulse.circuit_operations.CircuitOperationList" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperationList</span></code></a>, which extends the inbuilt list with
 additional functionality. The syntax here is similar to one used in the major quantum programming languages.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># add three qubits and all the available operations, which are used to set the shortcut methods</span>
 <span class="n">circuit</span> <span class="o">=</span> <span class="n">CircuitOperationList</span><span class="p">(</span><span class="n">num_qubits</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="n">builder</span><span class="o">.</span><span class="n">op_table</span><span class="p">)</span>
@@ -678,16 +678,16 @@ additional functionality. The syntax here is similar to one used in the major qu
 the components / locus first, and then the arguments. Here, you supply the arguments first and then the locus only at
 the end. It is genuinely useful when the circuits are long and difficult to compute, but we want to
 execute them on many qubits or qubit groups in parallel. We don’t want to recalculate the circuits multiple times,
-so we <strong>cache</strong> the function that prepares the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.CircuitOperationList.html#iqm.pulse.circuit_operations.CircuitOperationList" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperationList</span></code></a>, making the
+so we <strong>cache</strong> the function that prepares the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.CircuitOperationList.html#iqm.pulse.circuit_operations.CircuitOperationList" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperationList</span></code></a>, making the
 overall process slightly shorter.</p>
 </div>
 <p>They are used in this exact way in the implementation of randomized benchmarking, as each unitary operation has
 a defined unitary matrix, which are then combined to calculate
-the overall circuit unitary via <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.CircuitOperationList.html#iqm.pulse.circuit_operations.CircuitOperationList.get_unitary" title="(in iqm.pulse v16.1.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_unitary()</span></code></a>.</p>
+the overall circuit unitary via <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.circuit_operations.CircuitOperationList.html#iqm.pulse.circuit_operations.CircuitOperationList.get_unitary" title="(in iqm.pulse v16.1.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_unitary()</span></code></a>.</p>
 </section>
 <section id="modifying-the-calibration-of-individual-gates">
 <h2>Modifying the calibration of individual gates<a class="headerlink" href="#modifying-the-calibration-of-individual-gates" title="Link to this heading">#</a></h2>
-<p>Let’s now move on to more pulse-level topics. In the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a> <a class="reference external" href="../../iqm-pulse/using_builder.html" title="(in iqm.pulse v16.1.0)"><span class="xref std std-doc">documentation</span></a>
+<p>Let’s now move on to more pulse-level topics. In the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.1)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a> <a class="reference external" href="../../iqm-pulse/using_builder.html" title="(in iqm.pulse v16.1.1)"><span class="xref std std-doc">documentation</span></a>
 there is an example on how to modify the calibration stored in the builder:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">builder</span><span class="o">.</span><span class="n">calibration</span><span class="p">[</span><span class="s2">&quot;prx&quot;</span><span class="p">][</span><span class="s2">&quot;drag_gaussian&quot;</span><span class="p">][(</span><span class="s2">&quot;QB1&quot;</span><span class="p">,)][</span><span class="s2">&quot;duration&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">160e-9</span>
 </pre></div>
@@ -695,8 +695,8 @@ there is an example on how to modify the calibration stored in the builder:</p>
 <p>You should not do this in a circuit generation function. The builder object is attached to the experiment instance
 and is not recreated between sweep spots, the swept values are just updated. Updating the calibration in this way in
 the context of <a class="reference internal" href="../api/exa.core.experiment.experiment.Experiment.html#exa.core.experiment.experiment.Experiment" title="exa.core.experiment.experiment.Experiment"><code class="xref py py-class docutils literal notranslate"><span class="pre">Experiment</span></code></a> may cause some “leakage”.</p>
-<p>Instead, you may use an argument to <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder.get_implementation" title="(in iqm.pulse v16.1.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_implementation()</span></code></a> called
-<code class="docutils literal notranslate"><span class="pre">priority_calibration</span></code>. This updates the calibration only for the wanted <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.gate_implementation.GateImplementation.html#iqm.pulse.gate_implementation.GateImplementation" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">GateImplementation</span></code></a>
+<p>Instead, you may use an argument to <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder.get_implementation" title="(in iqm.pulse v16.1.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_implementation()</span></code></a> called
+<code class="docutils literal notranslate"><span class="pre">priority_calibration</span></code>. This updates the calibration only for the wanted <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.gate_implementation.GateImplementation.html#iqm.pulse.gate_implementation.GateImplementation" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">GateImplementation</span></code></a>
 and locus. What is more, you can use both the default calibration and the priority one in one circuit, which is useful
 for some experiments.</p>
 <section id="pulse-amplitude">
@@ -728,9 +728,9 @@ keys and values, but it does need to have the same nesting structure.</p>
 <section id="pulse-timing">
 <h3>Pulse timing<a class="headerlink" href="#pulse-timing" title="Link to this heading">#</a></h3>
 <p>Another good use case for the priority calibration is to achieve a finer control over timing. The timing resolution of
-<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder.wait" title="(in iqm.pulse v16.1.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">wait()</span></code></a> operations is limited by the granularity of the channel, typically
+<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.builder.ScheduleBuilder.html#iqm.pulse.builder.ScheduleBuilder.wait" title="(in iqm.pulse v16.1.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">wait()</span></code></a> operations is limited by the granularity of the channel, typically
 to around 4ns. If for any reason you need to introduce a timing control finer than that, it is possible using priority
-calibrations of the <code class="docutils literal notranslate"><span class="pre">center_offset</span></code> parameter most of the implemented <a class="reference external" href="../../iqm-data-definitions/api/iqm.models.playlist.waveforms.Waveform.html#iqm.models.playlist.waveforms.Waveform" title="(in IQM data definitions v3.3.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Waveform</span></code></a>
+calibrations of the <code class="docutils literal notranslate"><span class="pre">center_offset</span></code> parameter most of the implemented <a class="reference external" href="../../iqm-data-definitions/api/iqm.models.playlist.waveforms.Waveform.html#iqm.models.playlist.waveforms.Waveform" title="(in IQM data definitions v3.3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Waveform</span></code></a>
 classes have. Typically we would follow these steps:</p>
 <ol class="arabic simple">
 <li><p>Obtain the granularity of the channel from the builder.</p></li>
@@ -797,7 +797,7 @@ some very specific physics experiment that needs this gate.</p>
 <p>If developing a new gate, it is generally recommended to add it to the set of gates that are registered
 automatically everywhere.</p>
 </div>
-<p>The general guidance on making custom gates can be found in the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a> <a class="reference external" href="../../iqm-pulse/custom_gates.html" title="(in iqm.pulse v16.1.0)"><span class="xref std std-doc">documentation</span></a>.
+<p>The general guidance on making custom gates can be found in the <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.html#module-iqm.pulse" title="(in iqm.pulse v16.1.1)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.pulse</span></code></a> <a class="reference external" href="../../iqm-pulse/custom_gates.html" title="(in iqm.pulse v16.1.1)"><span class="xref std std-doc">documentation</span></a>.
 Following that, I will show how to add the gates to your experiment. The ScheduleBuilder is only created by the
 experiment class just before the run. Therefore, the gate needs to be registered with the experiment itself, not just the
 builder.</p>
@@ -841,15 +841,15 @@ all work is done.</p>
 <p>The entire TimeBox paradigm has been invented so that no one has to schedule things manually anymore. However, sometimes
 it is still necessary. Typically in those situations it is recommended to make a new gate implementation instead.
 This guide would nevertheless be incomplete if I didn’t explain how to play with schedules directly.</p>
-<p>Even though <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a> is a single class, it has two variants: composite and atomic. The
+<p>Even though <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.timebox.TimeBox.html#iqm.pulse.timebox.TimeBox" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeBox</span></code></a> is a single class, it has two variants: composite and atomic. The
 composite TimeBox would have an attribute <code class="docutils literal notranslate"><span class="pre">children</span></code> populated with other TimeBoxes, and the atomic TimeBox has its
-attribute <code class="docutils literal notranslate"><span class="pre">atom</span></code> populated with a <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.playlist.schedule.Schedule.html#iqm.pulse.playlist.schedule.Schedule" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schedule</span></code></a> instance. This TimeBox is essentially
+attribute <code class="docutils literal notranslate"><span class="pre">atom</span></code> populated with a <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.playlist.schedule.Schedule.html#iqm.pulse.playlist.schedule.Schedule" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schedule</span></code></a> instance. This TimeBox is essentially
 a wrapper around the Schedule, so that it can be combined with other TimeBoxes seamlessly.</p>
 <p>We can access the <code class="docutils literal notranslate"><span class="pre">atom</span></code> in the circuit generation function and make some changes to it. Each Schedule is a dictionary,
-where keys are specific channels, and values are iterables of instructions (<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.playlist.instructions.Instruction.html#iqm.pulse.playlist.instructions.Instruction" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Instruction</span></code></a>).
+where keys are specific channels, and values are iterables of instructions (<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.playlist.instructions.Instruction.html#iqm.pulse.playlist.instructions.Instruction" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Instruction</span></code></a>).
 Generally any Schedule which results from some kind of compilation or scheduling algorithm will have the same duration
 on all the channels, but ones made by hand do not need to. In such a case, they are typically padded to “hard box”
-(<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.playlist.schedule.Schedule.html#iqm.pulse.playlist.schedule.Schedule.pad_to_hard_box" title="(in iqm.pulse v16.1.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pad_to_hard_box()</span></code></a>), or Wait instructions are appended to the ends of all
+(<a class="reference external" href="../../iqm-pulse/api/iqm.pulse.playlist.schedule.Schedule.html#iqm.pulse.playlist.schedule.Schedule.pad_to_hard_box" title="(in iqm.pulse v16.1.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pad_to_hard_box()</span></code></a>), or Wait instructions are appended to the ends of all
 the channels to make their durations all equal.</p>
 <p>One case in which one might want to modify the Schedule by hand is to bypass restrictions put in place by gate implementations.
 For example, the <code class="docutils literal notranslate"><span class="pre">prx</span></code> implementations typically only use the drive channel for one qubit. However, they block all
@@ -968,7 +968,7 @@ By IQM Quantum Computers Oyj
 
   <p class="copyright">
     
-      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.0.
+      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.1.
       <br/>
     
   </p>
@@ -977,7 +977,7 @@ By IQM Quantum Computers Oyj
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on 2026-11-30.
+  Last updated on 2026-12-08.
   <br/>
 </p>
   </div>

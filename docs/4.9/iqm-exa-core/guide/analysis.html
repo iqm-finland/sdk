@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Automated data analysis &#8212; iqm-exa-core 21.0.0 documentation</title>
+    <title>Automated data analysis &#8212; iqm-exa-core 21.0.1 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="../_static/documentation_options.js?v=9b5ba494"></script>
+    <script src="../_static/documentation_options.js?v=20a72689"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -55,7 +55,7 @@
     <link rel="prev" title="Configuring compiler passes" href="compiler.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="2026-11-30"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   </head>
   
   
@@ -145,8 +145,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.0 documentation - Home"/>
-    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.0 documentation - Home"/>`);</script>
+    <img src="../_static/logo.png" class="logo__image only-light" alt="iqm-exa-core 21.0.1 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="iqm-exa-core 21.0.1 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -370,7 +370,7 @@ document.write(`
 <p>You have your circuit and sweeps, and you have run the experiment. Now it is time to analyze the data. We have seen a
 simple analysis function in the <a class="reference internal" href="prototype.html"><span class="doc">prototyping</span></a> chapter. Here we will explore analysis in more detail.</p>
 <p>By the time the analysis function is called, automatic post-processing has happened and produced the
-<a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.run_result.RunResult.html#iqm.cpc.core.run_result.RunResult" title="(in IQM Pulla v17.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RunResult</span></code></a> object for us to use. The post-processing can be adjusted via post-processing
+<a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.run_result.RunResult.html#iqm.cpc.core.run_result.RunResult" title="(in IQM Pulla v17.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RunResult</span></code></a> object for us to use. The post-processing can be adjusted via post-processing
 passes, which belong to the <a class="reference internal" href="compiler.html"><span class="doc">compiler</span></a> chapter, but we will here assume the default post-processing has
 run. The division between post-processing and analysis is not clear-cut, and it is possible to arbitrarily process
 data during the analysis. If possible, using compiler passes is preferred, but the analysis is the most flexible
@@ -429,7 +429,7 @@ can use these methods:</p>
 <span class="n">result</span><span class="o">.</span><span class="n">add_observation_with_qon</span><span class="p">(</span><span class="n">qon</span><span class="o">=</span><span class="n">qon_metric</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">gate_fidelity</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>A useful function is <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.annotate.html#iqm.cpc.core.dataset.annotate" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">iqm.cpc.core.dataset.annotate()</span></code></a>, which attaches Parameter to a <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.DataArray</span></code></a>:</p>
+<p>A useful function is <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.annotate.html#iqm.cpc.core.dataset.annotate" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">iqm.cpc.core.dataset.annotate()</span></code></a>, which attaches Parameter to a <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.html#xarray.DataArray" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">xarray.DataArray</span></code></a>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iqm.cpc.core.dataset</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotate</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">exa.common.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataType</span><span class="p">,</span> <span class="n">Parameter</span>
 
@@ -442,7 +442,7 @@ can use these methods:</p>
 <p>It modifies the array in place, but also returns it, which makes it easier to use it on views into some bigger array.
 The parameter label is automatically used as a plot label when plotting from <a class="reference external" href="https://docs.xarray.dev/en/stable/index.html#module-xarray" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">xarray</span></code></a>, and the <code class="docutils literal notranslate"><span class="pre">prefix</span></code>
 argument, typically the name of the qubit or a pair, is appended to both the parameter name and label by the
-<a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.annotate.html#iqm.cpc.core.dataset.annotate" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">annotate()</span></code></a> function.</p>
+<a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.annotate.html#iqm.cpc.core.dataset.annotate" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">annotate()</span></code></a> function.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><strong>Q: What quantities should I add to the dataset? I would like to avoid from it becoming too large.</strong></p>
@@ -461,8 +461,8 @@ object, if it created a new one.</p>
 <h2>Arguments and data variables<a class="headerlink" href="#arguments-and-data-variables" title="Link to this heading">#</a></h2>
 <p>Similarly to the compiler passes, the analysis functions can take some extra context arguments.</p>
 <ol class="arabic simple">
-<li><p>Arguments <code class="docutils literal notranslate"><span class="pre">chip_topology</span></code> (<a class="reference external" href="../../iqm-exa-common/api/exa.common.qcm_data.chip_topology.ChipTopology.html#exa.common.qcm_data.chip_topology.ChipTopology" title="(in iqm-exa-common v29.2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChipTopology</span></code></a> ), <code class="docutils literal notranslate"><span class="pre">chip_properties</span></code> and
-<code class="docutils literal notranslate"><span class="pre">gate_definitions</span></code> (mapping of names of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.quantum_ops.QuantumOp.html#iqm.pulse.quantum_ops.QuantumOp" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumOp</span></code></a> s) are always available.</p></li>
+<li><p>Arguments <code class="docutils literal notranslate"><span class="pre">chip_topology</span></code> (<a class="reference external" href="../../iqm-exa-common/api/exa.common.qcm_data.chip_topology.ChipTopology.html#exa.common.qcm_data.chip_topology.ChipTopology" title="(in iqm-exa-common v29.2.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ChipTopology</span></code></a> ), <code class="docutils literal notranslate"><span class="pre">chip_properties</span></code> and
+<code class="docutils literal notranslate"><span class="pre">gate_definitions</span></code> (mapping of names of <a class="reference external" href="../../iqm-pulse/api/iqm.pulse.quantum_ops.QuantumOp.html#iqm.pulse.quantum_ops.QuantumOp" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumOp</span></code></a> s) are always available.</p></li>
 <li><p>Additionally, when the first argument is <code class="docutils literal notranslate"><span class="pre">group</span></code> and you’re using the parallel execution framework, the arguments
 <code class="docutils literal notranslate"><span class="pre">data_color</span></code> (<a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a>, reduced to only contain data pertaining to this group), and <code class="docutils literal notranslate"><span class="pre">circuit_index</span></code>
 (index of the circuit that contains this color group, relevant for sequential execution of overlapping groups)
@@ -629,7 +629,7 @@ the old dimension to still be a dimension. If you invoke it twice, it will break
 <li><p>Merging multiple <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a> objects (you need to be careful in analysis): <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.merge.html#xarray.Dataset.merge" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">merge()</span></code></a> or <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.merge.html#xarray.merge" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">merge()</span></code></a>.</p></li>
 <li><p>Renaming the variables, <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.DataArray.rename.html#xarray.DataArray.rename" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rename()</span></code></a>.</p></li>
 </ol>
-<p>Additionally, you can make coordinate arrays directly from <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Parameter.html#exa.common.data.parameter.Parameter" title="(in iqm-exa-common v29.2.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Parameter</span></code></a>.</p>
+<p>Additionally, you can make coordinate arrays directly from <a class="reference external" href="../../iqm-exa-common/api/exa.common.data.parameter.Parameter.html#exa.common.data.parameter.Parameter" title="(in iqm-exa-common v29.2.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Parameter</span></code></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">exa.common.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataType</span><span class="p">,</span> <span class="n">Parameter</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -680,7 +680,7 @@ function needs should be fixed, or are not <a class="reference external" href="h
 them. Otherwise, you may write your own function, which takes some arrays and returns some arrays, and then setting
 <code class="docutils literal notranslate"><span class="pre">vectorize</span> <span class="pre">=</span> <span class="pre">True</span></code> will make <a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.apply_ufunc.html#xarray.apply_ufunc" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_ufunc()</span></code></a> work with xarray arrays of any dimensions, albeit
 the implementation of that is no more efficient than a for loop. Before going down this rabbit hole, please consider if
-the functions <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.apply_along_coordinate.html#iqm.cpc.core.dataset.apply_along_coordinate" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_along_coordinate()</span></code></a> or <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.multifit_along_coordinates.html#iqm.cpc.core.dataset.multifit_along_coordinates" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">multifit_along_coordinates()</span></code></a>
+the functions <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.apply_along_coordinate.html#iqm.cpc.core.dataset.apply_along_coordinate" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_along_coordinate()</span></code></a> or <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.multifit_along_coordinates.html#iqm.cpc.core.dataset.multifit_along_coordinates" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">multifit_along_coordinates()</span></code></a>
 are not better suited to the task.</p>
 </div>
 </section>
@@ -697,7 +697,7 @@ is built on top of <code class="xref py py-mod docutils literal notranslate"><sp
 work fully with <a class="reference external" href="https://docs.xarray.dev/en/stable/index.html#module-xarray" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">xarray</span></code></a> and allow arbitrary extra dimensions.</p>
 <section id="using-curve-fit">
 <h3>Using curve_fit<a class="headerlink" href="#using-curve-fit" title="Link to this heading">#</a></h3>
-<p>First, let’s have a look at <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.apply_along_coordinate.html#iqm.cpc.core.dataset.apply_along_coordinate" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_along_coordinate()</span></code></a>. This helper function is made mostly
+<p>First, let’s have a look at <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.apply_along_coordinate.html#iqm.cpc.core.dataset.apply_along_coordinate" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_along_coordinate()</span></code></a>. This helper function is made mostly
 for fitting, but it might be used for other purposes. Let’s have a look at the syntax:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fit</span><span class="p">,</span> <span class="n">param_0_array</span><span class="p">,</span> <span class="n">param_1_array</span><span class="p">,</span> <span class="n">param_1_stddev_array</span> <span class="o">=</span> <span class="n">multifit_along_coordinates</span><span class="p">(</span>
     <span class="n">dataset</span><span class="p">[</span><span class="n">target_name</span><span class="p">],</span> <span class="c1"># data array to apply the function to</span>
@@ -730,7 +730,7 @@ and that returns the fitting function proper, eg:</p>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>To generate these fitting functions we can use the <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.compute_1d_fit.html#iqm.cpc.core.dataset.compute_1d_fit" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">iqm.cpc.core.dataset.compute_1d_fit()</span></code></a> function. This function
+<p>To generate these fitting functions we can use the <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.compute_1d_fit.html#iqm.cpc.core.dataset.compute_1d_fit" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">iqm.cpc.core.dataset.compute_1d_fit()</span></code></a> function. This function
 takes the x and y data, as well as a model function and some guesses, and wraps <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.curve_fit.html#scipy.optimize.curve_fit" title="(in SciPy v1.17.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">scipy.optimize.curve_fit()</span></code></a> to
 produce output in the correct format. The keys in the returned dict are the names of the arguments of the model
 function plus those same names with a <code class="docutils literal notranslate"><span class="pre">_stddev</span></code> suffix, which is the standard deviation calculated from the output
@@ -746,7 +746,7 @@ bloat. If you need something more powerful, be sure to check the next section th
 </section>
 <section id="using-model-selection-fitter">
 <h3>Using Model Selection Fitter<a class="headerlink" href="#using-model-selection-fitter" title="Link to this heading">#</a></h3>
-<p>Alternatively to using <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.apply_along_coordinate.html#iqm.cpc.core.dataset.apply_along_coordinate" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_along_coordinate()</span></code></a>, you may want to consider a solution built
+<p>Alternatively to using <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.apply_along_coordinate.html#iqm.cpc.core.dataset.apply_along_coordinate" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_along_coordinate()</span></code></a>, you may want to consider a solution built
 on top of <code class="xref py py-mod docutils literal notranslate"><span class="pre">lmfit</span></code> called the Model Selection Fitter (MSF). Please check the
 <a class="reference external" href="https://lmfit.github.io/lmfit-py/index.html">lmfit documentation</a> to learn more about making your own models, since
 it is something you will need. This section only covers the usage of MSF.</p>
@@ -832,9 +832,9 @@ decay rate, but different amplitudes. Or <span class="math notranslate nohighlig
 traces, but the <span class="math notranslate nohighlight">\(T_1\)</span> contribution varies quickly. To fit such a dataset, we need to treat some parameters as
 <strong>global</strong>, affecting all traces, and some as <strong>local</strong>, affecting just one. If all parameters are global, the problem
 reduces to a 2-D fit; if all are local, it reduces to multiple 1-D fits.</p>
-<p>There is a tool called <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.multifit_along_coordinates.html#iqm.cpc.core.dataset.multifit_along_coordinates" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">multifit_along_coordinates()</span></code></a> which allows you to fit your data like that.
+<p>There is a tool called <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.multifit_along_coordinates.html#iqm.cpc.core.dataset.multifit_along_coordinates" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">multifit_along_coordinates()</span></code></a> which allows you to fit your data like that.
 Let’s go through its usage.</p>
-<p>The function itself is mostly an <a class="reference external" href="https://docs.xarray.dev/en/stable/index.html#module-xarray" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">xarray</span></code></a> wrapper that works similarly to <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.apply_along_coordinate.html#iqm.cpc.core.dataset.apply_along_coordinate" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_along_coordinate()</span></code></a>
+<p>The function itself is mostly an <a class="reference external" href="https://docs.xarray.dev/en/stable/index.html#module-xarray" title="(in xarray v2024.10.1.dev0)"><code class="xref py py-mod docutils literal notranslate"><span class="pre">xarray</span></code></a> wrapper that works similarly to <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.apply_along_coordinate.html#iqm.cpc.core.dataset.apply_along_coordinate" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">apply_along_coordinate()</span></code></a>
 with slightly different arguments:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fit</span><span class="p">,</span> <span class="n">param_0_array</span><span class="p">,</span> <span class="n">param_1_array</span><span class="p">,</span> <span class="n">param_1_stddev_array</span> <span class="o">=</span> <span class="n">multifit_along_coordinates</span><span class="p">(</span>
     <span class="n">dataset</span><span class="p">[</span><span class="n">target_name</span><span class="p">],</span> <span class="c1"># data array to apply the function to</span>
@@ -865,7 +865,7 @@ arguments have been “cloned”. This means this function needs to take a kwarg
 <p>Thus the <code class="docutils literal notranslate"><span class="pre">fitting_function</span></code> has 3 positional arguments: x, y and z, corresponding to the main coord, supp coord and data,
 as well as the 4th, keyword argument <code class="docutils literal notranslate"><span class="pre">cloned_arguments</span></code>. Note that if anything is cloned, x and y are not equivalent,
 as the cloning is done along y.</p>
-<p>The simplest way to make such a function is to use <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.compute_2d_fit.html#iqm.cpc.core.dataset.compute_2d_fit" title="(in IQM Pulla v17.0.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_2d_fit()</span></code></a>:</p>
+<p>The simplest way to make such a function is to use <a class="reference external" href="../../iqm-pulla/api/iqm.cpc.core.dataset.compute_2d_fit.html#iqm.cpc.core.dataset.compute_2d_fit" title="(in IQM Pulla v17.0.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_2d_fit()</span></code></a>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_model</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">param_0</span><span class="p">,</span> <span class="n">param_1</span><span class="p">):</span>
     <span class="c1">#.. do some math</span>
     <span class="k">return</span> <span class="n">fit</span> <span class="c1"># 2d array</span>
@@ -992,7 +992,7 @@ By IQM Quantum Computers Oyj
 
   <p class="copyright">
     
-      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.0.
+      © Copyright 2019, IQM Quantum Computers Oyj, Release 21.0.1.
       <br/>
     
   </p>
@@ -1001,7 +1001,7 @@ By IQM Quantum Computers Oyj
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on 2026-11-30.
+  Last updated on 2026-12-08.
   <br/>
 </p>
   </div>

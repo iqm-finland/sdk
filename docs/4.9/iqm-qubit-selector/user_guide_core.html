@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Qubit Selector user guide &#8212; IQM Qubit Selector 2.1.0 documentation</title>
+    <title>Qubit Selector user guide &#8212; IQM Qubit Selector 2.1.1 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
   <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
 
-    <script src="_static/documentation_options.js?v=32e37178"></script>
+    <script src="_static/documentation_options.js?v=891ff365"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -53,7 +53,7 @@
     <link rel="prev" title="iqm-qubit-selector" href="readme.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-    <meta name="docbuild:last-update" content="2026-11-30"/>
+    <meta name="docbuild:last-update" content="2026-12-08"/>
   </head>
   
   
@@ -143,8 +143,8 @@
       
     
     
-    <img src="_static/logo.png" class="logo__image only-light" alt="IQM Qubit Selector 2.1.0 documentation - Home"/>
-    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="IQM Qubit Selector 2.1.0 documentation - Home"/>`);</script>
+    <img src="_static/logo.png" class="logo__image only-light" alt="IQM Qubit Selector 2.1.1 documentation - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="IQM Qubit Selector 2.1.1 documentation - Home"/>`);</script>
   
   
 </a></div>
@@ -378,7 +378,7 @@ document.write(`
 <p>This guide shows how to choose the physical qubits a circuit runs on with IQM Qubit Selector,
 <a class="reference internal" href="api/iqm.qubit_selector.core.html#module-iqm.qubit_selector.core" title="iqm.qubit_selector.core"><code class="xref py py-mod docutils literal notranslate"><span class="pre">iqm.qubit_selector.core</span></code></a>. The core enumerates the placements of the couplings that the QPU allows for and ranks them with
 the latest calibration metrics, without transpiling the circuit for any candidate. It works on an
-<a class="reference external" href="../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.pulse.Circuit</span></code></a>, so it does not depend on the SDK the circuit was
+<a class="reference external" href="../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.pulse.Circuit</span></code></a>, so it does not depend on the SDK the circuit was
 written in: IQM Pulse, Qiskit, Cirq and Qrisp circuits are all placed with the same call.</p>
 <p>For a notebook you can run and check the output of yourself, see the <a class="reference internal" href="examples.html"><span class="doc">examples</span></a>.</p>
 <div class="admonition note">
@@ -389,7 +389,7 @@ Please head over <a class="reference external" href="https://iqm.tech/products/i
 <p>The steps are:</p>
 <ol class="arabic simple">
 <li><p>Connect to a QPU and fetch its architecture and calibration metrics.</p></li>
-<li><p>Convert a circuit from your SDK to an <a class="reference external" href="../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.pulse.Circuit</span></code></a>.</p></li>
+<li><p>Convert a circuit from your SDK to an <a class="reference external" href="../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.pulse.Circuit</span></code></a>.</p></li>
 <li><p>Rank layouts with <a class="reference internal" href="api/iqm.qubit_selector.core.selector.select_layout.html#iqm.qubit_selector.core.selector.select_layout" title="iqm.qubit_selector.core.selector.select_layout"><code class="xref py py-func docutils literal notranslate"><span class="pre">select_layout()</span></code></a> and
 <a class="reference internal" href="api/iqm.qubit_selector.core.selector.score_layouts.html#iqm.qubit_selector.core.selector.score_layouts" title="iqm.qubit_selector.core.selector.score_layouts"><code class="xref py py-func docutils literal notranslate"><span class="pre">score_layouts()</span></code></a>.</p></li>
 <li><p>Tune the ranking: readout, excluded qubits, search budget, what-if metrics.</p></li>
@@ -404,7 +404,7 @@ written in IQM Pulse:</p>
 </pre></div>
 </div>
 <p>Qiskit is not installed by default. To prepare circuits in Qiskit, Cirq or Qrisp, connect with
-<a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.iqm_provider.IQMProvider.html#iqm.qiskit_iqm.iqm_provider.IQMProvider" title="(in IQM client v37.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IQMProvider</span></code></a>, or run the example notebooks, install the <code class="docutils literal notranslate"><span class="pre">notebook</span></code> feature as
+<a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.iqm_provider.IQMProvider.html#iqm.qiskit_iqm.iqm_provider.IQMProvider" title="(in IQM client v37.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IQMProvider</span></code></a>, or run the example notebooks, install the <code class="docutils literal notranslate"><span class="pre">notebook</span></code> feature as
 well. It brings IQM Client with its Qiskit, Cirq and Qrisp adapters, and Jupyter:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;iqm-qubit-selector[notebook]&quot;</span>
 </pre></div>
@@ -413,12 +413,12 @@ well. It brings IQM Client with its Qiskit, Cirq and Qrisp adapters, and Jupyter
 <section id="authentication">
 <h2>Authentication<a class="headerlink" href="#authentication" title="Link to this heading">#</a></h2>
 <p>Set the <code class="docutils literal notranslate"><span class="pre">IQM_TOKEN</span></code> environment variable to the API token obtained from the IQM Server web dashboard.
-<a class="reference external" href="../iqm-client/api/iqm.iqm_client.iqm_client.IQMClient.html#iqm.iqm_client.iqm_client.IQMClient" title="(in IQM client v37.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IQMClient</span></code></a> and <a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.iqm_provider.IQMProvider.html#iqm.qiskit_iqm.iqm_provider.IQMProvider" title="(in IQM client v37.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IQMProvider</span></code></a> read it from
+<a class="reference external" href="../iqm-client/api/iqm.iqm_client.iqm_client.IQMClient.html#iqm.iqm_client.iqm_client.IQMClient" title="(in IQM client v37.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IQMClient</span></code></a> and <a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.iqm_provider.IQMProvider.html#iqm.qiskit_iqm.iqm_provider.IQMProvider" title="(in IQM client v37.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IQMProvider</span></code></a> read it from
 there, so the token does not have to appear in your code or notebooks.</p>
 </section>
 <section id="connecting-to-a-qpu">
 <h2>Connecting to a QPU<a class="headerlink" href="#connecting-to-a-qpu" title="Link to this heading">#</a></h2>
-<p>Connect with <a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.iqm_provider.IQMProvider.html#iqm.qiskit_iqm.iqm_provider.IQMProvider" title="(in IQM client v37.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IQMProvider</span></code></a>. The backend carries both the client and the
+<p>Connect with <a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.iqm_provider.IQMProvider.html#iqm.qiskit_iqm.iqm_provider.IQMProvider" title="(in IQM client v37.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">IQMProvider</span></code></a>. The backend carries both the client and the
 architecture of the QPU:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qiskit_iqm</span><span class="w"> </span><span class="kn">import</span> <span class="n">IQMProvider</span>
 
@@ -427,13 +427,13 @@ architecture of the QPU:</p>
 <span class="n">client</span> <span class="o">=</span> <span class="n">backend</span><span class="o">.</span><span class="n">client</span>
 </pre></div>
 </div>
-<p>Without Qiskit, connect with <a class="reference external" href="../iqm-client/api/iqm.iqm_client.iqm_client.IQMClient.html#iqm.iqm_client.iqm_client.IQMClient.from_url" title="(in IQM client v37.1.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_url()</span></code></a> instead.</p>
+<p>Without Qiskit, connect with <a class="reference external" href="../iqm-client/api/iqm.iqm_client.iqm_client.IQMClient.html#iqm.iqm_client.iqm_client.IQMClient.from_url" title="(in IQM client v37.1.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_url()</span></code></a> instead.</p>
 </section>
 <section id="architecture-and-calibration-metrics">
 <h2>Architecture and calibration metrics<a class="headerlink" href="#architecture-and-calibration-metrics" title="Link to this heading">#</a></h2>
 <p>The selector needs two inputs besides the circuit:</p>
 <ul class="simple">
-<li><p>the <a class="reference external" href="../iqm-station-control-client/api/iqm.station_control.interface.models.dynamic_quantum_architecture.DynamicQuantumArchitecture.html#iqm.station_control.interface.models.dynamic_quantum_architecture.DynamicQuantumArchitecture" title="(in iqm-station-control-client v15.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicQuantumArchitecture</span></code></a> of the
+<li><p>the <a class="reference external" href="../iqm-station-control-client/api/iqm.station_control.interface.models.dynamic_quantum_architecture.DynamicQuantumArchitecture.html#iqm.station_control.interface.models.dynamic_quantum_architecture.DynamicQuantumArchitecture" title="(in iqm-station-control-client v15.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DynamicQuantumArchitecture</span></code></a> of the
 QPU, which says which gates act on which qubits, and</p></li>
 <li><p>a <a class="reference internal" href="api/iqm.qubit_selector.core.metrics_data.MetricsData.html#iqm.qubit_selector.core.metrics_data.MetricsData" title="iqm.qubit_selector.core.metrics_data.MetricsData"><code class="xref py py-class docutils literal notranslate"><span class="pre">MetricsData</span></code></a> with the gate and readout fidelities of the latest
 calibration.</p></li>
@@ -467,14 +467,14 @@ times. These are for reference only and are not used for ranking:</p>
 <section id="preparing-the-circuit">
 <h2>Preparing the circuit<a class="headerlink" href="#preparing-the-circuit" title="Link to this heading">#</a></h2>
 <p>The selector only looks at which qubits a circuit uses and how many gates act on each qubit and qubit pair. Any
-circuit that can be expressed as an <a class="reference external" href="../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.pulse.Circuit</span></code></a> can therefore
+circuit that can be expressed as an <a class="reference external" href="../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.pulse.Circuit</span></code></a> can therefore
 be placed. The circuit’s qubit names only identify its qubits; the selector decides which physical qubits they go to.</p>
 <p>The examples below all build a GHZ circuit on six qubits.</p>
 <section id="iqm-pulse">
 <h3>IQM Pulse<a class="headerlink" href="#iqm-pulse" title="Link to this heading">#</a></h3>
-<p><a class="reference external" href="../iqm-pulse/api/iqm.pulse.circuit_operations.CircuitOperationList.html#iqm.pulse.circuit_operations.CircuitOperationList" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperationList</span></code></a> builds a circuit from native IQM operations, on
+<p><a class="reference external" href="../iqm-pulse/api/iqm.pulse.circuit_operations.CircuitOperationList.html#iqm.pulse.circuit_operations.CircuitOperationList" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">CircuitOperationList</span></code></a> builds a circuit from native IQM operations, on
 placeholder qubits <code class="docutils literal notranslate"><span class="pre">QB1</span></code> to <code class="docutils literal notranslate"><span class="pre">QBn</span></code>. A <code class="docutils literal notranslate"><span class="pre">measure</span></code> operation acts on any number of qubits, so it is added with
-<a class="reference external" href="../iqm-pulse/api/iqm.pulse.circuit_operations.CircuitOperationList.html#iqm.pulse.circuit_operations.CircuitOperationList.add_op" title="(in iqm.pulse v16.1.0)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_op()</span></code></a>:</p>
+<a class="reference external" href="../iqm-pulse/api/iqm.pulse.circuit_operations.CircuitOperationList.html#iqm.pulse.circuit_operations.CircuitOperationList.add_op" title="(in iqm.pulse v16.1.1)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_op()</span></code></a>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">pi</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">iqm.pulse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Circuit</span>
@@ -495,8 +495,8 @@ placeholder qubits <code class="docutils literal notranslate"><span class="pre">
 </section>
 <section id="qiskit">
 <h3>Qiskit<a class="headerlink" href="#qiskit" title="Link to this heading">#</a></h3>
-<p>Transpile the circuit to the backend with <a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.iqm_naive_move_pass.transpile_to_IQM.html#iqm.qiskit_iqm.iqm_naive_move_pass.transpile_to_IQM" title="(in IQM client v37.1.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">transpile_to_IQM()</span></code></a>, then convert
-it with <a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.pulse_level_utils.qiskit_to_iqm.html#iqm.qiskit_iqm.pulse_level_utils.qiskit_to_iqm" title="(in IQM client v37.1.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">qiskit_to_iqm()</span></code></a>, which returns the converted circuits and a compiler.
+<p>Transpile the circuit to the backend with <a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.iqm_naive_move_pass.transpile_to_IQM.html#iqm.qiskit_iqm.iqm_naive_move_pass.transpile_to_IQM" title="(in IQM client v37.1.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">transpile_to_IQM()</span></code></a>, then convert
+it with <a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.pulse_level_utils.qiskit_to_iqm.html#iqm.qiskit_iqm.pulse_level_utils.qiskit_to_iqm" title="(in IQM client v37.1.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">qiskit_to_iqm()</span></code></a>, which returns the converted circuits and a compiler.
 The transpiled circuit already sits on physical qubits that Qiskit picked; the selector treats those names as
 placeholders and may move the circuit elsewhere:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qiskit_iqm</span><span class="w"> </span><span class="kn">import</span> <span class="n">transpile_to_IQM</span>
@@ -517,7 +517,7 @@ placeholders and may move the circuit elsewhere:</p>
 </section>
 <section id="cirq">
 <h3>Cirq<a class="headerlink" href="#cirq" title="Link to this heading">#</a></h3>
-<p><a class="reference external" href="../iqm-client/api/iqm.cirq_iqm.serialize.serialize_circuit.html#iqm.cirq_iqm.serialize.serialize_circuit" title="(in IQM client v37.1.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">serialize_circuit()</span></code></a> converts a Cirq circuit in native IQM gates (<code class="docutils literal notranslate"><span class="pre">PhasedXPowGate</span></code> to
+<p><a class="reference external" href="../iqm-client/api/iqm.cirq_iqm.serialize.serialize_circuit.html#iqm.cirq_iqm.serialize.serialize_circuit" title="(in IQM client v37.1.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">serialize_circuit()</span></code></a> converts a Cirq circuit in native IQM gates (<code class="docutils literal notranslate"><span class="pre">PhasedXPowGate</span></code> to
 <code class="docutils literal notranslate"><span class="pre">prx</span></code>, <code class="docutils literal notranslate"><span class="pre">CZ</span></code> to <code class="docutils literal notranslate"><span class="pre">cz</span></code>, measurements to <code class="docutils literal notranslate"><span class="pre">measure</span></code>) on <code class="docutils literal notranslate"><span class="pre">NamedQid</span></code> qubits named like IQM qubits:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">cirq</span>
 
@@ -540,7 +540,7 @@ placeholders and may move the circuit elsewhere:</p>
 <p><code class="xref py py-func docutils literal notranslate"><span class="pre">transpile_to_iqm()</span></code> converts the circuit to native IQM gates and needs the connectivity of the
 circuit’s qubits as pairs of indices. Since the selector chooses the physical qubits afterwards, allow every pair to
 interact so that the transpiler adds no SWAPs. <code class="xref py py-func docutils literal notranslate"><span class="pre">qrisp_to_iqm_converter()</span></code> then produces the
-<a class="reference external" href="../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.pulse.Circuit</span></code></a>:</p>
+<a class="reference external" href="../iqm-pulse/api/iqm.pulse.circuit_operations.Circuit.html#iqm.pulse.circuit_operations.Circuit" title="(in iqm.pulse v16.1.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">iqm.pulse.Circuit</span></code></a>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">iqm.qrisp_iqm</span><span class="w"> </span><span class="kn">import</span> <span class="n">qrisp_to_iqm_converter</span><span class="p">,</span> <span class="n">transpile_to_iqm</span>
@@ -777,7 +777,7 @@ and turn the selected layout into the physical qubit index of each virtual qubit
 </pre></div>
 </div>
 <p>Then transpile with that layout pinned, and run.
-<a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.iqm_naive_move_pass.transpile_to_IQM.html#iqm.qiskit_iqm.iqm_naive_move_pass.transpile_to_IQM" title="(in IQM client v37.1.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">transpile_to_IQM()</span></code></a> works on crystal and Star QPUs alike; on a Star QPU it
+<a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.iqm_naive_move_pass.transpile_to_IQM.html#iqm.qiskit_iqm.iqm_naive_move_pass.transpile_to_IQM" title="(in IQM client v37.1.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">transpile_to_IQM()</span></code></a> works on crystal and Star QPUs alike; on a Star QPU it
 also adds the <code class="docutils literal notranslate"><span class="pre">MOVE</span></code> gates:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">qc_hw</span> <span class="o">=</span> <span class="n">transpile_to_IQM</span><span class="p">(</span><span class="n">qc</span><span class="p">,</span> <span class="n">backend</span><span class="p">,</span> <span class="n">initial_layout</span><span class="o">=</span><span class="n">best_layout_idx</span><span class="p">,</span> <span class="n">optimization_level</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">counts</span> <span class="o">=</span> <span class="n">backend</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">qc_hw</span><span class="p">,</span> <span class="n">shots</span><span class="o">=</span><span class="mi">2000</span><span class="p">)</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">get_counts</span><span class="p">()</span>
@@ -812,7 +812,7 @@ resonator loci with the qubit pairs that <code class="docutils literal notransla
 graph is complete and <a class="reference internal" href="api/iqm.qubit_selector.core.enumerator.make_enumerator.html#iqm.qubit_selector.core.enumerator.make_enumerator" title="iqm.qubit_selector.core.enumerator.make_enumerator"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_enumerator()</span></code></a> picks
 <a class="reference internal" href="api/iqm.qubit_selector.core.enumerator.AllToAllEnumerator.html#iqm.qubit_selector.core.enumerator.AllToAllEnumerator" title="iqm.qubit_selector.core.enumerator.AllToAllEnumerator"><code class="xref py py-class docutils literal notranslate"><span class="pre">AllToAllEnumerator</span></code></a>, which ranks sets of qubits directly.</p></li>
 <li><p><strong>MOVE gates are removed from the circuit.</strong> A Qiskit circuit transpiled with
-<a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.iqm_naive_move_pass.transpile_to_IQM.html#iqm.qiskit_iqm.iqm_naive_move_pass.transpile_to_IQM" title="(in IQM client v37.1.0)"><code class="xref py py-func docutils literal notranslate"><span class="pre">transpile_to_IQM()</span></code></a> for a Star QPU contains <code class="docutils literal notranslate"><span class="pre">MOVE</span></code> gates. The selector
+<a class="reference external" href="../iqm-client/api/iqm.qiskit_iqm.iqm_naive_move_pass.transpile_to_IQM.html#iqm.qiskit_iqm.iqm_naive_move_pass.transpile_to_IQM" title="(in IQM client v37.1.1)"><code class="xref py py-func docutils literal notranslate"><span class="pre">transpile_to_IQM()</span></code></a> for a Star QPU contains <code class="docutils literal notranslate"><span class="pre">MOVE</span></code> gates. The selector
 removes them to recover the qubit-qubit interactions, so the circuit can be passed as it is.</p></li>
 </ul>
 <p>For the same reason, a Qrisp circuit for a single-resonator Star QPU can be transpiled with all-to-all connectivity,
@@ -921,7 +921,7 @@ By IQM Quantum Computers Oyj
 
   <p class="copyright">
     
-      © Copyright 2022, IQM Quantum Computers Oyj, Release 2.1.0.
+      © Copyright 2022, IQM Quantum Computers Oyj, Release 2.1.1.
       <br/>
     
   </p>
@@ -930,7 +930,7 @@ By IQM Quantum Computers Oyj
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on 2026-11-30.
+  Last updated on 2026-12-08.
   <br/>
 </p>
   </div>
